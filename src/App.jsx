@@ -4485,7 +4485,7 @@ function FAQItem({q,a,delay=0}){
 
 
 // ─── DISCORD SECTION ─────────────────────────────────────────────────────
-function DiscordSection({onUpgrade,isVault}){
+function DiscordSection({onUpgrade,isVault,hideHeader=false}){
   const [activeChannel,setActiveChannel] = useState(0);
 
   const CHANNELS = [
@@ -4550,11 +4550,12 @@ function DiscordSection({onUpgrade,isVault}){
   ];
 
   const ch = CHANNELS[activeChannel];
-  const DISCORD_INVITE = "https://discord.gg/YOUR_INVITE"; // replace with real link
+  const DISCORD_INVITE = "https://discord.gg/MFvUzxZws6";
 
   return(
     <div style={{marginBottom:"64px"}}>
       {/* Section header */}
+      {!hideHeader&&(
       <div style={{textAlign:"center",marginBottom:"40px"}}>
         <div className="mono" style={{fontSize:"10px",color:"#5865F2",letterSpacing:".35em",marginBottom:"10px"}}>VAULT COMMUNITY</div>
         <div className="disp" style={{fontSize:"clamp(26px,5vw,44px)",letterSpacing:".06em",color:"var(--text)",lineHeight:1.05,marginBottom:"14px"}}>
@@ -4564,6 +4565,7 @@ function DiscordSection({onUpgrade,isVault}){
           Vault membership includes access to our private Discord. Live London open calls, daily bias discussions, trade results, and direct access to post questions.
         </div>
       </div>
+      )}
 
       {/* Main Discord mockup */}
       <div style={{borderRadius:"16px",overflow:"hidden",border:"1px solid rgba(88,101,242,0.3)",boxShadow:"0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(88,101,242,0.1)",background:"#0D0D1C",position:"relative",animation:"fadeUp .5s ease both"}}>
@@ -4767,13 +4769,133 @@ function DiscordSection({onUpgrade,isVault}){
           <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:"10px",background:"linear-gradient(135deg,#5865F2,#7289DA)",borderRadius:"10px",padding:"14px 32px",color:"#fff",fontWeight:700,fontSize:"14px",textDecoration:"none",boxShadow:"0 4px 24px rgba(88,101,242,0.4)",transition:"all .2s"}} onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"} onMouseLeave={e=>e.currentTarget.style.transform="none"}>
             <MessageCircle size={16}/> Open Discord Server
           </a>
-          <div className="mono" style={{fontSize:"9px",color:"var(--dim)",marginTop:"8px",letterSpacing:".15em"}}>UPDATE THE DISCORD_INVITE LINK IN THE CODE</div>
+          <div className="mono" style={{fontSize:"9px",color:"var(--dim)",marginTop:"8px",letterSpacing:".15em"}}>PRIVATE SERVER · ICT METHODOLOGY · EAST AFRICA</div>
         </div>
       )}
     </div>
   );
 }
 
+
+// ─── COMMUNITY TAB ───────────────────────────────────────────────────────
+function CommunityTab({isVault,onUpgrade}){
+  const DISCORD_URL="https://discord.gg/MFvUzxZws6";
+  const [joined,setJoined]=useState(false);
+
+  return(
+    <div style={{maxWidth:"900px",margin:"0 auto"}}>
+
+      {/* ── INVITE HERO CARD ── */}
+      <div style={{display:"flex",flexDirection:"column",alignItems:"center",marginBottom:"52px",animation:"fadeUp .5s ease both"}}>
+
+        {/* "You're invited" label */}
+        <div className="mono" style={{fontSize:"9px",color:"#5865F2",letterSpacing:".35em",marginBottom:"18px",display:"flex",alignItems:"center",gap:"8px"}}>
+          <div style={{width:"28px",height:"1px",background:"rgba(88,101,242,0.4)"}}/>
+          YOU'VE BEEN INVITED
+          <div style={{width:"28px",height:"1px",background:"rgba(88,101,242,0.4)"}}/>
+        </div>
+
+        {/* Card */}
+        <div style={{
+          position:"relative",overflow:"hidden",
+          background:"linear-gradient(145deg,rgba(13,13,28,0.98),rgba(9,9,18,0.99))",
+          border:"1px solid rgba(88,101,242,0.35)",
+          borderRadius:"20px",padding:"36px 40px 32px",
+          boxShadow:"0 0 0 1px rgba(88,101,242,0.08),0 32px 80px rgba(88,101,242,0.14),0 0 60px rgba(88,101,242,0.05)",
+          textAlign:"center",width:"100%",maxWidth:"380px",
+          animation:"floatIn .5s .1s ease both",
+        }}>
+          {/* Top bar */}
+          <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:"linear-gradient(to right,#5865F2,#7289DA,#5865F2)"}}/>
+          {/* Glow */}
+          <div style={{position:"absolute",top:"-40px",left:"50%",transform:"translateX(-50%)",width:"200px",height:"200px",borderRadius:"50%",background:"radial-gradient(circle,rgba(88,101,242,0.12),transparent 70%)",pointerEvents:"none"}}/>
+
+          {/* Server icon */}
+          <div style={{
+            width:"80px",height:"80px",borderRadius:"28px",
+            background:"linear-gradient(135deg,#5865F2,#7289DA)",
+            display:"flex",alignItems:"center",justifyContent:"center",
+            margin:"0 auto 18px",
+            animation:"discordFloat 3s ease infinite",
+            boxShadow:"0 8px 40px rgba(88,101,242,0.5)",
+            position:"relative",
+          }}>
+            <svg viewBox="0 0 36 36" width="40" height="40">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(245,200,66,0.35)" strokeWidth="1.2"/>
+              <circle cx="18" cy="18" r="9" fill="none" stroke="rgba(245,200,66,0.22)" strokeWidth="1"/>
+              <line x1="18" y1="4" x2="18" y2="18" stroke="#F5C842" strokeWidth="2" strokeLinecap="round"
+                style={{transformOrigin:"18px 18px",animation:"radarSpin 4s linear infinite"}}/>
+              <circle cx="18" cy="18" r="2.5" fill="#F5C842" opacity="0.95"/>
+            </svg>
+            {/* Online dot */}
+            <div style={{position:"absolute",bottom:"-3px",right:"-3px",width:"20px",height:"20px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 8px #00E87A",border:"3px solid #09091A",animation:"dotBreath 2s infinite"}}/>
+          </div>
+
+          <div className="disp" style={{fontSize:"30px",color:"var(--text)",letterSpacing:".06em",marginBottom:"6px",lineHeight:1}}>TRADING VAULT</div>
+          <div style={{fontSize:"12px",color:"var(--mid)",marginBottom:"18px"}}>Private community · ICT methodology</div>
+
+          {/* Stats row */}
+          <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"20px",marginBottom:"24px",padding:"12px 20px",background:"rgba(255,255,255,0.03)",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.05)"}}>
+            <div style={{display:"flex",alignItems:"center",gap:"6px"}}>
+              <div style={{width:"8px",height:"8px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 6px #00E87A",animation:"dotBreath 2s infinite"}}/>
+              <span className="mono" style={{fontSize:"10px",color:"#00E87A",letterSpacing:".1em"}}>47 ONLINE</span>
+            </div>
+            <div style={{width:"1px",height:"16px",background:"rgba(255,255,255,0.07)"}}/>
+            <div style={{display:"flex",alignItems:"center",gap:"6px"}}>
+              <div style={{width:"8px",height:"8px",borderRadius:"50%",background:"var(--b3)"}}/>
+              <span className="mono" style={{fontSize:"10px",color:"var(--mid)",letterSpacing:".1em"}}>112 MEMBERS</span>
+            </div>
+          </div>
+
+          {isVault?(
+            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
+              onClick={()=>setJoined(true)}
+              style={{
+                display:"flex",alignItems:"center",justifyContent:"center",gap:"10px",
+                background:joined?"#00E87A":"#5865F2",
+                borderRadius:"12px",padding:"15px 32px",
+                color:"#fff",fontWeight:800,fontSize:"14px",letterSpacing:".04em",
+                textDecoration:"none",
+                boxShadow:joined?"0 4px 24px rgba(0,232,122,0.45)":"0 4px 24px rgba(88,101,242,0.5)",
+                transition:"all .2s",
+              }}
+              onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow=joined?"0 8px 32px rgba(0,232,122,0.5)":"0 8px 32px rgba(88,101,242,0.6)";}}
+              onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow=joined?"0 4px 24px rgba(0,232,122,0.45)":"0 4px 24px rgba(88,101,242,0.5)";}}>
+              {joined?<CheckCircle2 size={16} strokeWidth={2.5}/>:<MessageCircle size={16}/>}
+              {joined?"JOINED — OPEN SERVER":"JOIN SERVER"}
+            </a>
+          ):(
+            <button onClick={onUpgrade} style={{
+              display:"flex",alignItems:"center",justifyContent:"center",gap:"10px",
+              background:"linear-gradient(135deg,#F5C842,#FB923C)",
+              borderRadius:"12px",padding:"15px 32px",
+              color:"#07070F",fontWeight:800,fontSize:"14px",letterSpacing:".04em",
+              border:"none",cursor:"pointer",width:"100%",
+              boxShadow:"0 4px 24px rgba(245,200,66,0.4)",
+              transition:"all .2s",
+            }}
+              onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 8px 32px rgba(245,200,66,0.55)";}}
+              onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 4px 24px rgba(245,200,66,0.4)";}}>
+              <Unlock size={16} strokeWidth={2.5}/>
+              UPGRADE TO JOIN
+            </button>
+          )}
+
+          {!isVault&&(
+            <div style={{marginTop:"12px",fontSize:"11px",color:"var(--dim)",lineHeight:"1.5"}}>
+              Discord access is included with every Vault membership.<br/>No extra cost.
+            </div>
+          )}
+        </div>
+
+        <div className="mono" style={{fontSize:"8px",color:"var(--b3)",marginTop:"14px",letterSpacing:".3em"}}>PRIVATE SERVER · VAULT MEMBERS ONLY</div>
+      </div>
+
+      {/* ── CHANNEL PREVIEW + FEATURES ── */}
+      <DiscordSection onUpgrade={onUpgrade} isVault={isVault} hideHeader/>
+    </div>
+  );
+}
 
 // ─── CONTEXTUAL PAYWALL CARD ─────────────────────────────────────────────
 function PaywallCard({accentColor, icon, tag, headline, subline, features, onUpgrade}){
@@ -5587,8 +5709,8 @@ function MonthlyTracker(){
   );
 }
 
-const TAB_ICONS=[LayoutDashboard,TrendingUp,BookOpen,Target,BarChart2,BookMarked,Calculator,Pin,BookText,CalendarRange,Shield];
-const TABS=[{l:"HOME"},{l:"BIAS"},{l:"ICT BIBLE"},{l:"SETUPS"},{l:"PAIRS"},{l:"JOURNAL"},{l:"CALCS"},{l:"SETUP OTD"},{l:"CHEAT SHEET"},{l:"TRACKER"},{l:"ADMIN",adminOnly:true}];
+const TAB_ICONS=[LayoutDashboard,TrendingUp,BookOpen,Target,BarChart2,BookMarked,Calculator,Pin,BookText,CalendarRange,Shield,Users];
+const TABS=[{l:"HOME"},{l:"BIAS"},{l:"ICT BIBLE"},{l:"SETUPS"},{l:"PAIRS"},{l:"JOURNAL"},{l:"CALCS"},{l:"SETUP OTD"},{l:"CHEAT SHEET"},{l:"TRACKER"},{l:"ADMIN",adminOnly:true},{l:"COMMUNITY"}];
 
 // ─── LIVE TICKER ──────────────────────────────────────────────────────────
 const TICKER_SYMBOLS = [
@@ -5784,6 +5906,9 @@ const NAV_SECTIONS=[
     {idx:6,label:"Calculators",Icon:Calculator},
     {idx:9,label:"Tracker",    Icon:CalendarRange},
   ]},
+  {label:"COMMUNITY",items:[
+    {idx:11,label:"Discord",   Icon:Users, dot:"discord"},
+  ]},
 ];
 
 // ─── SIDEBAR COMPONENT ───────────────────────────────────────────────────────
@@ -5823,11 +5948,16 @@ function Sidebar({tab,setTab,isVault,isAdmin,user,onLock,openUpgrade,hasBiasToda
               const active=tab===item.idx;
               return(
                 <button key={item.idx} className={`sidebar-item${active?" active":""}`}
-                  onClick={()=>setTab(item.idx)} style={itemStyle(active)}>
-                  <div className="sb-icon"><item.Icon size={15} strokeWidth={active?2.2:1.8}/></div>
-                  {!C&&<span className="sb-label">{item.label}</span>}
+                  onClick={()=>setTab(item.idx)}
+                  style={{
+                    ...itemStyle(active),
+                    ...(item.idx===11&&active?{background:"rgba(88,101,242,0.12)",borderLeftColor:"#5865F2"}:{}),
+                  }}>
+                  <div className="sb-icon" style={item.idx===11&&active?{color:"#7289DA"}:{}}><item.Icon size={15} strokeWidth={active?2.2:1.8}/></div>
+                  {!C&&<span className="sb-label" style={item.idx===11&&active?{color:"#7289DA"}:{}}>{item.label}</span>}
                   {!C&&item.dot==="green"&&hasBiasToday&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 5px #00E87A",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
                   {!C&&item.dot==="gold"&&hasSotd&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"var(--gold)",boxShadow:"0 0 5px var(--gold)",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
+                  {!C&&item.dot==="discord"&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#5865F2",boxShadow:"0 0 5px #5865F2",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
                   <span className="sidebar-tooltip">{item.label}</span>
                 </button>
               );
@@ -5928,11 +6058,15 @@ function MobileDrawer({tab,setTab,isVault,isAdmin,user,onLock,openUpgrade,onClos
                 return(
                   <button key={item.idx} className={`sidebar-item${active?" active":""}`}
                     onClick={()=>{setTab(item.idx);onClose();}}
-                    style={{background:active?"rgba(245,200,66,0.08)":"none",borderLeftColor:active?"var(--gold)":"transparent"}}>
-                    <div className="sb-icon"><item.Icon size={15} strokeWidth={active?2.2:1.8}/></div>
-                    <span className="sb-label" style={{display:"block"}}>{item.label}</span>
+                    style={{
+                      background:item.idx===11&&active?"rgba(88,101,242,0.12)":active?"rgba(245,200,66,0.08)":"none",
+                      borderLeftColor:item.idx===11&&active?"#5865F2":active?"var(--gold)":"transparent",
+                    }}>
+                    <div className="sb-icon" style={item.idx===11&&active?{color:"#7289DA"}:{}}><item.Icon size={15} strokeWidth={active?2.2:1.8}/></div>
+                    <span className="sb-label" style={{display:"block",...(item.idx===11&&active?{color:"#7289DA"}:{})}}>{item.label}</span>
                     {item.dot==="green"&&hasBiasToday&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#00E87A",marginLeft:"auto",flexShrink:0}}/>}
                     {item.dot==="gold"&&hasSotd&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"var(--gold)",marginLeft:"auto",flexShrink:0}}/>}
+                    {item.dot==="discord"&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#5865F2",boxShadow:"0 0 5px #5865F2",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
                   </button>
                 );
               })}
@@ -6226,7 +6360,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
     setTier("VAULT");setShowModal(false);
     if(onTierUpgrade)onTierUpgrade("VAULT");
   };
-  const TAB_NAMES=["Home","Daily Bias","ICT Bible","Setups","Pairs","Journal","Calculators","Setup OTD","Cheat Sheet","Tracker","Admin"];
+  const TAB_NAMES=["Home","Daily Bias","ICT Bible","Setups","Pairs","Journal","Calculators","Setup OTD","Cheat Sheet","Tracker","Admin","Community"];
 
   return(
     <div style={{minHeight:"100vh",background:"var(--bg)"}}>
@@ -6736,6 +6870,9 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
 
         {/* ── ADMIN ── */}
         {tab===10&&isAdmin&&<AdminDashboard user={user}/>}
+
+        {/* ── COMMUNITY ── */}
+        {tab===11&&<CommunityTab isVault={isVault} onUpgrade={openUpgrade}/>}
 
           </div>{/* end page-transition */}
         </main>
