@@ -2,14 +2,14 @@ import { useState, useEffect, useRef } from "react";
 import { supabase } from "./lib/supabase";
 import { store, setDbUserId } from "./lib/db";
 import AdminDashboard from "./AdminDashboard";
-import { X, LayoutDashboard, TrendingUp, BookOpen, Target, BarChart2, BookMarked, Calculator, Lock, Unlock, LogOut, Star, ChevronDown, CheckCircle2, AlertTriangle, Clock, Zap, Shield, GraduationCap, PlayCircle, Award, ChevronRight, Users, Quote, RotateCcw, MessageCircle, Hash, Mic, Volume2, Radio, Send, AtSign, Bell, KeyRound, Fingerprint, ShieldCheck, ArrowRight, Eye, EyeOff, RefreshCw, TrendingDown, PieChart, DollarSign, Activity, LineChart, Percent, CalendarDays, Globe, Pin, Flame, ListChecks, Sigma, Minus, Plus, Copy, Download, BookText, Trophy, CalendarRange, Layers, ArrowUpDown, Scale, Hexagon, Sunrise, Camera } from "lucide-react";
+import { X, LayoutDashboard, TrendingUp, BookOpen, Target, BarChart2, BookMarked, Calculator, Lock, Unlock, LogOut, Star, ChevronDown, CheckCircle2, AlertTriangle, Clock, Zap, Shield, GraduationCap, PlayCircle, Award, ChevronRight, Users, Quote, RotateCcw, MessageCircle, Hash, Mic, Volume2, Radio, Send, AtSign, Bell, KeyRound, Fingerprint, ShieldCheck, ArrowRight, Eye, EyeOff, RefreshCw, TrendingDown, PieChart, DollarSign, Activity, LineChart, Percent, CalendarDays, Globe, Pin, Flame, ListChecks, Sigma, Minus, Plus, Copy, Download, BookText, Trophy, CalendarRange, Layers, ArrowUpDown, Scale, Hexagon, Sunrise, Camera, CheckSquare } from "lucide-react";
 
 const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap');`;
 
 const CSS = `
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --gold:#F5C842;--green:#00E87A;--blue:#38BDF8;--orange:#FB923C;
+  --gold:#EA580C;--green:#00E87A;--blue:#38BDF8;--orange:#FB923C;
   --pink:#F472B6;--purple:#A78BFA;--red:#F87171;
   --bg:#07070F;--s1:#0D0D1C;--s2:#131328;--s3:#1A1A32;
   --b1:#1E1E38;--b2:#282845;--b3:#343458;
@@ -17,16 +17,16 @@ const CSS = `
 }
 html,body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
 input,button,select,textarea{font-family:'Inter',sans-serif;}
-::selection{background:rgba(245,200,66,0.2);}
+::selection{background:rgba(234,88,12,0.2);}
 ::-webkit-scrollbar{width:3px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--b3);border-radius:2px;}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 110% 60% at 0% 0%,rgba(245,200,66,0.07) 0%,transparent 50%),
+  background:radial-gradient(ellipse 110% 60% at 0% 0%,rgba(234,88,12,0.04) 0%,transparent 50%),
     radial-gradient(ellipse 80% 50% at 100% 100%,rgba(56,189,248,0.06) 0%,transparent 50%),
     radial-gradient(ellipse 60% 70% at 50% 50%,rgba(167,139,250,0.03) 0%,transparent 60%);}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:linear-gradient(rgba(245,200,66,0.016) 1px,transparent 1px),linear-gradient(90deg,rgba(245,200,66,0.016) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(234,88,12,0.008) 1px,transparent 1px),linear-gradient(90deg,rgba(234,88,12,0.008) 1px,transparent 1px);
   background-size:64px 64px;}
 
 @keyframes scan{0%{top:-3px;opacity:0;}5%{opacity:1;}95%{opacity:1;}100%{top:100vh;opacity:0;}}
@@ -56,13 +56,13 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 @keyframes lockShake{0%,100%{transform:rotate(0);}20%{transform:rotate(-8deg);}40%{transform:rotate(8deg);}60%{transform:rotate(-5deg);}80%{transform:rotate(5deg);}}
 @keyframes unlockPop{0%{transform:scale(1) rotate(0);}40%{transform:scale(1.18) rotate(-10deg);}70%{transform:scale(0.95) rotate(5deg);}100%{transform:scale(1) rotate(0);}opacity:1}
 @keyframes particleFloat{0%{transform:translateY(0) translateX(0);opacity:0.8;}100%{transform:translateY(-60px) translateX(var(--dx));opacity:0;}}
-@keyframes borderGlow{0%,100%{box-shadow:0 0 0 0 rgba(245,200,66,0);}50%{box-shadow:0 0 0 4px rgba(245,200,66,0.12),0 0 32px rgba(245,200,66,0.08);}}
-@keyframes inputFocus{from{box-shadow:0 0 0 0 rgba(245,200,66,0);}to{box-shadow:0 0 0 3px rgba(245,200,66,0.12),inset 0 1px 0 rgba(245,200,66,0.08);}}
+@keyframes borderGlow{0%,100%{box-shadow:0 0 0 0 rgba(234,88,12,0);}50%{box-shadow:0 0 0 4px rgba(234,88,12,0.12),0 0 32px rgba(234,88,12,0.08);}}
+@keyframes inputFocus{from{box-shadow:0 0 0 0 rgba(234,88,12,0);}to{box-shadow:0 0 0 3px rgba(234,88,12,0.12),inset 0 1px 0 rgba(234,88,12,0.08);}}
 @keyframes stepIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:translateX(0);}}
 @keyframes logoSpin{to{transform:rotate(360deg);}}
 @keyframes denied{0%,100%{background:rgba(248,113,113,0.06);}50%{background:rgba(248,113,113,0.12);}}
 .auth-inp{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:#fff;font-family:"Inter",sans-serif;font-size:16px;padding:16px 18px;width:100%;outline:none;text-align:center;letter-spacing:0.25em;transition:border-color .2s,box-shadow .2s;backdrop-filter:blur(8px);}
-.auth-inp:focus{border-color:rgba(245,200,66,0.5);box-shadow:0 0 0 3px rgba(245,200,66,0.1),inset 0 1px 0 rgba(245,200,66,0.06);}
+.auth-inp:focus{border-color:rgba(234,88,12,0.5);box-shadow:0 0 0 3px rgba(234,88,12,0.1),inset 0 1px 0 rgba(234,88,12,0.06);}
 .auth-inp::placeholder{letter-spacing:0.1em;color:rgba(255,255,255,0.2);}
 .auth-inp:-webkit-autofill,.auth-inp:-webkit-autofill:hover,.auth-inp:-webkit-autofill:focus{-webkit-box-shadow:0 0 0px 1000px rgba(30,30,56,0.98) inset !important;-webkit-text-fill-color:#fff !important;caret-color:#fff;}
 .auth-btn-primary{width:100%;padding:16px;border-radius:12px;font-weight:700;font-size:14px;letter-spacing:0.04em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s ease;outline:none;border:none;}
@@ -70,6 +70,12 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .auth-btn-ghost{width:100%;padding:12px;border-radius:10px;font-size:12px;font-weight:500;cursor:pointer;background:none;border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.35);letter-spacing:0.04em;transition:all .2s;outline:none;}
 .auth-btn-ghost:hover{border-color:rgba(255,255,255,0.18);color:rgba(255,255,255,0.6);}
 @keyframes msgSlide{from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:translateX(0);}}
+.disc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,4vw,52px);align-items:start;}
+.disc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+@media(max-width:900px){.disc-grid{grid-template-columns:1fr;}.disc-cards{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.disc-cards{grid-template-columns:1fr 1fr;}}
+.conf-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start;}
+@media(max-width:900px){.conf-layout{grid-template-columns:1fr;}}
 @keyframes onlinePulse{0%,100%{box-shadow:0 0 0 0 rgba(0,232,122,0);}50%{box-shadow:0 0 0 4px rgba(0,232,122,0.15);}}
 @keyframes channelHover{from{background:transparent;}to{background:rgba(255,255,255,0.05);}}
 .discord-msg{animation:msgSlide .3s ease both;}
@@ -84,9 +90,9 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .badge{display:inline-flex;align-items:center;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;padding:3px 8px;border-radius:4px;border:1px solid;}
 .pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
 .inp{background:var(--s2);border:1px solid var(--b2);border-radius:8px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;padding:10px 14px;width:100%;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
-.inp:focus{border-color:rgba(245,200,66,0.5);box-shadow:0 0 0 3px rgba(245,200,66,0.07);}
-.btn-g{background:linear-gradient(135deg,rgba(245,200,66,.18),rgba(245,200,66,.06));border:1px solid rgba(245,200,66,.4);color:var(--gold);border-radius:8px;padding:11px 22px;font-weight:600;font-size:13px;cursor:pointer;transition:all .18s;}
-.btn-g:hover{background:linear-gradient(135deg,rgba(245,200,66,.28),rgba(245,200,66,.1));border-color:rgba(245,200,66,.65);transform:translateY(-1px);}
+.inp:focus{border-color:rgba(234,88,12,0.5);box-shadow:0 0 0 3px rgba(234,88,12,0.07);}
+.btn-g{background:linear-gradient(135deg,rgba(234,88,12,.18),rgba(234,88,12,.06));border:1px solid rgba(234,88,12,.4);color:var(--gold);border-radius:8px;padding:11px 22px;font-weight:600;font-size:13px;cursor:pointer;transition:all .18s;}
+.btn-g:hover{background:linear-gradient(135deg,rgba(234,88,12,.28),rgba(234,88,12,.1));border-color:rgba(234,88,12,.65);transform:translateY(-1px);}
 .btn-gr{background:linear-gradient(135deg,rgba(0,232,122,.14),rgba(0,232,122,.04));border:1px solid rgba(0,232,122,.35);color:var(--green);border-radius:8px;padding:11px 22px;font-weight:600;font-size:13px;cursor:pointer;transition:all .18s;}
 .btn-gr:hover{transform:translateY(-1px);border-color:rgba(0,232,122,.6);}
 .btn-b{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(56,189,248,.04));border:1px solid rgba(56,189,248,.35);color:var(--blue);border-radius:8px;padding:11px 22px;font-weight:600;font-size:13px;cursor:pointer;transition:all .18s;}
@@ -113,16 +119,16 @@ select option{background:var(--s2);color:var(--text);}
 @keyframes shimmerGold{0%{background-position:-200% center;}100%{background-position:200% center;}}
 @keyframes lockBounce{0%,100%{transform:translateY(0);}40%{transform:translateY(-6px);}70%{transform:translateY(-2px);}}
 .locked-blur{filter:blur(5px);pointer-events:none;user-select:none;opacity:0.35;}
-.vault-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,rgba(245,200,66,0.18),rgba(251,146,60,0.1));border:1px solid rgba(245,200,66,0.45);color:var(--gold);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:0.05em;}
+.vault-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,rgba(234,88,12,0.18),rgba(251,146,60,0.1));border:1px solid rgba(234,88,12,0.45);color:var(--gold);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:0.05em;}
 .free-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);color:#38BDF8;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:0.05em;}
-.btn-upgrade{background:linear-gradient(135deg,#F5C842,#FB923C);border:none;color:#07070F;border-radius:10px;padding:14px 28px;font-weight:800;font-size:14px;cursor:pointer;transition:all .2s;letter-spacing:0.03em;box-shadow:0 4px 24px rgba(245,200,66,0.35);}
-.btn-upgrade:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,200,66,0.5);}
+.btn-upgrade{background:linear-gradient(135deg,#EA580C,#FB923C);border:none;color:#07070F;border-radius:10px;padding:14px 28px;font-weight:800;font-size:14px;cursor:pointer;transition:all .2s;letter-spacing:0.03em;box-shadow:0 4px 24px rgba(234,88,12,0.35);}
+.btn-upgrade:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(234,88,12,0.5);}
 
 /* ─── SIDEBAR LAYOUT ─────────────────────────────────────────────────── */
 .sidebar-nav{position:fixed;left:0;top:0;bottom:0;width:220px;background:rgba(9,9,18,0.98);border-right:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;z-index:200;backdrop-filter:blur(20px);overflow:hidden;transition:width 250ms ease;}
 .sidebar-item{display:flex;align-items:center;height:44px;cursor:pointer;position:relative;border-radius:8px;margin:1px 8px;border-left:3px solid transparent;transition:background .15s ease,border-color .15s ease;padding:0 8px;gap:0;border:none;outline:none;text-align:left;width:calc(100% - 16px);}
 .sidebar-item:hover{background:rgba(255,255,255,0.04);}
-.sidebar-item.active{background:rgba(245,200,66,0.08) !important;border-left:3px solid var(--gold) !important;}
+.sidebar-item.active{background:rgba(234,88,12,0.08) !important;border-left:3px solid var(--gold) !important;}
 .sidebar-item.active .sb-icon{color:var(--gold);}
 .sidebar-item.active .sb-label{color:var(--gold);font-weight:700;}
 .sb-icon{color:var(--dim);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0;transition:color .15s;}
@@ -145,7 +151,7 @@ select option{background:var(--s2);color:var(--text);}
 @keyframes pgFade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 .skeleton{display:inline-block;background:linear-gradient(90deg,var(--s1) 25%,var(--s2) 50%,var(--s1) 75%);background-size:400px 100%;animation:skl 1.5s ease-in-out infinite;border-radius:6px;}
 @keyframes skl{0%{background-position:-400px 0;}100%{background-position:400px 0;}}
-::-webkit-scrollbar-thumb{background:rgba(245,200,66,0.22);border-radius:2px;}
+::-webkit-scrollbar-thumb{background:rgba(234,88,12,0.22);border-radius:2px;}
 
 .sidebar-nav.sb-collapsed .sidebar-item:hover .sidebar-tooltip{display:block;}
 @media(max-width:1024px){
@@ -170,7 +176,7 @@ select option{background:var(--s2);color:var(--text);}
 // ─── TIER CONFIG ─────────────────────────────────────────────────────────
 const TIERS = {
   FREE:  { id:"FREE",  label:"Free",         price:"KSH 0",     color:"#38BDF8" },
-  VAULT: { id:"VAULT", label:"Vault Member", price:"KSH 5,000/mo", color:"#F5C842" },
+  VAULT: { id:"VAULT", label:"Vault Member", price:"KSH 5,000/mo", color:"#EA580C" },
 };
 
 // Which tabs/features are locked for free users
@@ -185,14 +191,14 @@ const FREE_SETUPS   = 1;
 function UpgradeModal({onClose,onUpgrade}){
   return(
     <div onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.85)",backdropFilter:"blur(8px)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:"20px",animation:"overlayIn .25s ease"}}>
-      <div onClick={e=>e.stopPropagation()} style={{width:"100%",maxWidth:"520px",background:"var(--s1)",border:"1px solid rgba(245,200,66,0.3)",borderRadius:"16px",overflow:"hidden",animation:"modalIn .3s ease",boxShadow:"0 24px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(245,200,66,0.1)"}}>
+      <div onClick={e=>e.stopPropagation()} style={{width:"100%",maxWidth:"520px",background:"var(--s1)",border:"1px solid rgba(234,88,12,0.3)",borderRadius:"16px",overflow:"hidden",animation:"modalIn .3s ease",boxShadow:"0 24px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(234,88,12,0.1)"}}>
         {/* Gold top bar */}
-        <div style={{height:"4px",background:"linear-gradient(to right,#F5C842,#FB923C,#F472B6)"}}/>
+        <div style={{height:"4px",background:"linear-gradient(to right,#EA580C,#FB923C,#F472B6)"}}/>
         <div style={{padding:"32px 28px"}}>
           {/* Header */}
           <div style={{textAlign:"center",marginBottom:"28px"}}>
             <div style={{marginBottom:"12px",animation:"lockBounce 2s ease infinite",display:"flex",justifyContent:"center"}}><Shield size={44} strokeWidth={1.2} style={{color:"var(--gold)"}}/></div>
-            <div className="disp" style={{fontSize:"clamp(28px,6vw,42px)",letterSpacing:".06em",background:"linear-gradient(135deg,#F5C842,#FB923C)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",filter:"drop-shadow(0 0 20px rgba(245,200,66,0.3))"}}>VAULT MEMBER</div>
+            <div className="disp" style={{fontSize:"clamp(28px,6vw,42px)",letterSpacing:".06em",background:"linear-gradient(135deg,#EA580C,#FB923C)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",filter:"drop-shadow(0 0 20px rgba(234,88,12,0.3))"}}>VAULT MEMBER</div>
             <div style={{fontSize:"14px",color:"var(--muted)",marginTop:"8px",lineHeight:"1.6"}}>Unlock the complete ICT trading system.<br/>Everything you need to trade like a professional.</div>
           </div>
 
@@ -209,7 +215,7 @@ function UpgradeModal({onClose,onUpgrade}){
                 {icon:<Calculator size={16} strokeWidth={1.8} style={{color:"var(--gold)"}}/>,label:"Calculators",desc:"Position size, RR, daily target planner"},
               ].map((f,i)=>(
                 <div key={i} style={{display:"flex",alignItems:"center",gap:"12px"}}>
-                  <div style={{width:"32px",height:"32px",borderRadius:"8px",background:"rgba(245,200,66,0.08)",border:"1px solid rgba(245,200,66,0.15)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:"16px"}}>{f.icon}</div>
+                  <div style={{width:"32px",height:"32px",borderRadius:"8px",background:"rgba(234,88,12,0.08)",border:"1px solid rgba(234,88,12,0.15)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:"16px"}}>{f.icon}</div>
                   <div>
                     <div style={{fontWeight:700,fontSize:"13px",color:"var(--text)"}}>{f.label}</div>
                     <div style={{fontSize:"12px",color:"var(--mid)"}}>{f.desc}</div>
@@ -223,7 +229,7 @@ function UpgradeModal({onClose,onUpgrade}){
           {/* Price */}
           <div style={{textAlign:"center",marginBottom:"20px"}}>
             <div style={{display:"flex",alignItems:"baseline",justifyContent:"center",gap:"4px",marginBottom:"4px"}}>
-              <div className="disp" style={{fontSize:"clamp(36px,8vw,52px)",color:"var(--gold)",letterSpacing:".04em",textShadow:"0 0 24px rgba(245,200,66,0.4)"}}>KSH 5,000</div>
+              <div className="disp" style={{fontSize:"clamp(36px,8vw,52px)",color:"var(--gold)",letterSpacing:".04em",textShadow:"0 0 24px rgba(234,88,12,0.4)"}}>KSH 5,000</div>
               <div style={{fontSize:"14px",color:"var(--mid)",fontWeight:600}}>/month</div>
             </div>
             <div className="mono" style={{fontSize:"10px",color:"var(--dim)",letterSpacing:".2em"}}>CANCEL ANYTIME · INSTANT ACCESS</div>
@@ -249,7 +255,7 @@ function UpgradeModal({onClose,onUpgrade}){
 // ─── LOCK OVERLAY (inline over content) ──────────────────────────────────
 function LockOverlay({onUpgrade,label="VAULT MEMBERS ONLY",compact=false}){
   if(compact) return(
-    <div onClick={onUpgrade} style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"rgba(245,200,66,0.07)",border:"1px solid rgba(245,200,66,0.25)",borderRadius:"8px",padding:"8px 14px",cursor:"pointer",transition:"all .2s"}} onMouseEnter={e=>e.currentTarget.style.borderColor="rgba(245,200,66,0.5)"} onMouseLeave={e=>e.currentTarget.style.borderColor="rgba(245,200,66,0.25)"}>
+    <div onClick={onUpgrade} style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"rgba(234,88,12,0.07)",border:"1px solid rgba(234,88,12,0.25)",borderRadius:"8px",padding:"8px 14px",cursor:"pointer",transition:"all .2s"}} onMouseEnter={e=>e.currentTarget.style.borderColor="rgba(234,88,12,0.5)"} onMouseLeave={e=>e.currentTarget.style.borderColor="rgba(234,88,12,0.25)"}>
       <Lock size={14} strokeWidth={2} style={{color:"var(--gold)",flexShrink:0}}/>
       <div>
         <div style={{fontSize:"12px",fontWeight:700,color:"var(--gold)"}}>Vault Members Only</div>
@@ -271,9 +277,9 @@ function LockOverlay({onUpgrade,label="VAULT MEMBERS ONLY",compact=false}){
 // ─── FREE TIER HOME PROMO ─────────────────────────────────────────────────
 function FreeTierBanner({onUpgrade}){
   return(
-    <div style={{position:"relative",overflow:"hidden",borderRadius:"16px",background:"linear-gradient(135deg,rgba(245,200,66,0.08) 0%,rgba(251,146,60,0.05) 50%,rgba(244,114,182,0.06) 100%)",border:"1px solid rgba(245,200,66,0.25)",padding:"28px 24px",marginBottom:"28px"}}>
-      <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:"linear-gradient(to right,#F5C842,#FB923C,#F472B6)"}}/>
-      <div style={{position:"absolute",right:"-20px",top:"-20px",width:"160px",height:"160px",borderRadius:"50%",background:"radial-gradient(circle,rgba(245,200,66,0.12),transparent 70%)",pointerEvents:"none"}}/>
+    <div style={{position:"relative",overflow:"hidden",borderRadius:"16px",background:"linear-gradient(135deg,rgba(234,88,12,0.08) 0%,rgba(251,146,60,0.05) 50%,rgba(244,114,182,0.06) 100%)",border:"1px solid rgba(234,88,12,0.25)",padding:"28px 24px",marginBottom:"28px"}}>
+      <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:"linear-gradient(to right,#EA580C,#FB923C,#F472B6)"}}/>
+      <div style={{position:"absolute",right:"-20px",top:"-20px",width:"160px",height:"160px",borderRadius:"50%",background:"radial-gradient(circle,rgba(234,88,12,0.12),transparent 70%)",pointerEvents:"none"}}/>
       <div style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"12px",flexWrap:"wrap"}}>
         <span className="free-badge">FREE TIER</span>
         <span style={{fontSize:"12px",color:"var(--mid)"}}>You're on the free plan</span>
@@ -350,7 +356,7 @@ const fmtT=(h,m,s)=>`${p2(h)}:${p2(m)}${s!=null?":"+p2(s):""}`;
 const actSess=h=>{if(h>=19||h<2)return 0;if(h>=2&&h<5)return 1;if(h>=8.5&&h<12)return 2;if(h>=12&&h<13.5)return 3;if(h>=13.5&&h<16)return 4;return -1;};
 const actSB=h=>SBW.findIndex(w=>h>=w.s&&h<w.e);
 const nextKZ=h=>{
-  const all=[...SESS.filter(s=>s.kz).map(s=>({n:s.n,s:s.s,eat:s.eat,c:s.c,type:"kz"})),...SBW.map(w=>({...w,c:"#F5C842",type:"sb"}))];
+  const all=[...SESS.filter(s=>s.kz).map(s=>({n:s.n,s:s.s,eat:s.eat,c:s.c,type:"kz"})),...SBW.map(w=>({...w,c:"#EA580C",type:"sb"}))];
   let nxt=all.find(x=>x.s>h)||all[0];
   const diff=nxt.s>h?nxt.s-h:24-h+nxt.s;
   return{secs:Math.round(diff*3600),name:nxt.n,eat:nxt.eat,c:nxt.c,type:nxt.type};
@@ -381,18 +387,18 @@ function KillzoneCountdown(){
             <div>
               <div className="mono" style={{fontSize:"7px",color:"var(--dim)",letterSpacing:".3em",marginBottom:"3px"}}>NEW YORK</div>
               <div style={{display:"flex",alignItems:"baseline",gap:"2px"}}>
-                <span className="disp" style={{fontSize:"28px",color:"#F5C842",letterSpacing:".04em",lineHeight:1}}>{p2(ny.h)}</span>
-                <span className="mono" style={{fontSize:"16px",color:"rgba(245,200,66,0.5)",animation:"clockTick 1s step-end infinite",lineHeight:1}}>:</span>
-                <span className="disp" style={{fontSize:"28px",color:"#F5C842",letterSpacing:".04em",lineHeight:1}}>{p2(ny.m)}</span>
-                <span className="disp" style={{fontSize:"13px",color:"rgba(245,200,66,0.5)",marginLeft:"2px",lineHeight:1}}>{ny.h>=12?"PM":"AM"}</span>
+                <span className="disp" style={{fontSize:"28px",color:"#EA580C",letterSpacing:".04em",lineHeight:1}}>{p2(ny.h)}</span>
+                <span className="mono" style={{fontSize:"16px",color:"rgba(234,88,12,0.5)",animation:"clockTick 1s step-end infinite",lineHeight:1}}>:</span>
+                <span className="disp" style={{fontSize:"28px",color:"#EA580C",letterSpacing:".04em",lineHeight:1}}>{p2(ny.m)}</span>
+                <span className="disp" style={{fontSize:"13px",color:"rgba(234,88,12,0.5)",marginLeft:"2px",lineHeight:1}}>{ny.h>=12?"PM":"AM"}</span>
               </div>
             </div>
             <svg width="36" height="36" style={{flexShrink:0}}>
-              <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(245,200,66,0.08)" strokeWidth="2.5"/>
-              <circle cx="18" cy="18" r="14" fill="none" stroke="#F5C842" strokeWidth="2.5" strokeLinecap="round"
+              <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(234,88,12,0.08)" strokeWidth="2.5"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#EA580C" strokeWidth="2.5" strokeLinecap="round"
                 strokeDasharray={2*Math.PI*14} strokeDashoffset={2*Math.PI*14*(1-dayPct)}
                 style={{transform:"rotate(-90deg)",transformOrigin:"50% 50%",transition:"stroke-dashoffset 1s linear"}}/>
-              <text x="18" y="22" textAnchor="middle" fontFamily="'Share Tech Mono',monospace" fontSize="7" fill="rgba(245,200,66,0.7)">{Math.round(dayPct*100)}%</text>
+              <text x="18" y="22" textAnchor="middle" fontFamily="'Share Tech Mono',monospace" fontSize="7" fill="rgba(234,88,12,0.7)">{Math.round(dayPct*100)}%</text>
             </svg>
           </div>
           {/* divider */}
@@ -482,12 +488,12 @@ function KillzoneCountdown(){
             const isPast=w.e<=nyNow&&!(nyNow>=19);
             const minsUntil=w.s>nyNow?Math.round((w.s-nyNow)*60):null;
             return(
-              <div key={i} style={{display:"inline-flex",alignItems:"center",gap:"5px",padding:"4px 10px",borderRadius:"20px",border:`1px solid ${isActive?"rgba(245,200,66,0.55)":isPast?"rgba(255,255,255,0.05)":"rgba(245,200,66,0.15)"}`,background:isActive?"rgba(245,200,66,0.1)":isPast?"rgba(255,255,255,0.015)":"transparent",transition:"all .3s"}}>
-                {isActive&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#F5C842",animation:"dotBreath 1.2s ease infinite",flexShrink:0}}/>}
-                <span className="mono" style={{fontSize:"9px",color:isActive?"#F5C842":isPast?"var(--b3)":"var(--dim)",letterSpacing:".06em"}}>{w.n}</span>
-                <span className="mono" style={{fontSize:"7px",color:isActive?"rgba(245,200,66,0.65)":"var(--b3)",letterSpacing:".04em"}}>{w.eat.split("EAT")[0].trim()}</span>
-                {isActive&&<span className="mono" style={{fontSize:"7px",color:"#F5C842",letterSpacing:".1em"}}>LIVE</span>}
-                {!isActive&&!isPast&&minsUntil&&minsUntil<120&&<span className="mono" style={{fontSize:"7px",color:"rgba(245,200,66,0.35)"}}>{minsUntil}m</span>}
+              <div key={i} style={{display:"inline-flex",alignItems:"center",gap:"5px",padding:"4px 10px",borderRadius:"20px",border:`1px solid ${isActive?"rgba(234,88,12,0.55)":isPast?"rgba(255,255,255,0.05)":"rgba(234,88,12,0.15)"}`,background:isActive?"rgba(234,88,12,0.1)":isPast?"rgba(255,255,255,0.015)":"transparent",transition:"all .3s"}}>
+                {isActive&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#EA580C",animation:"dotBreath 1.2s ease infinite",flexShrink:0}}/>}
+                <span className="mono" style={{fontSize:"9px",color:isActive?"#EA580C":isPast?"var(--b3)":"var(--dim)",letterSpacing:".06em"}}>{w.n}</span>
+                <span className="mono" style={{fontSize:"7px",color:isActive?"rgba(234,88,12,0.65)":"var(--b3)",letterSpacing:".04em"}}>{w.eat.split("EAT")[0].trim()}</span>
+                {isActive&&<span className="mono" style={{fontSize:"7px",color:"#EA580C",letterSpacing:".1em"}}>LIVE</span>}
+                {!isActive&&!isPast&&minsUntil&&minsUntil<120&&<span className="mono" style={{fontSize:"7px",color:"rgba(234,88,12,0.35)"}}>{minsUntil}m</span>}
               </div>
             );
           })}
@@ -502,12 +508,12 @@ function KillzoneCountdown(){
 const PAIRS_LIST=["XAUUSD","EURUSD","GBPUSD","NAS100","BTCUSDT","ETHUSD","GBPJPY","XAGUSD","US30","USDCAD"];
 const DIRS=["BULLISH","BEARISH","NEUTRAL","WAIT"];
 const MODELS=["London Open Sweep","Silver Bullet","HTF OB + LTF FVG","Judas Swing PO3","IFVG Retest","Breaker Block","Liquidity Sweep + MSS","OTE Entry","Dealing Range IRL→ERL","Asian Range Hunt"];
-const DC={"BULLISH":"#00E87A","BEARISH":"#F87171","NEUTRAL":"#F5C842","WAIT":"#A78BFA"};
+const DC={"BULLISH":"#00E87A","BEARISH":"#F87171","NEUTRAL":"#EA580C","WAIT":"#A78BFA"};
 const DI={"BULLISH":"↑ BULLISH","BEARISH":"↓ BEARISH","NEUTRAL":"— NEUTRAL","WAIT":"⏸ WAIT"};
 
 function BiasCard({b,onDelete,delay=0,past=false,isAdmin=false}){
   const[open,setOpen]=useState(!past);
-  const c=DC[b.htf]||"#F5C842";
+  const c=DC[b.htf]||"#EA580C";
   return(
     <div className="card" style={{padding:"18px 20px",animation:`floatIn 0.35s ${delay}s ease both`,borderColor:`${c}22`,cursor:"pointer",opacity:past?0.85:1}} onClick={()=>setOpen(x=>!x)}>
       <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:`linear-gradient(to right,${c},${c}44)`,borderRadius:"12px 12px 0 0"}}/>
@@ -683,7 +689,7 @@ const NOTABLE_TRADERS = [
     role:"Creator of ICT",
     bio:"The original Inner Circle Trader. Former institutional forex trader who spent decades studying smart money concepts. Published thousands of hours of free content on YouTube teaching liquidity, FVGs, Order Blocks and the complete ICT model. His 2022 Mentorship is considered the most complete ICT resource ever released.",
     known:"Original ICT methodology, Silver Bullet model, PO3, Smart Money Concepts",
-    c:"#F5C842",
+    c:"#EA580C",
   },
   {
     name:"The Strat / Rob Smith",
@@ -943,7 +949,7 @@ Step 5: 5M/1M — execute on sweep + MSS + FVG`,
     level:"LEVEL 2",
     title:"CORE CONCEPTS",
     subtitle:"The building blocks of smart money",
-    color:"#F5C842",
+    color:"#EA580C",
     free:true, // first lesson only
     description:"The foundational ICT concepts every trader must master before attempting to trade. FVGs, Order Blocks, and Liquidity are the three pillars. Master these three and you have 80% of what you need.",
     lessons:[
@@ -1535,7 +1541,7 @@ A winning trade where you broke your rules = a dangerous trade (you got lucky an
 
 // ─── ICT CONCEPTS DATA ────────────────────────────────────────────────────
 const CONCEPTS=[
-  {id:1,icon:<TrendingUp size={18} style={{color:"#F5C842"}}/>,c:"#F5C842",title:"FAIR VALUE GAP",short:"FVG",grade:"FOUNDATION",
+  {id:1,icon:<TrendingUp size={18} style={{color:"#EA580C"}}/>,c:"#EA580C",title:"FAIR VALUE GAP",short:"FVG",grade:"FOUNDATION",
    def:"A 3-candle imbalance. Institutions move price so fast they leave an untraded zone. Price returns to fill it — every time.",
    anatomy:["C1 — Setup candle before the move","C2 — Displacement candle (the explosive move)","C3 — Confirmation candle after the move","GAP — Between C1 wick and C3 wick. No overlap = valid","50% MIDPOINT — Equilibrium. Highest probability entry"],
    rules:["Bullish FVG: C1 high BELOW C3 low → demand zone","Bearish FVG: C1 low ABOVE C3 high → supply zone","50% midpoint entry = tightest stop, best RR","FVG fully closed by candle body = INVALID","Killzone FVGs are 10x more reliable than random FVGs"],
@@ -1571,7 +1577,7 @@ const CONCEPTS=[
    rules:["ONLY trade London and NY AM killzones","Asia range = liquidity London/NY will hunt","NY Lunch = zero trades, zero exceptions","Silver Bullet windows are inside killzones","Set phone alarms for every killzone open"],
    entry:"No entry outside killzones. London: hunt Asian range sweeps. NY AM: hunt London H/L sweeps.",
    tip:"Your edge is TIME. 3 hours per day maximum. This discipline alone transforms results."},
-  {id:7,icon:<Zap size={18} style={{color:"#F5C842"}}/>,c:"#F5C842",title:"SILVER BULLET",short:"SB",grade:"ADVANCED",
+  {id:7,icon:<Zap size={18} style={{color:"#EA580C"}}/>,c:"#EA580C",title:"SILVER BULLET",short:"SB",grade:"ADVANCED",
    def:"3 defined 1-hour windows. Sweep + MSS + FVG within the window = entry. 70–80% documented win rate with strict execution.",
    anatomy:["WINDOW 1: 10–11AM NY (5PM–6PM EAT)","WINDOW 2: 2–3PM NY (9PM–10PM EAT)","WINDOW 3: 8–9PM NY (3AM–4AM EAT)","SETUP: Sweep → CHoCH → FVG — all inside the window"],
    rules:["ONLY inside one of the 3 windows — never outside","Mark Asian range — London sweeps it first","After sweep: 1M/2M for CHoCH then FVG = entry","Stop beyond sweep wick, not just FVG edge","No clean setup in window = NO TRADE. Walk away."],
@@ -1611,7 +1617,7 @@ const CONCEPTS=[
 
 // ─── SETUPS DATA ──────────────────────────────────────────────────────────
 const SETUPS=[
-  {id:1,icon:<Sunrise size={20} style={{color:"#F5C842"}}/>,c:"#F5C842",title:"LONDON OPEN SWEEP",grade:"A+",rr:"3:1–8:1",pairs:"XAUUSD · EURUSD · GBPUSD",session:"London · 9AM–12PM EAT",
+  {id:1,icon:<Sunrise size={20} style={{color:"#EA580C"}}/>,c:"#EA580C",title:"LONDON OPEN SWEEP",grade:"A+",rr:"3:1–8:1",pairs:"XAUUSD · EURUSD · GBPUSD",session:"London · 9AM–12PM EAT",
    summary:"Asia builds range. London sweeps one side. Sweep + MSS + FVG = entry. Most consistent ICT setup — appears 4–5x per week.",
    steps:["Mark Asian session HIGH and LOW before 9AM EAT","Confirm 4H HTF bias and Draw on Liquidity","At London open: watch which side price moves toward","Wait for SWEEP of Asian H or L (wick beyond + close back)","Drop to 1M: wait for CHoCH/MSS after the sweep","FVG formed by MSS displacement = limit order entry","Stop: 3–5 pips beyond the sweep wick","Target: today's HTF Draw on Liquidity"],
    tip:"Asian range is built every night without fail. London sweeps it every morning. The pattern never changes."},
@@ -1741,7 +1747,7 @@ function PairSymbol({sym, c, size=32}){
 
 const PAIRS_DATA=[
   {
-    pair:"XAUUSD",icon:"XAU",c:"#F5C842",name:"Gold / U.S. Dollar",
+    pair:"XAUUSD",icon:"XAU",c:"#EA580C",name:"Gold / U.S. Dollar",
     type:"METAL",rank:1,difficulty:"INTERMEDIATE",
     spread:"0.20–1.50 pts",adr:"1,500–3,500 pts",vol:"⭐⭐⭐⭐⭐",
     why:"ICT's most traded instrument. Gold responds to institutional order flow with exceptional precision — FVGs fill consistently, Order Blocks hold cleanly, and liquidity sweeps are textbook. The Asian session builds a tight range every night that London sweeps without fail. Arguably the best instrument in the world for the ICT methodology.",
@@ -1906,7 +1912,7 @@ const PAIRS_DATA=[
     ],
   },
   {
-    pair:"US30",icon:"DJI",c:"#F5C842",name:"Dow Jones Industrial Average",
+    pair:"US30",icon:"DJI",c:"#EA580C",name:"Dow Jones Industrial Average",
     type:"INDEX",rank:6,difficulty:"INTERMEDIATE",
     spread:"1.00–3.00 pts",adr:"200–600 pts",vol:"⭐⭐⭐⭐",
     why:"The Dow Jones tracks 30 of the largest US blue-chip companies. Smoother price action than NAS100 — lower tech weighting means less sensitivity to earnings volatility. Considered easier to read than NAS100 for ICT beginners transitioning to indices. Excellent for the ICT fractal model on higher timeframes. Responds cleanly to the NY AM killzone.",
@@ -2008,22 +2014,23 @@ const PAIRS_DATA=[
 
 // ─── JOURNAL ─────────────────────────────────────────────────────────────
 const SETUP_OPTS=["FVG","IFVG","Order Block","Silver Bullet","London Open Sweep","OTE+FVG","Liquidity Sweep","Judas Swing","Breaker Block","HTF OB+LTF FVG","PO3"];
-const SC={"FVG":"#F5C842","IFVG":"#38BDF8","Order Block":"#00E87A","Silver Bullet":"#F5C842","London Open Sweep":"#38BDF8","OTE+FVG":"#FB923C","Liquidity Sweep":"#F472B6","Judas Swing":"#A78BFA","Breaker Block":"#FB923C","HTF OB+LTF FVG":"#00E87A","PO3":"#F472B6"};
+const SC={"FVG":"#EA580C","IFVG":"#38BDF8","Order Block":"#00E87A","Silver Bullet":"#EA580C","London Open Sweep":"#38BDF8","OTE+FVG":"#FB923C","Liquidity Sweep":"#F472B6","Judas Swing":"#A78BFA","Breaker Block":"#FB923C","HTF OB+LTF FVG":"#00E87A","PO3":"#F472B6"};
 
-function JournalTab(){
+function JournalTab({initialEntry=null,onMount=null}){
   const[trades,setTrades]=useState([]);
   const[loading,setLoading]=useState(true);
-  const[adding,setAdding]=useState(false);
+  const[adding,setAdding]=useState(!!initialEntry);
   const[view,setView]=useState("log"); // "log" | "stats"
   const[expandedId,setExpandedId]=useState(null);
   const[form,setForm]=useState({
     date:new Date().toISOString().split("T")[0],
-    pair:"XAUUSD",dir:"LONG",setup:"FVG",tf:"5M",
+    pair:initialEntry?.pair||"XAUUSD",dir:initialEntry?.dir||"LONG",setup:"FVG",tf:"5M",
     session:"London",riskPct:"1",
     entry:"",sl:"",tp:"",exit:"",result:"WIN",rr:"",notes:""
   });
 
   useEffect(()=>{(async()=>{const d=await store.getJSON("v20_trades");if(d)setTrades(d);setLoading(false);})();},[]);
+  useEffect(()=>{if(onMount)onMount();},[]);
   const saveT=async t=>store.set("v20_trades",JSON.stringify(t));
 
   const add=()=>{
@@ -2113,13 +2120,13 @@ function JournalTab(){
       {trades.length>0&&(
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(105px,1fr))",gap:"9px",marginBottom:"18px"}}>
           {[
-            {l:"TRADES",  v:trades.length,                       c:"#F5C842"},
-            {l:"WIN RATE",v:`${wr}%`,                            c:wr>=60?"#00E87A":wr>=50?"#F5C842":"#F87171"},
+            {l:"TRADES",  v:trades.length,                       c:"#EA580C"},
+            {l:"WIN RATE",v:`${wr}%`,                            c:wr>=60?"#00E87A":wr>=50?"#EA580C":"#F87171"},
             {l:"WINS",    v:wins.length,                         c:"#00E87A"},
             {l:"LOSSES",  v:losses.length,                       c:"#F87171"},
-            {l:"AVG RR",  v:`${avgRR}:1`,                        c:avgRR>=2?"#00E87A":avgRR>=1.5?"#F5C842":"#FB923C"},
+            {l:"AVG RR",  v:`${avgRR}:1`,                        c:avgRR>=2?"#00E87A":avgRR>=1.5?"#EA580C":"#FB923C"},
             {l:"TOTAL P&L",v:`${totalPnl>=0?"+":""}${Number(totalPnl).toFixed(1)}%`, c:totalPnl>=0?"#00E87A":"#F87171"},
-            {l:"STREAK",  v:`${streak} ${streakType}`,           c:streakType==="WIN"?"#00E87A":streakType==="LOSS"?"#F87171":"#F5C842"},
+            {l:"STREAK",  v:`${streak} ${streakType}`,           c:streakType==="WIN"?"#00E87A":streakType==="LOSS"?"#F87171":"#EA580C"},
           ].map((s,i)=>(
             <div key={i} className="card" style={{padding:"12px",textAlign:"center",borderColor:`${s.c}20`,animation:`countUp .4s ${i*.05}s ease both`}}>
               <div className="disp" style={{fontSize:"clamp(16px,3.5vw,24px)",color:s.c,textShadow:`0 0 14px ${s.c}44`,letterSpacing:".05em"}}>{s.v}</div>
@@ -2133,7 +2140,7 @@ function JournalTab(){
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"16px",flexWrap:"wrap",gap:"8px"}}>
         <div style={{display:"flex",gap:"6px"}}>
           {["log","stats"].map(v=>(
-            <button key={v} onClick={()=>setView(v)} style={{padding:"8px 18px",background:view===v?"rgba(245,200,66,0.1)":"rgba(255,255,255,0.03)",border:`1px solid ${view===v?"rgba(245,200,66,0.4)":"var(--b2)"}`,borderRadius:"8px",color:view===v?"var(--gold)":"var(--mid)",fontWeight:700,fontSize:"12px",cursor:"pointer",transition:"all .18s",letterSpacing:".08em",outline:"none",textTransform:"uppercase"}}>
+            <button key={v} onClick={()=>setView(v)} style={{padding:"8px 18px",background:view===v?"rgba(234,88,12,0.1)":"rgba(255,255,255,0.03)",border:`1px solid ${view===v?"rgba(234,88,12,0.4)":"var(--b2)"}`,borderRadius:"8px",color:view===v?"var(--gold)":"var(--mid)",fontWeight:700,fontSize:"12px",cursor:"pointer",transition:"all .18s",letterSpacing:".08em",outline:"none",textTransform:"uppercase"}}>
               {v==="log"?<><BookMarked size={13} style={{marginRight:"4px"}}/>Trade Log</>:<><BarChart2 size={13} style={{marginRight:"4px"}}/>Analytics</>}
             </button>
           ))}
@@ -2147,7 +2154,7 @@ function JournalTab(){
 
       {/* ── ADD FORM ── */}
       {view==="log"&&adding&&(
-        <div className="card" style={{padding:"22px",marginBottom:"18px",animation:"slideDown .25s ease",borderColor:"rgba(245,200,66,0.2)"}}>
+        <div className="card" style={{padding:"22px",marginBottom:"18px",animation:"slideDown .25s ease",borderColor:"rgba(234,88,12,0.2)"}}>
           <div style={{fontWeight:700,fontSize:"14px",color:"var(--gold)",marginBottom:"16px",display:"flex",alignItems:"center",gap:"8px"}}>
             <BookMarked size={15}/>LOG NEW TRADE
           </div>
@@ -2207,8 +2214,8 @@ function JournalTab(){
                   <span className="badge" style={{color:SC[t.setup]||"var(--mid)",borderColor:`${SC[t.setup]||"var(--b2)"}44`,fontSize:"8px"}}>{t.setup}</span>
                   {t.session&&<span className="mono" style={{fontSize:"9px",color:"var(--dim)"}}>{t.session}</span>}
                   {t.rr>0&&<span className="mono" style={{fontSize:"10px",color:"var(--mid)",flexShrink:0}}>{t.rr}:1</span>}
-                  {pnl!=null&&<span className="mono" style={{fontSize:"10px",color:pnl>0?"#00E87A":pnl<0?"#F87171":"#F5C842",flexShrink:0,fontWeight:700}}>{pnl>0?"+":""}{pnl.toFixed(1)}%</span>}
-                  <span className="disp" style={{fontSize:"17px",color:t.result==="WIN"?"#00E87A":t.result==="BE"?"#F5C842":"#F87171",marginLeft:"auto",letterSpacing:".08em",textShadow:t.result==="WIN"?"0 0 10px #00E87A55":t.result==="BE"?"0 0 10px #F5C84255":"0 0 10px #F8717155",flexShrink:0}}>{t.result}</span>
+                  {pnl!=null&&<span className="mono" style={{fontSize:"10px",color:pnl>0?"#00E87A":pnl<0?"#F87171":"#EA580C",flexShrink:0,fontWeight:700}}>{pnl>0?"+":""}{pnl.toFixed(1)}%</span>}
+                  <span className="disp" style={{fontSize:"17px",color:t.result==="WIN"?"#00E87A":t.result==="BE"?"#EA580C":"#F87171",marginLeft:"auto",letterSpacing:".08em",textShadow:t.result==="WIN"?"0 0 10px #00E87A55":t.result==="BE"?"0 0 10px #EA580C55":"0 0 10px #F8717155",flexShrink:0}}>{t.result}</span>
                   <ChevronRight size={12} style={{color:"var(--dim)",transform:isEx?"rotate(90deg)":"none",transition:"transform .2s",flexShrink:0}}/>
                   <button onClick={e=>{e.stopPropagation();del(t.id);}} style={{background:"none",border:"none",color:"var(--dim)",cursor:"pointer",fontSize:"11px",padding:"2px 6px",fontFamily:"'Share Tech Mono',monospace",flexShrink:0}}><X size={11}/></button>
                 </div>
@@ -2222,7 +2229,7 @@ function JournalTab(){
                         {l:"TP",      v:t.tp||"—",       c:"#00E87A"},
                         {l:"EXIT",    v:t.exit||"—",     c:"var(--gold)"},
                         {l:"RISK %",  v:t.riskPct?`${t.riskPct}%`:"—",c:"#FB923C"},
-                        {l:"P&L",     v:pnl!=null?`${pnl>0?"+":""}${pnl.toFixed(1)}%`:"—",c:pnl>0?"#00E87A":pnl<0?"#F87171":"#F5C842"},
+                        {l:"P&L",     v:pnl!=null?`${pnl>0?"+":""}${pnl.toFixed(1)}%`:"—",c:pnl>0?"#00E87A":pnl<0?"#F87171":"#EA580C"},
                       ].map((s,si)=>(
                         <div key={si} style={{padding:"8px 10px",background:"var(--s2)",borderRadius:"7px",border:`1px solid ${s.c}18`}}>
                           <div className="mono" style={{fontSize:"7px",color:"var(--dim)",letterSpacing:".15em",marginBottom:"3px"}}>{s.l}</div>
@@ -2259,7 +2266,7 @@ function JournalTab(){
                 const pnl=parseFloat(t.pnlPct)||0;
                 const h=Math.min(Math.abs(pnl)*15,55)+5;
                 return(
-                  <div key={i} style={{flex:1,height:`${h}px`,background:pnl>0?"rgba(0,232,122,0.6)":pnl<0?"rgba(248,113,113,0.6)":"rgba(245,200,66,0.5)",borderRadius:"2px 2px 0 0",minWidth:"4px",transition:"height .3s"}} title={`${t.pair} ${pnl>0?"+":""}${pnl.toFixed(1)}%`}/>
+                  <div key={i} style={{flex:1,height:`${h}px`,background:pnl>0?"rgba(0,232,122,0.6)":pnl<0?"rgba(248,113,113,0.6)":"rgba(234,88,12,0.5)",borderRadius:"2px 2px 0 0",minWidth:"4px",transition:"height .3s"}} title={`${t.pair} ${pnl>0?"+":""}${pnl.toFixed(1)}%`}/>
                 );
               })}
             </div>
@@ -2272,17 +2279,17 @@ function JournalTab(){
           {/* Best setup + Best pair side by side */}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"14px"}}>
             {/* Setup breakdown */}
-            <div className="card" style={{padding:"18px 20px",borderColor:"rgba(245,200,66,0.14)"}}>
+            <div className="card" style={{padding:"18px 20px",borderColor:"rgba(234,88,12,0.14)"}}>
               <div className="mono" style={{fontSize:"9px",color:"var(--gold)",letterSpacing:".3em",marginBottom:"12px",display:"flex",alignItems:"center",gap:"6px"}}><Target size={11}/>BY SETUP</div>
               <div style={{display:"grid",gap:"8px"}}>
                 {setupStats.slice(0,5).map((s,i)=>(
                   <div key={i}>
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:"3px"}}>
                       <span style={{fontSize:"11px",color:"var(--muted)",fontWeight:600}}>{s.setup}</span>
-                      <span className="mono" style={{fontSize:"10px",color:s.wr>=60?"#00E87A":s.wr>=50?"#F5C842":"#F87171",fontWeight:700}}>{s.wr}% · {s.total}T</span>
+                      <span className="mono" style={{fontSize:"10px",color:s.wr>=60?"#00E87A":s.wr>=50?"#EA580C":"#F87171",fontWeight:700}}>{s.wr}% · {s.total}T</span>
                     </div>
                     <div style={{height:"4px",background:"var(--b2)",borderRadius:"2px",overflow:"hidden"}}>
-                      <div style={{height:"100%",background:s.wr>=60?"#00E87A":s.wr>=50?"#F5C842":"#F87171",width:`${s.wr}%`,borderRadius:"2px",transition:"width .6s ease"}}/>
+                      <div style={{height:"100%",background:s.wr>=60?"#00E87A":s.wr>=50?"#EA580C":"#F87171",width:`${s.wr}%`,borderRadius:"2px",transition:"width .6s ease"}}/>
                     </div>
                   </div>
                 ))}
@@ -2297,10 +2304,10 @@ function JournalTab(){
                   <div key={i}>
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:"3px"}}>
                       <span style={{fontSize:"11px",color:"var(--muted)",fontWeight:600}}>{p.pair}</span>
-                      <span className="mono" style={{fontSize:"10px",color:p.wr>=60?"#00E87A":p.wr>=50?"#F5C842":"#F87171",fontWeight:700}}>{p.wr}% · {p.avgRR}R</span>
+                      <span className="mono" style={{fontSize:"10px",color:p.wr>=60?"#00E87A":p.wr>=50?"#EA580C":"#F87171",fontWeight:700}}>{p.wr}% · {p.avgRR}R</span>
                     </div>
                     <div style={{height:"4px",background:"var(--b2)",borderRadius:"2px",overflow:"hidden"}}>
-                      <div style={{height:"100%",background:p.wr>=60?"#00E87A":p.wr>=50?"#F5C842":"#F87171",width:`${p.wr}%`,borderRadius:"2px",transition:"width .6s ease"}}/>
+                      <div style={{height:"100%",background:p.wr>=60?"#00E87A":p.wr>=50?"#EA580C":"#F87171",width:`${p.wr}%`,borderRadius:"2px",transition:"width .6s ease"}}/>
                     </div>
                   </div>
                 ))}
@@ -2317,10 +2324,10 @@ function JournalTab(){
                   <div key={i}>
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:"3px"}}>
                       <span style={{fontSize:"11px",color:"var(--muted)",fontWeight:600}}>{d.day}</span>
-                      <span className="mono" style={{fontSize:"10px",color:d.wr>=60?"#00E87A":d.wr>=50?"#F5C842":"#F87171",fontWeight:700}}>{d.wr}% · {d.total}T</span>
+                      <span className="mono" style={{fontSize:"10px",color:d.wr>=60?"#00E87A":d.wr>=50?"#EA580C":"#F87171",fontWeight:700}}>{d.wr}% · {d.total}T</span>
                     </div>
                     <div style={{height:"4px",background:"var(--b2)",borderRadius:"2px",overflow:"hidden"}}>
-                      <div style={{height:"100%",background:d.wr>=60?"#00E87A":d.wr>=50?"#F5C842":"#F87171",width:`${d.wr}%`,borderRadius:"2px",transition:"width .6s ease"}}/>
+                      <div style={{height:"100%",background:d.wr>=60?"#00E87A":d.wr>=50?"#EA580C":"#F87171",width:`${d.wr}%`,borderRadius:"2px",transition:"width .6s ease"}}/>
                     </div>
                   </div>
                 ))}
@@ -2334,10 +2341,10 @@ function JournalTab(){
                   <div key={i}>
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:"3px"}}>
                       <span style={{fontSize:"11px",color:"var(--muted)",fontWeight:600}}>{s.session}</span>
-                      <span className="mono" style={{fontSize:"10px",color:s.wr>=60?"#00E87A":s.wr>=50?"#F5C842":"#F87171",fontWeight:700}}>{s.wr}% · {s.total}T</span>
+                      <span className="mono" style={{fontSize:"10px",color:s.wr>=60?"#00E87A":s.wr>=50?"#EA580C":"#F87171",fontWeight:700}}>{s.wr}% · {s.total}T</span>
                     </div>
                     <div style={{height:"4px",background:"var(--b2)",borderRadius:"2px",overflow:"hidden"}}>
-                      <div style={{height:"100%",background:s.wr>=60?"#00E87A":s.wr>=50?"#F5C842":"#F87171",width:`${s.wr}%`,borderRadius:"2px",transition:"width .6s ease"}}/>
+                      <div style={{height:"100%",background:s.wr>=60?"#00E87A":s.wr>=50?"#EA580C":"#F87171",width:`${s.wr}%`,borderRadius:"2px",transition:"width .6s ease"}}/>
                     </div>
                   </div>
                 ))}
@@ -2347,8 +2354,8 @@ function JournalTab(){
 
           {/* Insights */}
           {trades.length>=5&&(
-            <div className="card" style={{padding:"18px 22px",borderColor:"rgba(245,200,66,0.15)",background:"linear-gradient(135deg,rgba(245,200,66,0.04),transparent)"}}>
-              <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#F5C842,transparent)",borderRadius:"12px 12px 0 0"}}/>
+            <div className="card" style={{padding:"18px 22px",borderColor:"rgba(234,88,12,0.15)",background:"linear-gradient(135deg,rgba(234,88,12,0.04),transparent)"}}>
+              <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#EA580C,transparent)",borderRadius:"12px 12px 0 0"}}/>
               <div className="mono" style={{fontSize:"9px",color:"var(--gold)",letterSpacing:".3em",marginBottom:"12px",display:"flex",alignItems:"center",gap:"6px"}}><Zap size={11}/>EDGE INSIGHTS</div>
               <div style={{display:"grid",gap:"8px"}}>
                 {[
@@ -2391,18 +2398,18 @@ function CalcTab(){
     <>
       <div style={{display:"flex",gap:"8px",marginBottom:"24px",flexWrap:"wrap"}}>
         {["POSITION SIZE","RISK / REWARD","DAILY TARGETS","BREAKEVEN"].map((l,i)=>(
-          <button key={i} onClick={()=>setMode(i)} style={{flex:"1 1 auto",padding:"11px 16px",background:mode===i?"rgba(245,200,66,0.1)":"rgba(255,255,255,0.03)",border:`1px solid ${mode===i?"rgba(245,200,66,0.4)":"var(--b2)"}`,color:mode===i?"var(--gold)":"var(--mid)",borderRadius:"8px",fontWeight:600,fontSize:"12px",cursor:"pointer",transition:"all .18s",letterSpacing:".03em"}}>{l}</button>
+          <button key={i} onClick={()=>setMode(i)} style={{flex:"1 1 auto",padding:"11px 16px",background:mode===i?"rgba(234,88,12,0.1)":"rgba(255,255,255,0.03)",border:`1px solid ${mode===i?"rgba(234,88,12,0.4)":"var(--b2)"}`,color:mode===i?"var(--gold)":"var(--mid)",borderRadius:"8px",fontWeight:600,fontSize:"12px",cursor:"pointer",transition:"all .18s",letterSpacing:".03em"}}>{l}</button>
         ))}
       </div>
       {mode===0&&(
-        <div className="card" style={{padding:"24px",borderColor:"rgba(245,200,66,0.18)",borderRadius:"12px"}}>
+        <div className="card" style={{padding:"24px",borderColor:"rgba(234,88,12,0.18)",borderRadius:"12px"}}>
           <div className="disp" style={{fontSize:"22px",color:"var(--gold)",letterSpacing:".08em",marginBottom:"20px"}}>POSITION SIZE CALCULATOR</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(168px,1fr))",gap:"16px",marginBottom:"20px"}}>
             {[{l:"ACCOUNT ($)",v:acct,s:setAcct,min:100,max:100000,step:100,d:`$${acct.toLocaleString()}`},{l:"RISK %",v:rPct,s:setRPct,min:0.5,max:5,step:0.5,d:`${rPct}%`},{l:"STOP (pips/pts)",v:slPips,s:setSlPips,min:1,max:200,step:1,d:`${slPips} pts`}].map((f,i)=>(
               <div key={i}>
                 <div className="mono" style={{fontSize:"9px",color:"var(--dim)",letterSpacing:".2em",marginBottom:"8px"}}>{f.l}</div>
-                <div className="disp" style={{fontSize:"clamp(20px,4vw,28px)",color:"var(--gold)",marginBottom:"8px",textShadow:"0 0 16px rgba(245,200,66,0.3)"}}>{f.d}</div>
-                <input type="range" min={f.min} max={f.max} step={f.step} value={f.v} onChange={e=>f.s(Number(e.target.value))} style={{width:"100%",accentColor:"#F5C842",cursor:"pointer"}}/>
+                <div className="disp" style={{fontSize:"clamp(20px,4vw,28px)",color:"var(--gold)",marginBottom:"8px",textShadow:"0 0 16px rgba(234,88,12,0.3)"}}>{f.d}</div>
+                <input type="range" min={f.min} max={f.max} step={f.step} value={f.v} onChange={e=>f.s(Number(e.target.value))} style={{width:"100%",accentColor:"#EA580C",cursor:"pointer"}}/>
               </div>
             ))}
             <div>
@@ -2411,14 +2418,14 @@ function CalcTab(){
             </div>
           </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(145px,1fr))",gap:"10px",paddingTop:"18px",borderTop:"1px solid var(--b1)"}}>
-            {[{l:"RISK AMT",v:`$${ra}`,c:"#F87171"},{l:"LOT SIZE",v:`${ls}`,c:"#00E87A"},{l:"PIP VALUE",v:`$${pv}/lot`,c:"#38BDF8"},{l:"AT 2:1 WIN",v:`$${ra*2}`,c:"#00E87A"},{l:"AT 3:1 WIN",v:`$${ra*3}`,c:"#F5C842"},{l:"AT 5:1 WIN",v:`$${ra*5}`,c:"#A78BFA"}].map((s,i)=>(
+            {[{l:"RISK AMT",v:`$${ra}`,c:"#F87171"},{l:"LOT SIZE",v:`${ls}`,c:"#00E87A"},{l:"PIP VALUE",v:`$${pv}/lot`,c:"#38BDF8"},{l:"AT 2:1 WIN",v:`$${ra*2}`,c:"#00E87A"},{l:"AT 3:1 WIN",v:`$${ra*3}`,c:"#EA580C"},{l:"AT 5:1 WIN",v:`$${ra*5}`,c:"#A78BFA"}].map((s,i)=>(
               <div key={i} className="card" style={{padding:"14px 12px",textAlign:"center",borderColor:`${s.c}22`}}>
                 <div className="disp" style={{fontSize:"clamp(16px,3vw,22px)",color:s.c,textShadow:`0 0 12px ${s.c}44`}}>{s.v}</div>
                 <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".18em",marginTop:"4px"}}>{s.l}</div>
               </div>
             ))}
           </div>
-          <div style={{marginTop:"14px",padding:"14px 16px",background:"rgba(245,200,66,0.04)",borderRadius:"8px",border:"1px solid rgba(245,200,66,0.12)",fontSize:"13px",color:"var(--muted)",lineHeight:"1.7"}}>
+          <div style={{marginTop:"14px",padding:"14px 16px",background:"rgba(234,88,12,0.04)",borderRadius:"8px",border:"1px solid rgba(234,88,12,0.12)",fontSize:"13px",color:"var(--muted)",lineHeight:"1.7"}}>
             <span style={{color:"var(--gold)",fontWeight:700}}>ICT RULE — </span>Never risk more than 1–2% per trade. $1,000 account · 1% risk · 3:1 RR = $30 profit. 5 wins/week = $150 = 15% monthly. That's elite.
           </div>
         </div>
@@ -2436,7 +2443,7 @@ function CalcTab(){
           </div>
           {ent&&slV&&tpV?(
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(138px,1fr))",gap:"10px",animation:"countUp 0.3s ease"}}>
-              {[{l:"RISK",v:`${Math.abs(parseFloat(ent)-parseFloat(slV)).toFixed(2)} pts`,c:"#F87171"},{l:"REWARD",v:`${Math.abs(parseFloat(tpV)-parseFloat(ent)).toFixed(2)} pts`,c:"#00E87A"},{l:"RR RATIO",v:`1:${rr}`,c:rr>=2?"#00E87A":rr>=1.5?"#F5C842":"#F87171"},{l:"GRADE",v:rr>=3?"A+ SETUP":rr>=2?"A SETUP":rr>=1.5?"B SETUP":"SKIP IT",c:rr>=3?"#00E87A":rr>=2?"#F5C842":rr>=1.5?"#FB923C":"#F87171"}].map((s,i)=>(
+              {[{l:"RISK",v:`${Math.abs(parseFloat(ent)-parseFloat(slV)).toFixed(2)} pts`,c:"#F87171"},{l:"REWARD",v:`${Math.abs(parseFloat(tpV)-parseFloat(ent)).toFixed(2)} pts`,c:"#00E87A"},{l:"RR RATIO",v:`1:${rr}`,c:rr>=2?"#00E87A":rr>=1.5?"#EA580C":"#F87171"},{l:"GRADE",v:rr>=3?"A+ SETUP":rr>=2?"A SETUP":rr>=1.5?"B SETUP":"SKIP IT",c:rr>=3?"#00E87A":rr>=2?"#EA580C":rr>=1.5?"#FB923C":"#F87171"}].map((s,i)=>(
                 <div key={i} className="card" style={{padding:"16px 12px",textAlign:"center",borderColor:`${s.c}25`}}>
                   <div className="disp" style={{fontSize:"clamp(18px,4vw,24px)",color:s.c,textShadow:`0 0 16px ${s.c}55`}}>{s.v}</div>
                   <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".18em",marginTop:"4px"}}>{s.l}</div>
@@ -2472,7 +2479,7 @@ function CalcTab(){
                   <td style={{padding:"12px",fontWeight:700,color:row.star?"#00E87A":"var(--muted)"}}>{row.t} {row.star&&<Star size={12} fill="#00E87A" strokeWidth={0} style={{color:"#00E87A",verticalAlign:"middle"}}/>}</td>
                   <td className="mono" style={{padding:"12px",color:"#F87171"}}>${r}</td>
                   <td className="mono" style={{padding:"12px",color:"#00E87A"}}>${r*2}</td>
-                  <td className="mono" style={{padding:"12px",color:"#F5C842"}}>${r*3}</td>
+                  <td className="mono" style={{padding:"12px",color:"#EA580C"}}>${r*3}</td>
                   <td className="mono" style={{padding:"12px",color:"#A78BFA"}}>${r*5}</td>
                   <td className="mono" style={{padding:"12px",color:"#38BDF8"}}>${r*3*22}</td>
                 </tr>;
@@ -2592,7 +2599,7 @@ function AuthScreen({openAuthModal}){
 
   const FAQS=[
     {q:"Is this suitable for complete beginners?",a:"Yes. Level 1 assumes no prior trading knowledge and explains how markets work at the institutional level from scratch. By Level 3 you will be identifying and executing real ICT setups. Many members had zero trading experience when they joined."},
-    {q:"How is this different from ICT's free YouTube content?",a:"ICT's free content spans thousands of hours with no structure. You can spend months watching without knowing how the pieces connect. Trading Vault distils it into 17 ordered lessons, plus a professional daily bias you can follow in real time every session — not just theory."},
+    {q:"How is this different from ICT's free YouTube content?",a:"ICT's free content spans thousands of hours with no structure. You can spend months watching without knowing how the pieces connect. BLAZEZONE distils it into 17 ordered lessons, plus a professional daily bias you can follow in real time every session — not just theory."},
     {q:"Do I need a funded account to benefit?",a:"No. The course, daily bias, journal, and calculators work on demo. Many members spend 1–3 months on demo first to build consistency. The tools develop your edge — they don't rush you into risking real money."},
     {q:"How does M-PESA payment work?",a:"After clicking Join, you will see our M-PESA paybill or till number with the exact amount. Send the payment with your email as the account reference. We verify and activate within 1 hour — usually much faster."},
     {q:"Is there a free trial?",a:"Levels 1 and 2 of the ICT course are partially accessible before upgrading, and the live killzone clock is always free. This gives you a real sense of platform quality before committing."},
@@ -2608,22 +2615,22 @@ function AuthScreen({openAuthModal}){
         .lp-reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
         .lp-reveal.lp-vis{opacity:1;transform:translateY(0);}
         .lp-d1{transition-delay:.1s !important;} .lp-d2{transition-delay:.2s !important;} .lp-d3{transition-delay:.3s !important;} .lp-d4{transition-delay:.4s !important;}
-        .lp-btn{background:linear-gradient(135deg,#F5C842,#FB923C);border:none;color:#07070F;border-radius:10px;padding:14px 28px;font-weight:800;font-size:14px;cursor:pointer;letter-spacing:.03em;box-shadow:0 4px 24px rgba(245,200,66,0.35);transition:all .2s;outline:none;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:8px;}
-        .lp-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,200,66,0.5);}
+        .lp-btn{background:linear-gradient(135deg,#EA580C,#FB923C);border:none;color:#07070F;border-radius:10px;padding:14px 28px;font-weight:800;font-size:14px;cursor:pointer;letter-spacing:.03em;box-shadow:0 4px 24px rgba(234,88,12,0.35);transition:all .2s;outline:none;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:8px;}
+        .lp-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(234,88,12,0.5);}
         .lp-ghost{background:none;border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.7);border-radius:10px;padding:13px 24px;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s;outline:none;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:8px;}
         .lp-ghost:hover{border-color:rgba(255,255,255,0.4);color:#fff;}
         @keyframes lp-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
         @keyframes lp-float2{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-10px) rotate(-2deg);}}
         @keyframes lp-float3{0%,100%{transform:translateY(0) rotate(2deg);}50%{transform:translateY(-6px) rotate(2deg);}}
         @keyframes lp-ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-        @keyframes lp-glow{0%,100%{box-shadow:0 0 40px rgba(245,200,66,0.08);}50%{box-shadow:0 0 80px rgba(245,200,66,0.18),0 0 0 1px rgba(245,200,66,0.2);}}
+        @keyframes lp-glow{0%,100%{box-shadow:0 0 40px rgba(234,88,12,0.08);}50%{box-shadow:0 0 80px rgba(234,88,12,0.18),0 0 0 1px rgba(234,88,12,0.2);}}
         @keyframes lp-msg{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:translateX(0);}}
         .lp-faq-a{overflow:hidden;transition:max-height .35s ease,opacity .3s ease,padding .3s ease;}
         .lp-faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 0;background:none;border:none;cursor:pointer;text-align:left;color:var(--text);font-size:15px;font-weight:600;gap:16px;outline:none;font-family:'Inter',sans-serif;transition:color .15s;}
         .lp-faq-q:hover{color:var(--gold);}
         .lp-pcard{background:rgba(13,13,28,0.7);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:26px 22px;position:relative;overflow:hidden;transition:transform .2s;}
         .lp-pcard:hover{transform:translateY(-3px);}
-        .lp-feat{background:linear-gradient(135deg,rgba(245,200,66,0.05),rgba(245,200,66,0.02));border:1px solid rgba(245,200,66,0.25);animation:lp-glow 4s infinite;}
+        .lp-feat{background:linear-gradient(135deg,rgba(234,88,12,0.05),rgba(234,88,12,0.02));border:1px solid rgba(234,88,12,0.25);animation:lp-glow 4s infinite;}
         .discord-row{display:flex;gap:10px;padding:8px 14px;transition:background .15s;}
         .discord-row:hover{background:rgba(255,255,255,0.03);}
         .lp-hero-cols{display:flex;align-items:center;gap:clamp(24px,4vw,60px);width:100%;max-width:1200px;margin:0 auto;position:relative;z-index:1;}
@@ -2643,26 +2650,26 @@ function AuthScreen({openAuthModal}){
         }
         @media(max-width:600px){.lp-btn,.lp-ghost{width:100%;justify-content:center;}}
         @keyframes lp-shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
-        @keyframes lp-badge-pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,200,66,0);}60%{box-shadow:0 0 0 10px rgba(245,200,66,0);}}
+        @keyframes lp-badge-pulse{0%,100%{box-shadow:0 0 0 0 rgba(234,88,12,0);}60%{box-shadow:0 0 0 10px rgba(234,88,12,0);}}
         @keyframes lp-cta-bg{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
         @keyframes lp-shimmer-text{0%{background-position:-200% center;}100%{background-position:200% center;}}
         .lp-step-card{transition:transform .2s ease,box-shadow .2s ease;}
         .lp-step-card:hover{transform:translateY(-6px) !important;box-shadow:0 20px 50px rgba(0,0,0,0.65) !important;}
-        .lp-steps-line{position:absolute;top:64px;left:calc(16.67% + 44px);right:calc(16.67% + 44px);height:0;border-top:1px dashed rgba(245,200,66,0.2);z-index:0;}
+        .lp-steps-line{position:absolute;top:64px;left:calc(16.67% + 44px);right:calc(16.67% + 44px);height:0;border-top:1px dashed rgba(234,88,12,0.2);z-index:0;}
         .lp-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
         @media(max-width:700px){.lp-steps-line{display:none !important;}.lp-footer-grid{grid-template-columns:1fr !important;gap:24px !important;}}
-        @keyframes mathGlow{0%,100%{box-shadow:0 0 0 0 rgba(245,200,66,0);}50%{box-shadow:0 0 32px rgba(245,200,66,0.18),0 0 0 1px rgba(245,200,66,0.15);}}
+        @keyframes mathGlow{0%,100%{box-shadow:0 0 0 0 rgba(234,88,12,0);}50%{box-shadow:0 0 32px rgba(234,88,12,0.18),0 0 0 1px rgba(234,88,12,0.15);}}
         .math-two-col{display:grid;grid-template-columns:55% 45%;gap:40px;align-items:start;}
         input.math-slider{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;outline:none;cursor:pointer;border:none;}
-        input.math-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#F5C842;cursor:pointer;box-shadow:0 0 10px rgba(245,200,66,0.5);border:2px solid #07070F;margin-top:-8px;}
+        input.math-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#EA580C;cursor:pointer;box-shadow:0 0 10px rgba(234,88,12,0.5);border:2px solid #07070F;margin-top:-8px;}
         input.math-slider::-webkit-slider-runnable-track{height:5px;border-radius:3px;}
-        input.math-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#F5C842;cursor:pointer;border:2px solid #07070F;}
+        input.math-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#EA580C;cursor:pointer;border:2px solid #07070F;}
         @media(max-width:860px){.math-two-col{grid-template-columns:1fr !important;gap:24px !important;}}
         @keyframes pricing-bar-shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
         @keyframes pricing-btn-shimmer{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
         @keyframes pricing-price-shift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
-        .pricing-vault-btn{background:linear-gradient(135deg,#F5C842 0%,#FB923C 50%,#F5C842 100%);background-size:200% auto;animation:pricing-btn-shimmer 3s linear infinite;border:none;width:100%;height:48px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 40px rgba(245,200,66,0.4),0 0 0 1px rgba(245,200,66,0.2);transition:all .2s ease;outline:none;color:#07070F;font-weight:800;}
-        .pricing-vault-btn:hover{transform:scale(1.02);box-shadow:0 8px 40px rgba(245,200,66,0.5),0 0 0 1px rgba(245,200,66,0.3);}
+        .pricing-vault-btn{background:linear-gradient(135deg,#EA580C 0%,#FB923C 50%,#EA580C 100%);background-size:200% auto;animation:pricing-btn-shimmer 3s linear infinite;border:none;width:100%;height:48px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 40px rgba(234,88,12,0.4),0 0 0 1px rgba(234,88,12,0.2);transition:all .2s ease;outline:none;color:#07070F;font-weight:800;}
+        .pricing-vault-btn:hover{transform:scale(1.02);box-shadow:0 8px 40px rgba(234,88,12,0.5),0 0 0 1px rgba(234,88,12,0.3);}
         .pricing-vault-btn:active{transform:scale(0.98);}
       `}</style>
 
@@ -2670,16 +2677,16 @@ function AuthScreen({openAuthModal}){
       <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:500,padding:"0 clamp(16px,5vw,64px)",height:"58px",display:"flex",alignItems:"center",justifyContent:"space-between",background:scrolled?"rgba(7,7,15,0.96)":"transparent",backdropFilter:scrolled?"blur(20px)":"none",borderBottom:scrolled?"1px solid rgba(255,255,255,0.06)":"none",transition:"all .3s ease"}}>
         <div style={{display:"flex",alignItems:"center",gap:"9px"}}>
           <svg viewBox="0 0 36 36" width="26" height="26" style={{flexShrink:0}}>
-            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(245,200,66,0.2)" strokeWidth="1.2"/>
-            <circle cx="18" cy="18" r="8" fill="none" stroke="rgba(245,200,66,0.15)" strokeWidth="1"/>
-            <line x1="18" y1="5" x2="18" y2="18" stroke="#F5C842" strokeWidth="2" strokeLinecap="round" style={{transformOrigin:"18px 18px",animation:"radarSpin 4s linear infinite"}}/>
-            <circle cx="18" cy="18" r="2" fill="#F5C842"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(234,88,12,0.2)" strokeWidth="1.2"/>
+            <circle cx="18" cy="18" r="8" fill="none" stroke="rgba(234,88,12,0.15)" strokeWidth="1"/>
+            <line x1="18" y1="5" x2="18" y2="18" stroke="#EA580C" strokeWidth="2" strokeLinecap="round" style={{transformOrigin:"18px 18px",animation:"radarSpin 4s linear infinite"}}/>
+            <circle cx="18" cy="18" r="2" fill="#EA580C"/>
           </svg>
           <span className="disp" style={{fontSize:"17px",letterSpacing:".08em"}}><span style={{color:"var(--gold)"}}>TRADING</span> <span style={{color:"var(--text)"}}>VAULT</span></span>
         </div>
         <div style={{display:"flex",gap:"8px",alignItems:"center"}}>
           <button onClick={()=>openAuthModal("signin")} className="lp-ghost" style={{padding:"8px 18px",fontSize:"12px"}}>Sign In</button>
-          <button onClick={()=>openAuthModal("signup")} className="lp-btn" style={{padding:"8px 18px",fontSize:"12px",boxShadow:"0 2px 14px rgba(245,200,66,0.3)"}}>Join Vault</button>
+          <button onClick={()=>openAuthModal("signup")} className="lp-btn" style={{padding:"8px 18px",fontSize:"12px",boxShadow:"0 2px 14px rgba(234,88,12,0.3)"}}>Join Vault</button>
         </div>
       </nav>
 
@@ -2687,7 +2694,7 @@ function AuthScreen({openAuthModal}){
       <section ref={heroRef} onMouseMove={e=>{const r=heroRef.current?.getBoundingClientRect();if(r)setMousePos({x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2});}} style={{minHeight:"100vh",display:"flex",alignItems:"center",padding:"clamp(80px,12vw,120px) clamp(16px,5vw,64px) 60px",position:"relative",overflow:"hidden"}}>
 
         {/* Layer 4: Radial glows */}
-        <div style={{position:"absolute",top:"-20%",left:"-10%",width:"700px",height:"700px",borderRadius:"50%",background:"radial-gradient(circle,rgba(245,200,66,0.07) 0%,transparent 70%)",pointerEvents:"none",zIndex:0}}/>
+        <div style={{position:"absolute",top:"-20%",left:"-10%",width:"700px",height:"700px",borderRadius:"50%",background:"radial-gradient(circle,rgba(234,88,12,0.04) 0%,transparent 70%)",pointerEvents:"none",zIndex:0}}/>
         <div style={{position:"absolute",bottom:"-20%",right:"-10%",width:"700px",height:"700px",borderRadius:"50%",background:"radial-gradient(circle,rgba(56,189,248,0.06) 0%,transparent 70%)",pointerEvents:"none",zIndex:0}}/>
         <div style={{position:"absolute",top:"-10%",right:"5%",width:"500px",height:"500px",borderRadius:"50%",background:"radial-gradient(circle,rgba(244,114,182,0.04) 0%,transparent 70%)",pointerEvents:"none",zIndex:0}}/>
 
@@ -2695,11 +2702,11 @@ function AuthScreen({openAuthModal}){
         <HeroCandlesticks/>
 
         {/* Layer 2: Dot grid drifting upward */}
-        <div style={{position:"absolute",inset:0,backgroundImage:"radial-gradient(rgba(245,200,66,0.15) 1px,transparent 1px)",backgroundSize:"48px 48px",animation:"lp-grid-drift 20s linear infinite",pointerEvents:"none",zIndex:0}}/>
+        <div style={{position:"absolute",inset:0,backgroundImage:"radial-gradient(rgba(234,88,12,0.045) 1px,transparent 1px)",backgroundSize:"48px 48px",animation:"lp-grid-drift 20s linear infinite",pointerEvents:"none",zIndex:0}}/>
 
         {/* Layer 3: Radar pulses — centered at 30% from left */}
         {[0,1,2].map(i=>(
-          <div key={i} style={{position:"absolute",left:"30%",top:"50%",width:"600px",height:"600px",marginLeft:"-300px",marginTop:"-300px",borderRadius:"50%",border:"1px solid rgba(245,200,66,0.06)",animation:`lp-radar 4s ${i*1.3}s ease-out infinite`,pointerEvents:"none",zIndex:0}}/>
+          <div key={i} style={{position:"absolute",left:"30%",top:"50%",width:"600px",height:"600px",marginLeft:"-300px",marginTop:"-300px",borderRadius:"50%",border:"1px solid rgba(234,88,12,0.06)",animation:`lp-radar 4s ${i*1.3}s ease-out infinite`,pointerEvents:"none",zIndex:0}}/>
         ))}
 
         {/* Two-column layout */}
@@ -2716,12 +2723,12 @@ function AuthScreen({openAuthModal}){
             </div>
 
             {/* Headline */}
-            <div className="disp" style={{fontSize:"clamp(40px,5vw,76px)",letterSpacing:".03em",lineHeight:.9,color:"#FFFFFF",marginBottom:"6px",filter:"drop-shadow(0 0 30px rgba(245,200,66,0.08))",whiteSpace:"nowrap"}}>THE MARKET IS NOT</div>
-            <div className="disp" style={{fontSize:"clamp(72px,12vw,160px)",letterSpacing:".03em",lineHeight:.88,background:"linear-gradient(270deg,#F5C842,#FB923C,#F5C842,#F5C842)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundSize:"300% auto",animation:"lp-gold-shift 3s ease infinite,lp-glitch 8s 2s infinite",display:"block",marginBottom:"26px"}}>RANDOM.</div>
+            <div className="disp" style={{fontSize:"clamp(40px,5vw,76px)",letterSpacing:".03em",lineHeight:.9,color:"#FFFFFF",marginBottom:"6px",filter:"drop-shadow(0 0 30px rgba(234,88,12,0.08))",whiteSpace:"nowrap"}}>THE MARKET IS NOT</div>
+            <div className="disp" style={{fontSize:"clamp(72px,12vw,160px)",letterSpacing:".03em",lineHeight:.88,background:"linear-gradient(270deg,#EA580C,#FB923C,#EA580C,#EA580C)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundSize:"300% auto",animation:"lp-gold-shift 3s ease infinite,lp-glitch 8s 2s infinite",display:"block",marginBottom:"26px"}}>RANDOM.</div>
 
             <div style={{fontSize:"clamp(14px,1.8vw,17px)",color:"rgba(255,255,255,0.62)",lineHeight:"1.75",maxWidth:"480px",marginBottom:"36px",fontWeight:400}}>
               It follows institutional algorithms. Once you see the pattern, you cannot unsee it.{" "}
-              <strong style={{color:"rgba(255,255,255,0.88)",fontWeight:700}}>Trading Vault teaches you to see it.</strong>
+              <strong style={{color:"rgba(255,255,255,0.88)",fontWeight:700}}>BLAZEZONE teaches you to see it.</strong>
             </div>
 
             <div className="lp-hero-cta" style={{display:"flex",gap:"10px",flexWrap:"wrap",marginBottom:"18px"}}>
@@ -2762,7 +2769,7 @@ function AuthScreen({openAuthModal}){
             <div style={{transform:`rotate(2deg) translate(${(mousePos.x*-0.02).toFixed(1)}px,${(mousePos.y*-0.02).toFixed(1)}px)`,transition:"transform 0.15s ease",marginLeft:"24px"}}>
               <div style={{padding:"18px 20px",background:"rgba(13,13,28,0.85)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"16px",backdropFilter:"blur(20px)",boxShadow:"0 8px 32px rgba(0,0,0,0.5)",animation:"lp-float-y2 6s 0.5s ease-in-out infinite",position:"relative",overflow:"hidden"}}>
                 <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#00E87A,#00E87A44)",borderRadius:"16px 16px 0 0"}}/>
-                <div style={{position:"absolute",top:"12px",right:"12px",display:"inline-flex",alignItems:"center",gap:"4px",background:"rgba(245,200,66,0.1)",borderRadius:"6px",padding:"3px 8px",border:"1px solid rgba(245,200,66,0.25)"}}>
+                <div style={{position:"absolute",top:"12px",right:"12px",display:"inline-flex",alignItems:"center",gap:"4px",background:"rgba(234,88,12,0.1)",borderRadius:"6px",padding:"3px 8px",border:"1px solid rgba(234,88,12,0.25)"}}>
                   <Lock size={9} style={{color:"var(--gold)"}}/><span className="mono" style={{fontSize:"8px",color:"var(--gold)"}}>VAULT</span>
                 </div>
                 <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".3em",marginBottom:"5px"}}>TODAY'S BIAS</div>
@@ -2785,7 +2792,7 @@ function AuthScreen({openAuthModal}){
             <div style={{transform:`rotate(-1deg) translate(${(mousePos.x*-0.02).toFixed(1)}px,${(mousePos.y*-0.02).toFixed(1)}px)`,transition:"transform 0.15s ease"}}>
               <div style={{padding:"18px 20px",background:"rgba(13,13,28,0.85)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"16px",backdropFilter:"blur(20px)",boxShadow:"0 8px 32px rgba(0,0,0,0.5)",animation:"lp-float-y3 4.5s 1s ease-in-out infinite",position:"relative",overflow:"hidden"}}>
                 <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#A78BFA,#A78BFA44)",borderRadius:"16px 16px 0 0"}}/>
-                <div style={{position:"absolute",top:"12px",right:"12px",display:"inline-flex",alignItems:"center",gap:"4px",background:"rgba(245,200,66,0.1)",borderRadius:"6px",padding:"3px 8px",border:"1px solid rgba(245,200,66,0.25)"}}>
+                <div style={{position:"absolute",top:"12px",right:"12px",display:"inline-flex",alignItems:"center",gap:"4px",background:"rgba(234,88,12,0.1)",borderRadius:"6px",padding:"3px 8px",border:"1px solid rgba(234,88,12,0.25)"}}>
                   <Lock size={9} style={{color:"var(--gold)"}}/><span className="mono" style={{fontSize:"8px",color:"var(--gold)"}}>VAULT</span>
                 </div>
                 <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".3em",marginBottom:"12px"}}>JOURNAL STATS</div>
@@ -2808,7 +2815,7 @@ function AuthScreen({openAuthModal}){
             <div key={r} style={{display:"flex",flexShrink:0}}>
               {["ICT Methodology","17 Structured Lessons","Live Institutional Analysis","Active Community","Built for East Africa","Live Market Data","M-PESA Payments","Silver Bullet Framework","Kill Zone Precision","Daily Professional Bias"].map((t,i)=>(
                 <div key={i} style={{display:"inline-flex",alignItems:"center",gap:"20px",padding:"0 28px",borderRight:"1px solid rgba(255,255,255,0.06)"}}>
-                  <div style={{width:"3px",height:"3px",borderRadius:"50%",background:"rgba(245,200,66,0.45)",flexShrink:0}}/>
+                  <div style={{width:"3px",height:"3px",borderRadius:"50%",background:"rgba(234,88,12,0.45)",flexShrink:0}}/>
                   <span className="mono" style={{fontSize:"10px",color:"rgba(255,255,255,0.4)",letterSpacing:".15em"}}>{t}</span>
                 </div>
               ))}
@@ -2822,9 +2829,9 @@ function AuthScreen({openAuthModal}){
         <div style={{maxWidth:"1200px",margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:"52px"}}>
             <div style={{display:"flex",alignItems:"center",gap:"12px",justifyContent:"center",marginBottom:"14px"}}>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
-              <span className="mono" style={{fontSize:"11px",color:"#F5C842",letterSpacing:".4em"}}>THE PROBLEM</span>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
+              <span className="mono" style={{fontSize:"11px",color:"#EA580C",letterSpacing:".4em"}}>THE PROBLEM</span>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
             </div>
             <div className="disp" style={{fontSize:"clamp(32px,5vw,64px)",letterSpacing:".05em",color:"#fff",lineHeight:.95}}>The market isn't beating you.<br/>Your education is.</div>
           </div>
@@ -2840,20 +2847,20 @@ function AuthScreen({openAuthModal}){
                 ))}
               </div>
             </div>
-            <div style={{background:"rgba(13,13,28,0.85)",border:"1px solid rgba(255,255,255,0.08)",borderTop:"3px solid rgba(245,200,66,0.6)",borderRadius:"16px",overflow:"hidden",backdropFilter:"blur(8px)"}}>
+            <div style={{background:"rgba(13,13,28,0.85)",border:"1px solid rgba(255,255,255,0.08)",borderTop:"3px solid rgba(234,88,12,0.6)",borderRadius:"16px",overflow:"hidden",backdropFilter:"blur(8px)"}}>
               <div style={{padding:"24px"}}>
-                <div className="mono" style={{fontSize:"10px",color:"#F5C842",letterSpacing:".3em",marginBottom:"18px"}}>WHAT INSTITUTIONS DO</div>
+                <div className="mono" style={{fontSize:"10px",color:"#EA580C",letterSpacing:".3em",marginBottom:"18px"}}>WHAT INSTITUTIONS DO</div>
                 {["Trade killzones only — 3 focused hours per day","HTF bias set before every session opens","Wait for liquidity sweeps, then enter the real move","Respect stop placement beyond the sweep wick","Follow a structured, tested, repeatable methodology","Build edge backed by session data and journaling"].map((t,i)=>(
                   <div key={i} style={{display:"flex",gap:"12px",alignItems:"flex-start",padding:"10px 0",borderBottom:i<5?"1px solid rgba(255,255,255,0.05)":"none"}}>
-                    <div style={{width:"20px",height:"20px",borderRadius:"50%",background:"rgba(245,200,66,0.1)",border:"1px solid rgba(245,200,66,0.3)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:"1px"}}><CheckCircle2 size={10} style={{color:"#F5C842"}}/></div>
+                    <div style={{width:"20px",height:"20px",borderRadius:"50%",background:"rgba(234,88,12,0.1)",border:"1px solid rgba(234,88,12,0.3)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:"1px"}}><CheckCircle2 size={10} style={{color:"#EA580C"}}/></div>
                     <span style={{fontSize:"13px",color:"rgba(255,255,255,0.82)",lineHeight:"1.6"}}>{t}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-          <div style={{textAlign:"center",padding:"18px 28px",background:"rgba(245,200,66,0.04)",borderRadius:"12px",border:"1px solid rgba(245,200,66,0.15)"}}>
-            <span className="disp" style={{fontSize:"clamp(20px,3vw,28px)",letterSpacing:".04em",color:"#F5C842"}}>Trading Vault closes this gap.</span>
+          <div style={{textAlign:"center",padding:"18px 28px",background:"rgba(234,88,12,0.04)",borderRadius:"12px",border:"1px solid rgba(234,88,12,0.15)"}}>
+            <span className="disp" style={{fontSize:"clamp(20px,3vw,28px)",letterSpacing:".04em",color:"#EA580C"}}>BLAZEZONE closes this gap.</span>
           </div>
         </div>
       </section>
@@ -2865,9 +2872,9 @@ function AuthScreen({openAuthModal}){
           {/* PART 1: Header */}
           <div style={{textAlign:"center",marginBottom:"36px"}}>
             <div style={{display:"flex",alignItems:"center",gap:"12px",justifyContent:"center",marginBottom:"12px"}}>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
-              <span className="mono" style={{fontSize:"11px",color:"#F5C842",letterSpacing:".4em"}}>INSIDE THE VAULT</span>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
+              <span className="mono" style={{fontSize:"11px",color:"#EA580C",letterSpacing:".4em"}}>INSIDE THE VAULT</span>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
             </div>
             <div className="disp" style={{fontSize:"clamp(28px,5vw,60px)",letterSpacing:".05em",color:"#fff",lineHeight:.95,marginBottom:"10px"}}>EVERY TOOL A SERIOUS ICT TRADER NEEDS</div>
             <div style={{fontSize:"14px",color:"rgba(255,255,255,0.4)",fontStyle:"italic"}}>See exactly what vault members have access to right now</div>
@@ -2882,7 +2889,7 @@ function AuthScreen({openAuthModal}){
               </div>
               <div style={{width:"1px",height:"12px",background:"rgba(0,232,122,0.2)",flexShrink:0}}/>
               <div key={activityIdx} style={{fontSize:"11px",color:"rgba(0,232,122,0.9)",fontFamily:"'Share Tech Mono',monospace",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",animation:"fadeUp .4s ease"}}>
-                {["🟢 K. Mutua just logged a 3:1 WIN on XAUUSD · 2 min ago","🟢 Blazetradez posted today's London bias · 47 min ago","🟢 D. Ochieng completed ICT Level 2 · 1 hour ago","🟢 A. Wanjiku Silver Bullet WIN on NAS100 · 3 min ago","🟢 B. Otieno joined Trading Vault · 14 min ago"][activityIdx]}
+                {["🟢 K. Mutua just logged a 3:1 WIN on XAUUSD · 2 min ago","🟢 Blazetradez posted today's London bias · 47 min ago","🟢 D. Ochieng completed ICT Level 2 · 1 hour ago","🟢 A. Wanjiku Silver Bullet WIN on NAS100 · 3 min ago","🟢 B. Otieno joined BLAZEZONE · 14 min ago"][activityIdx]}
               </div>
             </div>
             <span className="mono" style={{fontSize:"10px",color:"#00E87A",letterSpacing:".08em",flexShrink:0}}>47 members online</span>
@@ -2891,7 +2898,7 @@ function AuthScreen({openAuthModal}){
           {/* PART 3: Tab Switcher */}
           <div style={{display:"flex",gap:"8px",marginBottom:"10px",flexWrap:"wrap"}}>
             {["HOME","DAILY BIAS","JOURNAL","COURSE"].map((tab,i)=>(
-              <button key={tab} onClick={()=>setVaultTab(i)} style={{padding:"8px 20px",background:vaultTab===i?"rgba(245,200,66,0.1)":"rgba(255,255,255,0.03)",border:`1px solid ${vaultTab===i?"rgba(245,200,66,0.35)":"rgba(255,255,255,0.08)"}`,borderRadius:"8px",color:vaultTab===i?"#F5C842":"rgba(255,255,255,0.4)",fontSize:"11px",letterSpacing:".15em",cursor:"pointer",transition:"all .15s ease",outline:"none",fontFamily:"'Share Tech Mono',monospace"}}>
+              <button key={tab} onClick={()=>setVaultTab(i)} style={{padding:"8px 20px",background:vaultTab===i?"rgba(234,88,12,0.1)":"rgba(255,255,255,0.03)",border:`1px solid ${vaultTab===i?"rgba(234,88,12,0.35)":"rgba(255,255,255,0.08)"}`,borderRadius:"8px",color:vaultTab===i?"#EA580C":"rgba(255,255,255,0.4)",fontSize:"11px",letterSpacing:".15em",cursor:"pointer",transition:"all .15s ease",outline:"none",fontFamily:"'Share Tech Mono',monospace"}}>
                 {tab}
               </button>
             ))}
@@ -2900,7 +2907,7 @@ function AuthScreen({openAuthModal}){
           {/* PART 4+5+6: Mock Frame */}
           <div style={{position:"relative",borderRadius:"16px",overflow:"hidden",border:"1px solid rgba(255,255,255,0.1)",boxShadow:"0 32px 80px rgba(0,0,0,0.8),0 0 0 1px rgba(255,255,255,0.05)",background:"rgba(7,7,15,0.98)"}}>
             {/* Shimmer sweep */}
-            <div style={{position:"absolute",inset:0,background:"linear-gradient(105deg,transparent 30%,rgba(245,200,66,0.025) 50%,transparent 70%)",backgroundSize:"200% 100%",animation:"lp-shimmer 6s ease-in-out 2s infinite",zIndex:4,pointerEvents:"none"}}/>
+            <div style={{position:"absolute",inset:0,background:"linear-gradient(105deg,transparent 30%,rgba(234,88,12,0.025) 50%,transparent 70%)",backgroundSize:"200% 100%",animation:"lp-shimmer 6s ease-in-out 2s infinite",zIndex:4,pointerEvents:"none"}}/>
 
             {/* Browser chrome */}
             <div style={{height:"40px",background:"rgba(13,13,28,0.95)",borderBottom:"1px solid rgba(255,255,255,0.06)",display:"flex",alignItems:"center",padding:"0 16px",gap:"14px",position:"relative",zIndex:3}}>
@@ -2910,7 +2917,7 @@ function AuthScreen({openAuthModal}){
                 <div style={{width:"12px",height:"12px",borderRadius:"50%",background:"#28C840"}}/>
               </div>
               <div style={{width:"200px",height:"24px",background:"rgba(255,255,255,0.06)",borderRadius:"6px",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto"}}>
-                <span className="mono" style={{fontSize:"11px",color:"rgba(255,255,255,0.4)",letterSpacing:".04em"}}>app.tradingvault.co</span>
+                <span className="mono" style={{fontSize:"11px",color:"rgba(255,255,255,0.4)",letterSpacing:".04em"}}>app.blazezone.co</span>
               </div>
             </div>
 
@@ -2919,7 +2926,7 @@ function AuthScreen({openAuthModal}){
               {/* Sidebar */}
               <div style={{width:"48px",flexShrink:0,borderRight:"1px solid rgba(255,255,255,0.05)",background:"rgba(9,9,18,0.9)",display:"flex",flexDirection:"column",alignItems:"center",gap:"4px",padding:"14px 0",zIndex:1}}>
                 {[LayoutDashboard,TrendingUp,BookOpen,Target,Calculator].map((Icon,i)=>(
-                  <div key={i} style={{width:"32px",height:"32px",borderRadius:"7px",display:"flex",alignItems:"center",justifyContent:"center",background:i===0?"rgba(245,200,66,0.1)":"none"}}>
+                  <div key={i} style={{width:"32px",height:"32px",borderRadius:"7px",display:"flex",alignItems:"center",justifyContent:"center",background:i===0?"rgba(234,88,12,0.1)":"none"}}>
                     <Icon size={13} style={{color:i===0?"var(--gold)":"rgba(255,255,255,0.15)"}}/>
                   </div>
                 ))}
@@ -2932,9 +2939,9 @@ function AuthScreen({openAuthModal}){
                   {/* HOME TAB */}
                   {vaultTab===0&&(
                     <div>
-                      <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",marginBottom:"10px",letterSpacing:".2em"}}>TRADING VAULT › HOME</div>
+                      <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",marginBottom:"10px",letterSpacing:".2em"}}>BLAZEZONE › HOME</div>
                       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"6px",marginBottom:"9px"}}>
-                        {[{l:"SESSION",v:"LONDON KZ",c:"#38BDF8",live:true},{l:"WIN RATE",v:"68%",c:"#00E87A"},{l:"TRADES",v:"47",c:"#F5C842"},{l:"STREAK",v:"4 WIN",c:"#00E87A"}].map((s,i)=>(
+                        {[{l:"SESSION",v:"LONDON KZ",c:"#38BDF8",live:true},{l:"WIN RATE",v:"68%",c:"#00E87A"},{l:"TRADES",v:"47",c:"#EA580C"},{l:"STREAK",v:"4 WIN",c:"#00E87A"}].map((s,i)=>(
                           <div key={i} style={{background:"rgba(13,13,28,0.8)",border:`1px solid ${s.c}18`,borderRadius:"7px",padding:"8px",position:"relative",overflow:"hidden"}}>
                             <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:`linear-gradient(to right,${s.c},${s.c}44)`}}/>
                             <div style={{display:"flex",alignItems:"center",gap:"3px",marginBottom:"2px"}}>
@@ -2950,11 +2957,11 @@ function AuthScreen({openAuthModal}){
                           <div className="mono" style={{fontSize:"6px",color:"rgba(255,255,255,0.28)",marginBottom:"4px"}}>TODAY'S BIAS</div>
                           <div className="disp" style={{fontSize:"13px",color:"#00E87A",marginBottom:"2px"}}>XAUUSD ↑ BULLISH</div>
                           <div className="mono" style={{fontSize:"7px",color:"rgba(0,232,122,0.5)",marginBottom:"4px"}}>London Open Sweep · Target PDH 2668</div>
-                          <div className="mono" style={{fontSize:"7px",color:"rgba(245,200,66,0.45)"}}>Blazetradez is typing{typingDots}</div>
+                          <div className="mono" style={{fontSize:"7px",color:"rgba(234,88,12,0.45)"}}>Blazetradez is typing{typingDots}</div>
                         </div>
-                        <div style={{background:"rgba(13,13,28,0.8)",border:"1px solid rgba(245,200,66,0.14)",borderRadius:"7px",padding:"10px"}}>
+                        <div style={{background:"rgba(13,13,28,0.8)",border:"1px solid rgba(234,88,12,0.14)",borderRadius:"7px",padding:"10px"}}>
                           <div className="mono" style={{fontSize:"6px",color:"rgba(255,255,255,0.28)",marginBottom:"4px"}}>KILLZONE CLOCK</div>
-                          <div className="disp" style={{fontSize:"17px",color:"#F5C842",marginBottom:"3px"}}>{eatTime.toLocaleTimeString("en-GB",{timeZone:"Africa/Nairobi",hour:"2-digit",minute:"2-digit",second:"2-digit"})}</div>
+                          <div className="disp" style={{fontSize:"17px",color:"#EA580C",marginBottom:"3px"}}>{eatTime.toLocaleTimeString("en-GB",{timeZone:"Africa/Nairobi",hour:"2-digit",minute:"2-digit",second:"2-digit"})}</div>
                           <div style={{display:"flex",alignItems:"center",gap:"4px"}}>
                             <div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#38BDF8",animation:"pulse 1.5s infinite"}}/>
                             <div className="mono" style={{fontSize:"7px",color:"rgba(56,189,248,0.7)"}}>LONDON KZ ACTIVE</div>
@@ -2967,7 +2974,7 @@ function AuthScreen({openAuthModal}){
                   {/* DAILY BIAS TAB */}
                   {vaultTab===1&&(
                     <div>
-                      <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",marginBottom:"10px",letterSpacing:".2em"}}>TRADING VAULT › DAILY BIAS</div>
+                      <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",marginBottom:"10px",letterSpacing:".2em"}}>BLAZEZONE › DAILY BIAS</div>
                       {[{sym:"XAUUSD",dir:"BULLISH",dc:"#00E87A",sess:"London",note:"4H OB holding at 2641. Targeting PDH 2668. Watch for SSL sweep on London open before entry.",time:"8:47 AM"},{sym:"NAS100",dir:"BEARISH",dc:"#F87171",sess:"NY AM",note:"Failed to break prior high. IFVG at 19,840. Targeting SSL 19,620.",time:"8:49 AM"}].map((b,i)=>(
                         <div key={i} style={{background:"rgba(13,13,28,0.8)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"8px",padding:"10px",marginBottom:"7px",filter:"blur(1.5px)",userSelect:"none"}}>
                           <div style={{display:"flex",alignItems:"center",gap:"7px",marginBottom:"5px",flexWrap:"wrap"}}>
@@ -2984,9 +2991,9 @@ function AuthScreen({openAuthModal}){
                   {/* JOURNAL TAB */}
                   {vaultTab===2&&(
                     <div>
-                      <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",marginBottom:"10px",letterSpacing:".2em"}}>TRADING VAULT › JOURNAL</div>
+                      <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",marginBottom:"10px",letterSpacing:".2em"}}>BLAZEZONE › JOURNAL</div>
                       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"5px",marginBottom:"9px",filter:"blur(1px)"}}>
-                        {[{v:"24",l:"TRADES",c:"#38BDF8"},{v:"68%",l:"WIN RATE",c:"#00E87A"},{v:"2.8:1",l:"AVG RR",c:"#F5C842"},{v:"4",l:"STREAK",c:"#00E87A"}].map((s,i)=>(
+                        {[{v:"24",l:"TRADES",c:"#38BDF8"},{v:"68%",l:"WIN RATE",c:"#00E87A"},{v:"2.8:1",l:"AVG RR",c:"#EA580C"},{v:"4",l:"STREAK",c:"#00E87A"}].map((s,i)=>(
                           <div key={i} style={{background:"rgba(13,13,28,0.8)",borderRadius:"6px",padding:"7px",textAlign:"center",border:`1px solid ${s.c}18`}}>
                             <div className="disp" style={{fontSize:"13px",color:s.c}}>{s.v}</div>
                             <div className="mono" style={{fontSize:"6px",color:"rgba(255,255,255,0.28)"}}>{s.l}</div>
@@ -3009,9 +3016,9 @@ function AuthScreen({openAuthModal}){
                   {/* COURSE TAB */}
                   {vaultTab===3&&(
                     <div>
-                      <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",marginBottom:"10px",letterSpacing:".2em"}}>TRADING VAULT › ICT COURSE</div>
+                      <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",marginBottom:"10px",letterSpacing:".2em"}}>BLAZEZONE › ICT COURSE</div>
                       <div style={{filter:"blur(1px)"}}>
-                        {[{n:"LEVEL 1",t:"FOUNDATIONS",les:4,pct:100,st:"COMPLETED",c:"#00E87A"},{n:"LEVEL 2",t:"MARKET STRUCTURE",les:3,pct:67,st:"IN PROGRESS",c:"#F5C842"},{n:"LEVEL 3",t:"ICT SETUPS",les:4,pct:0,st:"LOCKED",c:"rgba(255,255,255,0.2)"},{n:"LEVEL 4",t:"ADVANCED",les:3,pct:0,st:"LOCKED",c:"rgba(255,255,255,0.2)"},{n:"LEVEL 5",t:"LIVE EXECUTION",les:3,pct:0,st:"LOCKED",c:"rgba(255,255,255,0.2)"}].map((lv,i)=>(
+                        {[{n:"LEVEL 1",t:"FOUNDATIONS",les:4,pct:100,st:"COMPLETED",c:"#00E87A"},{n:"LEVEL 2",t:"MARKET STRUCTURE",les:3,pct:67,st:"IN PROGRESS",c:"#EA580C"},{n:"LEVEL 3",t:"ICT SETUPS",les:4,pct:0,st:"LOCKED",c:"rgba(255,255,255,0.2)"},{n:"LEVEL 4",t:"ADVANCED",les:3,pct:0,st:"LOCKED",c:"rgba(255,255,255,0.2)"},{n:"LEVEL 5",t:"LIVE EXECUTION",les:3,pct:0,st:"LOCKED",c:"rgba(255,255,255,0.2)"}].map((lv,i)=>(
                           <div key={i} style={{display:"flex",alignItems:"center",gap:"10px",padding:"7px 8px",background:"rgba(13,13,28,0.8)",borderRadius:"6px",marginBottom:"4px",border:`1px solid ${lv.c}18`}}>
                             <div style={{flex:1,minWidth:0}}>
                               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"4px"}}>
@@ -3032,7 +3039,7 @@ function AuthScreen({openAuthModal}){
                 {/* Vault Overlay */}
                 <div style={{position:"absolute",inset:0,background:vaultTab===0?"linear-gradient(to bottom,transparent 45%,rgba(7,7,15,0.45) 100%)":"linear-gradient(to bottom,transparent 10%,rgba(7,7,15,0.93) 52%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"flex-end",paddingBottom:vaultTab===0?"14px":"28px",zIndex:2,pointerEvents:vaultTab===0?"none":"auto"}}>
                   {vaultTab!==0&&(<>
-                    <div style={{display:"inline-flex",alignItems:"center",gap:"6px",background:"rgba(245,200,66,0.1)",border:"1px solid rgba(245,200,66,0.35)",borderRadius:"20px",padding:"6px 16px",marginBottom:"10px"}}>
+                    <div style={{display:"inline-flex",alignItems:"center",gap:"6px",background:"rgba(234,88,12,0.1)",border:"1px solid rgba(234,88,12,0.35)",borderRadius:"20px",padding:"6px 16px",marginBottom:"10px"}}>
                       <Star size={10} fill="currentColor" strokeWidth={0} style={{color:"var(--gold)"}}/>
                       <span className="mono" style={{fontSize:"10px",color:"var(--gold)",letterSpacing:".2em"}}>VAULT ACCESS REQUIRED</span>
                     </div>
@@ -3045,7 +3052,7 @@ function AuthScreen({openAuthModal}){
 
           {/* PART 8: Feature Highlights */}
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,200px),1fr))",gap:"12px",marginTop:"14px"}}>
-            {[{Icon:TrendingUp,l:"Daily Bias",d:"HTF analysis posted before every session",c:"#F5C842"},{Icon:BookOpen,l:"ICT Course",d:"17 lessons from foundations to live execution",c:"#38BDF8"},{Icon:Zap,l:"Live Tools",d:"Killzone clock + Silver Bullet countdown",c:"#00E87A"},{Icon:MessageCircle,l:"Community",d:"Private Discord with live trade calls",c:"#A78BFA"}].map((f,i)=>(
+            {[{Icon:TrendingUp,l:"Daily Bias",d:"HTF analysis posted before every session",c:"#EA580C"},{Icon:BookOpen,l:"ICT Course",d:"17 lessons from foundations to live execution",c:"#38BDF8"},{Icon:Zap,l:"Live Tools",d:"Killzone clock + Silver Bullet countdown",c:"#00E87A"},{Icon:MessageCircle,l:"Community",d:"Private Discord with live trade calls",c:"#A78BFA"}].map((f,i)=>(
               <div key={i} style={{padding:"20px 22px",background:"rgba(13,13,28,0.85)",border:"1px solid rgba(255,255,255,0.08)",borderTop:`2px solid ${f.c}`,borderRadius:"14px",position:"relative",overflow:"hidden",transition:"transform .2s ease",cursor:"default"}}
                 onMouseEnter={e=>e.currentTarget.style.transform="translateY(-4px)"}
                 onMouseLeave={e=>e.currentTarget.style.transform="translateY(0)"}>
@@ -3064,9 +3071,9 @@ function AuthScreen({openAuthModal}){
         <div style={{maxWidth:"1200px",margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:"52px"}}>
             <div style={{display:"flex",alignItems:"center",gap:"12px",justifyContent:"center",marginBottom:"14px"}}>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
-              <span className="mono" style={{fontSize:"11px",color:"#F5C842",letterSpacing:".4em"}}>THE PROCESS</span>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
+              <span className="mono" style={{fontSize:"11px",color:"#EA580C",letterSpacing:".4em"}}>THE PROCESS</span>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
             </div>
             <div className="disp" style={{fontSize:"clamp(32px,5vw,64px)",letterSpacing:".05em",color:"#fff",lineHeight:.95}}>From confused to confident in 3 steps</div>
           </div>
@@ -3074,7 +3081,7 @@ function AuthScreen({openAuthModal}){
             <div className="lp-steps-line"/>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,280px),1fr))",gap:"16px"}}>
               {[
-                {n:"01",Icon:BookOpen,c:"#F5C842",title:"Learn the methodology",desc:"Start with Level 1 of the ICT Bible — built for complete beginners. Progress through 5 levels, each building on the last, with a quiz after every lesson to lock in the concepts."},
+                {n:"01",Icon:BookOpen,c:"#EA580C",title:"Learn the methodology",desc:"Start with Level 1 of the ICT Bible — built for complete beginners. Progress through 5 levels, each building on the last, with a quiz after every lesson to lock in the concepts."},
                 {n:"02",Icon:TrendingUp,c:"#38BDF8",title:"Follow the daily bias",desc:"Every morning before London opens, a full HTF analysis is posted. You know the pair, the direction, the target. You enter sessions with conviction, not hope."},
                 {n:"03",Icon:Target,c:"#00E87A",title:"Execute with precision",desc:"Using the live killzone clock, Silver Bullet windows, and position size calculator — you enter only A+ setups, log every trade, and watch your edge compound."},
               ].map((s,i)=>(
@@ -3097,9 +3104,9 @@ function AuthScreen({openAuthModal}){
           {/* Header */}
           <div style={{textAlign:"center",marginBottom:"32px"}}>
             <div style={{display:"flex",alignItems:"center",gap:"12px",justifyContent:"center",marginBottom:"12px"}}>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
-              <span className="mono" style={{fontSize:"11px",color:"#F5C842",letterSpacing:".4em"}}>THE MATH</span>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
+              <span className="mono" style={{fontSize:"11px",color:"#EA580C",letterSpacing:".4em"}}>THE MATH</span>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
             </div>
             <div className="disp" style={{fontSize:"clamp(32px,5vw,64px)",letterSpacing:".05em",color:"#fff",lineHeight:.95}}>KSH 5,000 IS LESS THAN ONE TRADE</div>
           </div>
@@ -3121,7 +3128,7 @@ function AuthScreen({openAuthModal}){
                 <div style={{fontSize:"11px",color:"rgba(255,255,255,0.4)"}}>Your account</div>
               </div>
               <div style={{display:"flex",justifyContent:"center"}}>
-                <svg width="15" height="20" viewBox="0 0 24 32"><line x1="12" y1="2" x2="12" y2="22" stroke="rgba(245,200,66,0.55)" strokeWidth="1.5" strokeDasharray="24" style={{strokeDashoffset:mathVisible?"0":"24",transition:"stroke-dashoffset 0.6s ease 0.1s"}}/><polyline points="7,18 12,26 17,18" fill="none" stroke="rgba(245,200,66,0.55)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/></svg>
+                <svg width="15" height="20" viewBox="0 0 24 32"><line x1="12" y1="2" x2="12" y2="22" stroke="rgba(234,88,12,0.55)" strokeWidth="1.5" strokeDasharray="24" style={{strokeDashoffset:mathVisible?"0":"24",transition:"stroke-dashoffset 0.6s ease 0.1s"}}/><polyline points="7,18 12,26 17,18" fill="none" stroke="rgba(234,88,12,0.55)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/></svg>
               </div>
 
               {/* Step 2 */}
@@ -3131,17 +3138,17 @@ function AuthScreen({openAuthModal}){
                 <div style={{fontSize:"11px",color:"rgba(255,255,255,0.4)"}}>Max loss per trade</div>
               </div>
               <div style={{display:"flex",justifyContent:"center"}}>
-                <svg width="15" height="20" viewBox="0 0 24 32"><line x1="12" y1="2" x2="12" y2="22" stroke="rgba(245,200,66,0.55)" strokeWidth="1.5" strokeDasharray="24" style={{strokeDashoffset:mathVisible?"0":"24",transition:"stroke-dashoffset 0.6s ease 0.3s"}}/><polyline points="7,18 12,26 17,18" fill="none" stroke="rgba(245,200,66,0.55)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/></svg>
+                <svg width="15" height="20" viewBox="0 0 24 32"><line x1="12" y1="2" x2="12" y2="22" stroke="rgba(234,88,12,0.55)" strokeWidth="1.5" strokeDasharray="24" style={{strokeDashoffset:mathVisible?"0":"24",transition:"stroke-dashoffset 0.6s ease 0.3s"}}/><polyline points="7,18 12,26 17,18" fill="none" stroke="rgba(234,88,12,0.55)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/></svg>
               </div>
 
               {/* Step 3 */}
-              <div style={{background:"rgba(13,13,28,0.85)",border:"1px solid rgba(255,255,255,0.08)",borderLeft:"3px solid #F5C842",borderRadius:"12px",padding:"12px 20px",maxHeight:"80px",overflow:"hidden"}}>
-                <div className="mono" style={{fontSize:"9px",color:"rgba(245,200,66,0.7)",letterSpacing:".2em",marginBottom:"4px"}}>SILVER BULLET 3:1</div>
-                <div className="disp" style={{fontSize:"clamp(22px,4vw,36px)",color:"#F5C842",lineHeight:1,marginBottom:"3px"}}>KSH {countedVals.p.toLocaleString()}</div>
+              <div style={{background:"rgba(13,13,28,0.85)",border:"1px solid rgba(255,255,255,0.08)",borderLeft:"3px solid #EA580C",borderRadius:"12px",padding:"12px 20px",maxHeight:"80px",overflow:"hidden"}}>
+                <div className="mono" style={{fontSize:"9px",color:"rgba(234,88,12,0.7)",letterSpacing:".2em",marginBottom:"4px"}}>SILVER BULLET 3:1</div>
+                <div className="disp" style={{fontSize:"clamp(22px,4vw,36px)",color:"#EA580C",lineHeight:1,marginBottom:"3px"}}>KSH {countedVals.p.toLocaleString()}</div>
                 <div style={{fontSize:"11px",color:"rgba(255,255,255,0.4)"}}>Profit per win</div>
               </div>
               <div style={{display:"flex",justifyContent:"center"}}>
-                <svg width="15" height="20" viewBox="0 0 24 32"><line x1="12" y1="2" x2="12" y2="22" stroke="rgba(245,200,66,0.55)" strokeWidth="1.5" strokeDasharray="24" style={{strokeDashoffset:mathVisible?"0":"24",transition:"stroke-dashoffset 0.6s ease 0.5s"}}/><polyline points="7,18 12,26 17,18" fill="none" stroke="rgba(245,200,66,0.55)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/></svg>
+                <svg width="15" height="20" viewBox="0 0 24 32"><line x1="12" y1="2" x2="12" y2="22" stroke="rgba(234,88,12,0.55)" strokeWidth="1.5" strokeDasharray="24" style={{strokeDashoffset:mathVisible?"0":"24",transition:"stroke-dashoffset 0.6s ease 0.5s"}}/><polyline points="7,18 12,26 17,18" fill="none" stroke="rgba(234,88,12,0.55)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/></svg>
               </div>
 
               {/* Step 4 */}
@@ -3153,9 +3160,9 @@ function AuthScreen({openAuthModal}){
 
               {/* Break-even line */}
               <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
-                <div style={{flex:1,height:"1px",background:"linear-gradient(to right,transparent,rgba(245,200,66,0.45))"}}/>
-                <span className="mono" style={{fontSize:"8px",color:"#F5C842",letterSpacing:".1em",flexShrink:0,textAlign:"center"}}>◆ MEMBERSHIP PAID AFTER 2 TRADES ◆</span>
-                <div style={{flex:1,height:"1px",background:"linear-gradient(to left,transparent,rgba(245,200,66,0.45))"}}/>
+                <div style={{flex:1,height:"1px",background:"linear-gradient(to right,transparent,rgba(234,88,12,0.45))"}}/>
+                <span className="mono" style={{fontSize:"8px",color:"#EA580C",letterSpacing:".1em",flexShrink:0,textAlign:"center"}}>◆ MEMBERSHIP PAID AFTER 2 TRADES ◆</span>
+                <div style={{flex:1,height:"1px",background:"linear-gradient(to left,transparent,rgba(234,88,12,0.45))"}}/>
               </div>
 
               {/* Step 5 */}
@@ -3164,28 +3171,28 @@ function AuthScreen({openAuthModal}){
                 <div className="disp" style={{fontSize:"clamp(22px,4vw,36px)",color:"#F87171",lineHeight:1}}>KSH {countedVals.f.toLocaleString()}</div>
               </div>
               <div style={{display:"flex",justifyContent:"center"}}>
-                <svg width="15" height="20" viewBox="0 0 24 32"><line x1="12" y1="2" x2="12" y2="22" stroke="rgba(245,200,66,0.55)" strokeWidth="1.5" strokeDasharray="24" style={{strokeDashoffset:mathVisible?"0":"24",transition:"stroke-dashoffset 0.6s ease 0.7s"}}/><polyline points="7,18 12,26 17,18" fill="none" stroke="rgba(245,200,66,0.55)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/></svg>
+                <svg width="15" height="20" viewBox="0 0 24 32"><line x1="12" y1="2" x2="12" y2="22" stroke="rgba(234,88,12,0.55)" strokeWidth="1.5" strokeDasharray="24" style={{strokeDashoffset:mathVisible?"0":"24",transition:"stroke-dashoffset 0.6s ease 0.7s"}}/><polyline points="7,18 12,26 17,18" fill="none" stroke="rgba(234,88,12,0.55)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/></svg>
               </div>
 
               {/* Result */}
-              <div style={{background:"rgba(245,200,66,0.06)",border:"1px solid rgba(245,200,66,0.2)",borderLeft:"4px solid #F5C842",borderRadius:"12px",padding:"12px 16px",animation:"mathGlow 3s ease infinite"}}>
-                <div className="mono" style={{fontSize:"9px",color:"rgba(245,200,66,0.6)",letterSpacing:".2em",marginBottom:"4px"}}>NET MONTHLY PROFIT</div>
-                <div className="disp" style={{fontSize:"clamp(28px,4vw,40px)",color:"#F5C842",lineHeight:1,marginBottom:"4px",textShadow:"0 0 24px rgba(245,200,66,0.3)"}}>KSH {countedVals.n.toLocaleString()}</div>
+              <div style={{background:"rgba(234,88,12,0.06)",border:"1px solid rgba(234,88,12,0.2)",borderLeft:"4px solid #EA580C",borderRadius:"12px",padding:"12px 16px",animation:"mathGlow 3s ease infinite"}}>
+                <div className="mono" style={{fontSize:"9px",color:"rgba(234,88,12,0.6)",letterSpacing:".2em",marginBottom:"4px"}}>NET MONTHLY PROFIT</div>
+                <div className="disp" style={{fontSize:"clamp(28px,4vw,40px)",color:"#EA580C",lineHeight:1,marginBottom:"4px",textShadow:"0 0 24px rgba(234,88,12,0.3)"}}>KSH {countedVals.n.toLocaleString()}</div>
                 <div style={{fontSize:"11px",color:"rgba(255,255,255,0.5)"}}>2 trades/week at 65% win rate</div>
               </div>
             </div>
 
             {/* RIGHT: Sticky calculator */}
             <div style={{position:"sticky",top:"120px"}}>
-              <div style={{background:"rgba(13,13,28,0.95)",border:"1px solid rgba(245,200,66,0.2)",borderRadius:"16px",padding:"19px"}}>
-                <div className="mono" style={{fontSize:"8px",color:"#F5C842",letterSpacing:".2em",marginBottom:"16px"}}>YOUR NUMBERS</div>
+              <div style={{background:"rgba(13,13,28,0.95)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"16px",padding:"19px"}}>
+                <div className="mono" style={{fontSize:"8px",color:"#EA580C",letterSpacing:".2em",marginBottom:"16px"}}>YOUR NUMBERS</div>
                 <div style={{marginBottom:"16px"}}>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:"8px"}}>
                     <div className="mono" style={{fontSize:"8px",color:"rgba(255,255,255,0.4)",letterSpacing:".1em"}}>ACCOUNT SIZE</div>
-                    <div className="disp" style={{fontSize:"24px",color:"#F5C842",lineHeight:1}}>KSH {calcAccount.toLocaleString()}</div>
+                    <div className="disp" style={{fontSize:"24px",color:"#EA580C",lineHeight:1}}>KSH {calcAccount.toLocaleString()}</div>
                   </div>
                   <input type="range" min={10000} max={1000000} step={10000} value={calcAccount} onChange={e=>setCalcAccount(Number(e.target.value))} className="math-slider"
-                    style={{background:`linear-gradient(to right,#F5C842 ${((calcAccount-10000)/990000*100).toFixed(1)}%,rgba(255,255,255,0.08) ${((calcAccount-10000)/990000*100).toFixed(1)}%)`}}/>
+                    style={{background:`linear-gradient(to right,#EA580C ${((calcAccount-10000)/990000*100).toFixed(1)}%,rgba(255,255,255,0.08) ${((calcAccount-10000)/990000*100).toFixed(1)}%)`}}/>
                   <div style={{display:"flex",justifyContent:"space-between",marginTop:"4px"}}>
                     <span className="mono" style={{fontSize:"8px",color:"rgba(255,255,255,0.25)"}}>10K</span>
                     <span className="mono" style={{fontSize:"8px",color:"rgba(255,255,255,0.25)"}}>1M</span>
@@ -3200,12 +3207,12 @@ function AuthScreen({openAuthModal}){
                   ].map((row,i)=>(
                     <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 10px",background:"rgba(255,255,255,0.02)",borderRadius:"8px",border:"1px solid rgba(255,255,255,0.05)"}}>
                       <span style={{fontSize:"9px",color:"rgba(255,255,255,0.45)"}}>{row.l}</span>
-                      <span className={row.gold?"disp":""} style={{fontSize:row.gold?"11px":"10px",color:row.gold?"#F5C842":"#fff",fontWeight:row.gold?undefined:600}}>{row.v}</span>
+                      <span className={row.gold?"disp":""} style={{fontSize:row.gold?"11px":"10px",color:row.gold?"#EA580C":"#fff",fontWeight:row.gold?undefined:600}}>{row.v}</span>
                     </div>
                   ))}
                 </div>
-                <div style={{padding:"10px 11px",background:"rgba(245,200,66,0.04)",borderRadius:"10px",border:"1px solid rgba(245,200,66,0.12)",marginBottom:"11px",fontSize:"10px",color:"rgba(255,255,255,0.6)",lineHeight:"1.65"}}>
-                  At <span style={{color:"#F5C842",fontWeight:700}}>KSH {calcAccount.toLocaleString()}</span>, membership costs <span style={{color:"#F5C842",fontWeight:700}}>{(5000/calcAccount/0.00156).toFixed(1)}%</span> of monthly profit. Break even after <span style={{color:"#F5C842",fontWeight:700}}>{Math.ceil(5000/(calcAccount*0.03))} winning {Math.ceil(5000/(calcAccount*0.03))===1?"trade":"trades"}</span>.
+                <div style={{padding:"10px 11px",background:"rgba(234,88,12,0.04)",borderRadius:"10px",border:"1px solid rgba(234,88,12,0.12)",marginBottom:"11px",fontSize:"10px",color:"rgba(255,255,255,0.6)",lineHeight:"1.65"}}>
+                  At <span style={{color:"#EA580C",fontWeight:700}}>KSH {calcAccount.toLocaleString()}</span>, membership costs <span style={{color:"#EA580C",fontWeight:700}}>{(5000/calcAccount/0.00156).toFixed(1)}%</span> of monthly profit. Break even after <span style={{color:"#EA580C",fontWeight:700}}>{Math.ceil(5000/(calcAccount*0.03))} winning {Math.ceil(5000/(calcAccount*0.03))===1?"trade":"trades"}</span>.
                 </div>
                 <button className="lp-btn" onClick={()=>openAuthModal("signup")} style={{width:"100%",justifyContent:"center",fontSize:"10px"}}><Unlock size={11}/>Start with my KSH {calcAccount.toLocaleString()} account</button>
               </div>
@@ -3226,8 +3233,8 @@ function AuthScreen({openAuthModal}){
                     <div style={{fontSize:"12px",color:"#fff",fontWeight:700,marginBottom:"2px"}}>{c.name}</div>
                     <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.32)",letterSpacing:".1em"}}>{c.loc}</div>
                   </div>
-                  <div style={{display:"inline-flex",padding:"4px 10px",background:"rgba(245,200,66,0.1)",border:"1px solid rgba(245,200,66,0.25)",borderRadius:"20px"}}>
-                    <span className="mono" style={{fontSize:"8px",color:"#F5C842",letterSpacing:".1em"}}>{c.badge}</span>
+                  <div style={{display:"inline-flex",padding:"4px 10px",background:"rgba(234,88,12,0.1)",border:"1px solid rgba(234,88,12,0.25)",borderRadius:"20px"}}>
+                    <span className="mono" style={{fontSize:"8px",color:"#EA580C",letterSpacing:".1em"}}>{c.badge}</span>
                   </div>
                 </div>
               </div>
@@ -3238,111 +3245,231 @@ function AuthScreen({openAuthModal}){
       </section>
 
       {/* ── 8. DISCORD ── */}
-      <section ref={R} className="lp-reveal" style={{padding:"clamp(64px,10vw,96px) clamp(16px,5vw,64px)",background:"rgba(13,13,28,0.4)"}}>
+      <section ref={R} className="lp-reveal" style={{padding:"clamp(52px,6vw,72px) clamp(16px,5vw,64px)",background:"rgba(13,13,22,0.7)",borderTop:"1px solid rgba(255,255,255,0.05)",borderBottom:"1px solid rgba(255,255,255,0.05)"}}>
         <div style={{maxWidth:"1100px",margin:"0 auto"}}>
-          <div style={{textAlign:"center",marginBottom:"clamp(32px,5vw,48px)"}}>
-            <div className="mono" style={{fontSize:"9px",color:"#A78BFA",letterSpacing:".35em",marginBottom:"12px"}}>VAULT COMMUNITY</div>
-            <div className="disp" style={{fontSize:"clamp(24px,5vw,46px)",letterSpacing:".04em",color:"var(--text)"}}>TRADE WITH 47 OTHERS LIKE YOU</div>
-            <div style={{fontSize:"clamp(13px,2vw,15px)",color:"var(--mid)",maxWidth:"560px",margin:"12px auto 0",lineHeight:"1.7"}}>Vault membership includes our private Discord. Live London open calls, daily bias discussions, trade results, and direct access to Blazetradez.</div>
-          </div>
-          <div style={{borderRadius:"14px",overflow:"hidden",border:"1px solid rgba(255,255,255,0.08)",boxShadow:"0 20px 70px rgba(0,0,0,0.7)",display:"flex",height:"clamp(320px,48vw,460px)",background:"#1e1f22"}}>
-            {/* Discord sidebar */}
-            <div style={{width:"clamp(140px,22vw,210px)",flexShrink:0,background:"#2b2d31",borderRight:"1px solid rgba(0,0,0,0.3)",display:"flex",flexDirection:"column",overflow:"hidden"}}>
-              <div style={{padding:"11px 14px",borderBottom:"1px solid rgba(0,0,0,0.3)"}}>
-                <div style={{fontWeight:700,fontSize:"12px",color:"#fff",display:"flex",alignItems:"center",gap:"6px"}}>
-                  <div style={{width:"18px",height:"18px",borderRadius:"50%",background:"rgba(245,200,66,0.15)",border:"1px solid rgba(245,200,66,0.3)",display:"flex",alignItems:"center",justifyContent:"center"}}>
-                    <div style={{width:"7px",height:"7px",borderRadius:"50%",background:"var(--gold)"}}/>
-                  </div>
-                  <span>Trading Vault</span>
-                </div>
-                <div style={{display:"flex",alignItems:"center",gap:"4px",marginTop:"4px"}}>
-                  <div style={{width:"6px",height:"6px",borderRadius:"50%",background:"#00E87A"}}/>
-                  <span style={{fontSize:"9px",color:"rgba(255,255,255,0.45)"}}>47 members online</span>
-                </div>
+
+          {/* ── TWO-COLUMN MAIN BLOCK ── */}
+          <div className="disc-grid" style={{marginBottom:"20px"}}>
+
+            {/* LEFT — label + headline + stats strip + compact timeline */}
+            <div>
+              <div style={{display:"inline-flex",alignItems:"center",gap:"10px",marginBottom:"14px"}}>
+                <div style={{width:"22px",height:"1px",background:"rgba(167,139,250,0.5)"}}/>
+                <span className="mono" style={{fontSize:"9px",color:"#A78BFA",letterSpacing:".38em"}}>VAULT COMMUNITY</span>
               </div>
-              <div style={{flex:1,overflowY:"auto",padding:"6px"}}>
-                <div className="mono" style={{fontSize:"8px",color:"rgba(255,255,255,0.28)",letterSpacing:".14em",padding:"8px 8px 4px"}}>GENERAL</div>
-                <div style={{padding:"5px 8px",borderRadius:"5px",background:"rgba(255,255,255,0.07)",display:"flex",alignItems:"center",gap:"6px",marginBottom:"2px"}}>
-                  <Hash size={12} style={{color:"rgba(255,255,255,0.3)",flexShrink:0}}/><span style={{fontSize:"11px",color:"rgba(255,255,255,0.8)"}}>announcements</span>
-                  <span style={{marginLeft:"auto",fontSize:"8px",color:"rgba(255,255,255,0.25)",fontFamily:"'Share Tech Mono',monospace"}}>FREE</span>
-                </div>
-                <div className="mono" style={{fontSize:"8px",color:"rgba(255,255,255,0.28)",letterSpacing:".14em",padding:"10px 8px 4px"}}>VAULT ONLY</div>
-                {["daily-bias","trade-results","london-open-live","ict-questions"].map((ch,i)=>(
-                  <div key={i} style={{padding:"5px 8px",borderRadius:"5px",display:"flex",alignItems:"center",gap:"6px",marginBottom:"2px",position:"relative",overflow:"hidden",cursor:"pointer"}}>
-                    <Hash size={12} style={{color:"rgba(167,139,250,0.55)",flexShrink:0}}/><span style={{fontSize:"11px",color:"rgba(255,255,255,0.55)"}}>{ch}</span>
-                    {i>0&&<div style={{position:"absolute",inset:0,borderRadius:"5px",backdropFilter:"blur(2px)",background:"rgba(0,0,0,0.3)",display:"flex",alignItems:"center",justifyContent:"center"}}><Lock size={8} style={{color:"rgba(245,200,66,0.45)"}}/></div>}
+              <div className="disp" style={{fontSize:"clamp(26px,3.8vw,46px)",letterSpacing:".03em",color:"#fff",lineHeight:.9,marginBottom:"10px"}}>
+                YOU ARE NOT<br/>TRADING ALONE.
+              </div>
+              <div style={{fontSize:"13px",color:"rgba(255,255,255,0.42)",lineHeight:"1.65",marginBottom:"18px",maxWidth:"360px"}}>
+                112 ICT traders in East Africa trading together every day. Live bias, live calls, real accountability.
+              </div>
+
+              {/* Compact stats strip */}
+              <div style={{display:"flex",borderRadius:"8px",overflow:"hidden",border:"1px solid rgba(255,255,255,0.06)",marginBottom:"24px"}}>
+                {[
+                  {n:"112",  label:"MEMBERS", c:"var(--gold)"},
+                  {n:"47",   label:"ONLINE",  c:"#00E87A"},
+                  {n:"2024", label:"SINCE",   c:"#38BDF8"},
+                  {n:"Daily",label:"BIAS",    c:"#A78BFA"},
+                ].map((s,i)=>(
+                  <div key={i} style={{flex:1,padding:"10px 8px",textAlign:"center",background:"rgba(9,9,18,0.55)",borderRight:i<3?"1px solid rgba(255,255,255,0.05)":"none"}}>
+                    <div className="disp" style={{fontSize:"20px",color:s.c,letterSpacing:".03em",lineHeight:1,marginBottom:"2px"}}>{s.n}</div>
+                    <div className="mono" style={{fontSize:"7px",color:"rgba(255,255,255,0.22)",letterSpacing:".16em"}}>{s.label}</div>
                   </div>
                 ))}
-                <div className="mono" style={{fontSize:"8px",color:"rgba(255,255,255,0.28)",letterSpacing:".14em",padding:"10px 8px 4px"}}>VOICE</div>
-                <div style={{padding:"5px 8px"}}>
-                  <div style={{display:"flex",alignItems:"center",gap:"5px",marginBottom:"4px"}}><Volume2 size={11} style={{color:"rgba(255,255,255,0.28)"}}/><span style={{fontSize:"10px",color:"rgba(255,255,255,0.5)"}}>london-open</span></div>
-                  <div style={{display:"flex",gap:"2px",paddingLeft:"16px",flexWrap:"wrap"}}>
-                    {[...Array(6)].map((_,i)=>(
-                      <div key={i} style={{width:"17px",height:"17px",borderRadius:"50%",background:`hsl(${i*55},35%,52%)`,fontSize:"8px",display:"flex",alignItems:"center",justifyContent:"center",color:"#fff",fontWeight:700}}>{String.fromCharCode(75+i)}</div>
-                    ))}
-                  </div>
-                </div>
-                <div style={{padding:"4px 8px",display:"flex",alignItems:"center",gap:"5px"}}><Volume2 size={11} style={{color:"rgba(255,255,255,0.28)"}}/><span style={{fontSize:"10px",color:"rgba(255,255,255,0.3)"}}>ny-am-session</span></div>
               </div>
-            </div>
-            {/* Messages */}
-            <div style={{flex:1,display:"flex",flexDirection:"column",minWidth:0,background:"#313338"}}>
-              <div style={{padding:"11px 14px",borderBottom:"1px solid rgba(0,0,0,0.2)",display:"flex",alignItems:"center",gap:"5px"}}>
-                <Hash size={13} style={{color:"rgba(255,255,255,0.45)"}}/><span style={{fontWeight:700,fontSize:"12px",color:"rgba(255,255,255,0.85)"}}>daily-bias</span>
-              </div>
-              <div style={{flex:1,overflowY:"auto",padding:"10px 0",display:"flex",flexDirection:"column",gap:"1px"}}>
+
+              {/* Compact timeline */}
+              <div className="mono" style={{fontSize:"8px",color:"rgba(255,255,255,0.2)",letterSpacing:".28em",marginBottom:"12px"}}>EVERY TRADING DAY</div>
+              <div style={{position:"relative",paddingLeft:"16px"}}>
+                <div style={{position:"absolute",left:"4px",top:"7px",bottom:"7px",width:"1px",background:"linear-gradient(to bottom,rgba(234,88,12,0.5),rgba(234,88,12,0.04))"}}/>
                 {[
-                  {u:"Blazetradez",b:"ADMIN",bc:"#F5C842",msg:"🟡 XAUUSD BIAS — BULLISH. 4H OB holding at 2641. Targeting PDH 2668. London open: watch for SSL sweep first then long setup.",av:"B",ac:"rgba(245,200,66,0.22)"},
-                  {u:"K. Mutua",b:"VAULT",bc:"#A78BFA",msg:"Called it again 🔥 London swept the Asian low exactly like the bias said. Clean 3:1. Thank you Blaze.",av:"K",ac:"rgba(167,139,250,0.22)"},
-                  {u:"D. Ochieng",b:"VAULT",bc:"#A78BFA",msg:"Same entry. FVG at 2643.5 was textbook. This setup has been too consistent to ignore.",av:"D",ac:"rgba(56,189,248,0.22)"},
-                  {u:"A. Wanjiku",b:"VAULT",bc:"#A78BFA",msg:"Took it slightly late but still 2:1. The daily bias discipline is everything.",av:"A",ac:"rgba(0,232,122,0.22)"},
-                ].map((m,i)=>(
-                  <div key={i} className="discord-row" style={{animation:`lp-msg .4s ${i*.12}s ease both`}}>
-                    <div style={{width:"32px",height:"32px",borderRadius:"50%",background:m.ac,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontWeight:700,fontSize:"12px",color:"rgba(255,255,255,0.8)"}}>{m.av}</div>
+                  {time:"8:30AM", Icon:TrendingUp, c:"#EA580C", ch:"#daily-bias",    desc:"HTF analysis posted. Direction, levels, model."},
+                  {time:"9:00AM", Icon:Mic,        c:"#00E87A", ch:"🔊 london-open", desc:"Voice live. Real-time calls as London sweeps."},
+                  {time:"~10:30", Icon:Target,     c:"#38BDF8", ch:"#trade-results", desc:"Entries posted — wins and losses. No hiding."},
+                  {time:"5:00PM", Icon:Zap,        c:"#A78BFA", ch:"#silver-bullet", desc:"SB Window 1. Most reliable hour of the day."},
+                  {time:"8:00PM", Icon:BookOpen,   c:"#EA580C", ch:"#ict-questions", desc:"Blazetradez answers every question personally."},
+                ].map((ev,i)=>(
+                  <div key={i} style={{display:"flex",gap:"11px",marginBottom:"13px",animation:`floatIn .32s ${i*.055}s ease both`}}>
+                    <div style={{width:"9px",flexShrink:0,display:"flex",justifyContent:"center",paddingTop:"4px"}}>
+                      <div style={{width:"9px",height:"9px",borderRadius:"50%",background:ev.c,boxShadow:`0 0 6px ${ev.c}55`,border:"1.5px solid #09091a",flexShrink:0}}/>
+                    </div>
                     <div style={{flex:1,minWidth:0}}>
-                      <div style={{display:"flex",alignItems:"center",gap:"5px",marginBottom:"2px",flexWrap:"wrap"}}>
-                        <span style={{fontWeight:700,fontSize:"12px",color:m.bc}}>{m.u}</span>
-                        <span style={{fontSize:"8px",padding:"1px 5px",borderRadius:"3px",background:`${m.bc}1A`,color:m.bc,fontFamily:"'Share Tech Mono',monospace"}}>{m.b}</span>
-                        <span style={{fontSize:"9px",color:"rgba(255,255,255,0.22)"}}>Today 9:14 AM</span>
+                      <div style={{display:"flex",alignItems:"center",gap:"6px",marginBottom:"1px",flexWrap:"wrap"}}>
+                        <span className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",letterSpacing:".05em"}}>{ev.time}</span>
+                        <span className="mono" style={{fontSize:"9px",color:ev.c,opacity:.7,letterSpacing:".03em",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{ev.ch}</span>
                       </div>
-                      <div style={{fontSize:"12px",color:"rgba(255,255,255,0.72)",lineHeight:"1.5",wordBreak:"break-word"}}>{m.msg}</div>
+                      <div style={{fontSize:"11px",color:"rgba(255,255,255,0.42)",lineHeight:"1.45"}}>{ev.desc}</div>
                     </div>
                   </div>
                 ))}
               </div>
-              <div style={{padding:"10px 14px",borderTop:"1px solid rgba(0,0,0,0.2)"}}>
-                <div style={{background:"rgba(255,255,255,0.04)",borderRadius:"7px",padding:"9px 12px",fontSize:"11px",color:"rgba(255,255,255,0.22)",display:"flex",alignItems:"center",gap:"7px"}}>
-                  <Lock size={11} style={{color:"rgba(245,200,66,0.35)"}}/> Join Vault to post in this channel
+            </div>
+
+            {/* RIGHT — Discord preview */}
+            <div style={{borderRadius:"12px",overflow:"hidden",border:"1px solid rgba(255,255,255,0.08)",boxShadow:"0 16px 56px rgba(0,0,0,0.65)",display:"flex",flexDirection:"column",background:"rgba(30,31,34,0.97)"}}>
+
+              {/* Server top bar */}
+              <div style={{background:"rgba(43,45,49,0.99)",borderBottom:"1px solid rgba(0,0,0,0.28)",padding:"9px 12px",display:"flex",alignItems:"center",gap:"8px",flexShrink:0}}>
+                <div style={{width:"26px",height:"26px",borderRadius:"7px",background:"linear-gradient(135deg,#5865F2,#7289DA)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,animation:"discordFloat 3s ease infinite"}}>
+                  <MessageCircle size={13} style={{color:"#fff"}}/>
+                </div>
+                <div>
+                  <div style={{display:"flex",alignItems:"center",gap:"5px"}}>
+                    <span style={{fontWeight:700,fontSize:"12px",color:"#fff"}}>Blaze Zone</span>
+                    <div style={{display:"inline-flex",alignItems:"center",gap:"2px",background:"rgba(88,101,242,0.13)",border:"1px solid rgba(88,101,242,0.25)",borderRadius:"3px",padding:"1px 4px"}}>
+                      <Shield size={6} style={{color:"#7289DA"}}/>
+                      <span style={{fontSize:"6px",color:"#7289DA",fontFamily:"'Share Tech Mono',monospace"}}>VERIFIED</span>
+                    </div>
+                  </div>
+                  <div style={{display:"flex",alignItems:"center",gap:"4px",marginTop:"1px"}}>
+                    <div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#00E87A",animation:"dotBreath 2s infinite"}}/>
+                    <span style={{fontSize:"8px",color:"rgba(255,255,255,0.32)",fontFamily:"'Share Tech Mono',monospace"}}>47 members online</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Sidebar + chat */}
+              <div style={{display:"flex",flex:1,minHeight:0,height:"360px"}}>
+
+                {/* Sidebar */}
+                <div style={{width:"148px",flexShrink:0,background:"rgba(43,45,49,0.99)",borderRight:"1px solid rgba(0,0,0,0.2)",overflowY:"auto",scrollbarWidth:"none",padding:"6px"}}>
+                  <div style={{fontSize:"7px",color:"rgba(255,255,255,0.2)",fontFamily:"'Share Tech Mono',monospace",letterSpacing:".17em",padding:"7px 7px 4px"}}>GENERAL</div>
+                  {[{name:"welcome",free:false},{name:"announcements",free:true}].map((ch,i)=>(
+                    <div key={i} style={{padding:"4px 7px",borderRadius:"4px",display:"flex",alignItems:"center",gap:"4px",marginBottom:"1px",cursor:"pointer"}}
+                      onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,0.05)"}
+                      onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                      <Hash size={10} style={{color:"rgba(255,255,255,0.2)",flexShrink:0}}/>
+                      <span style={{fontSize:"10px",color:"rgba(255,255,255,0.4)",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{ch.name}</span>
+                      {ch.free&&<span style={{fontSize:"6px",color:"#38BDF8",fontFamily:"'Share Tech Mono',monospace",background:"rgba(56,189,248,0.08)",border:"1px solid rgba(56,189,248,0.18)",borderRadius:"2px",padding:"1px 3px",flexShrink:0}}>FREE</span>}
+                    </div>
+                  ))}
+                  <div style={{fontSize:"7px",color:"rgba(255,255,255,0.2)",fontFamily:"'Share Tech Mono',monospace",letterSpacing:".17em",padding:"7px 7px 4px"}}>MEMBERS ONLY</div>
+                  {[
+                    {name:"daily-bias-chat",active:true},
+                    {name:"trade-results",  active:false},
+                    {name:"silver-bullet",  active:false},
+                    {name:"ict-questions",  active:false},
+                  ].map((ch,i)=>(
+                    <div key={i} style={{padding:"4px 7px",borderRadius:"4px",display:"flex",alignItems:"center",gap:"4px",marginBottom:"1px",background:ch.active?"rgba(255,255,255,0.09)":"transparent",cursor:"pointer"}}
+                      onMouseEnter={e=>!ch.active&&(e.currentTarget.style.background="rgba(255,255,255,0.05)")}
+                      onMouseLeave={e=>!ch.active&&(e.currentTarget.style.background="transparent")}>
+                      <Hash size={10} style={{color:ch.active?"rgba(255,255,255,0.7)":"rgba(255,255,255,0.2)",flexShrink:0}}/>
+                      <span style={{fontSize:"10px",color:ch.active?"rgba(255,255,255,0.85)":"rgba(255,255,255,0.38)",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",fontWeight:ch.active?600:400}}>{ch.name}</span>
+                      {ch.active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#EA580C",flexShrink:0}}/>}
+                      {!ch.active&&<Lock size={7} style={{color:"rgba(255,255,255,0.14)",flexShrink:0}}/>}
+                    </div>
+                  ))}
+                  <div style={{fontSize:"7px",color:"rgba(255,255,255,0.2)",fontFamily:"'Share Tech Mono',monospace",letterSpacing:".17em",padding:"7px 7px 4px"}}>VOICE</div>
+                  <div style={{padding:"4px 7px",marginBottom:"3px"}}>
+                    <div style={{display:"flex",alignItems:"center",gap:"4px",marginBottom:"5px"}}>
+                      <Volume2 size={10} style={{color:"#00E87A",flexShrink:0}}/>
+                      <span style={{fontSize:"10px",color:"rgba(255,255,255,0.55)",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>london-open-live</span>
+                    </div>
+                    <div style={{display:"flex",paddingLeft:"14px"}}>
+                      {[["K","#5865F2"],["D","#3BA55C"],["A","#ED4245"],["B","#FAA61A"],["P","#A78BFA"]].map(([init,color],j)=>(
+                        <div key={j} style={{width:"15px",height:"15px",borderRadius:"50%",background:color,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"7px",fontWeight:700,color:"#fff",border:"1.5px solid rgba(43,45,49,0.95)",marginLeft:j>0?"-3px":"0"}}>{init}</div>
+                      ))}
+                    </div>
+                  </div>
+                  <div style={{padding:"3px 7px",display:"flex",alignItems:"center",gap:"4px",opacity:0.32}}>
+                    <Volume2 size={10} style={{color:"rgba(255,255,255,0.28)"}}/>
+                    <span style={{fontSize:"10px",color:"rgba(255,255,255,0.28)"}}>ny-am-session</span>
+                  </div>
+                </div>
+
+                {/* Chat */}
+                <div style={{flex:1,display:"flex",flexDirection:"column",minWidth:0,background:"rgba(49,51,56,0.99)"}}>
+                  <div style={{padding:"9px 13px",borderBottom:"1px solid rgba(0,0,0,0.18)",display:"flex",alignItems:"center",gap:"5px",flexShrink:0}}>
+                    <Hash size={12} style={{color:"rgba(255,255,255,0.35)"}}/>
+                    <span style={{fontWeight:700,fontSize:"12px",color:"rgba(255,255,255,0.85)"}}>daily-bias-chat</span>
+                    <div style={{width:"1px",height:"14px",background:"rgba(255,255,255,0.08)",margin:"0 4px"}}/>
+                    <span style={{fontSize:"10px",color:"rgba(255,255,255,0.28)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>Discuss the HTF analysis</span>
+                  </div>
+                  <div style={{flex:1,overflowY:"auto",padding:"10px 0",display:"flex",flexDirection:"column",gap:"1px",scrollbarWidth:"none"}}>
+                    {[
+                      {u:"Blazetradez",badge:"FOUNDER",bc:"#EA580C",ac:"rgba(234,88,12,0.15)",av:"B",time:"8:47 AM",
+                       msg:"🟡 XAUUSD BIAS — BULLISH. 4H OB at 2641. Targeting 2668. London open: watch for SSL sweep first then long setup."},
+                      {u:"K. Mutua",badge:"VAULT",bc:"#00E87A",ac:"rgba(0,232,122,0.12)",av:"K",time:"9:14 AM",
+                       msg:"Called it again 🔥 London swept the Asian low exactly like the bias said. Clean 3:1."},
+                      {u:"D. Ochieng",badge:"VAULT",bc:"#38BDF8",ac:"rgba(56,189,248,0.12)",av:"D",time:"9:15 AM",
+                       msg:"Same entry. FVG at 2643.5 was textbook. This setup is too consistent."},
+                    ].map((m,i)=>(
+                      <div key={i} style={{display:"flex",gap:"9px",padding:"6px 13px",transition:"background .1s",cursor:"default"}}
+                        onMouseEnter={e=>e.currentTarget.style.background="rgba(0,0,0,0.07)"}
+                        onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                        <div style={{width:"28px",height:"28px",borderRadius:"50%",background:m.ac,border:`1px solid ${m.bc}28`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontWeight:800,fontSize:"11px",color:m.bc}}>{m.av}</div>
+                        <div style={{flex:1,minWidth:0}}>
+                          <div style={{display:"flex",alignItems:"center",gap:"5px",marginBottom:"2px",flexWrap:"wrap"}}>
+                            <span style={{fontWeight:700,fontSize:"11px",color:m.bc}}>{m.u}</span>
+                            <span style={{fontSize:"7px",padding:"1px 4px",borderRadius:"3px",background:`${m.bc}15`,color:m.bc,fontFamily:"'Share Tech Mono',monospace"}}>{m.badge}</span>
+                            <span style={{fontSize:"9px",color:"rgba(255,255,255,0.18)"}}>{m.time}</span>
+                          </div>
+                          <div style={{fontSize:"11px",color:"rgba(255,255,255,0.7)",lineHeight:"1.5"}}>{m.msg}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{padding:"8px 13px",borderTop:"1px solid rgba(0,0,0,0.18)",flexShrink:0}}>
+                    <div style={{background:"rgba(255,255,255,0.03)",borderRadius:"7px",padding:"8px 11px",fontSize:"11px",color:"rgba(255,255,255,0.18)",display:"flex",alignItems:"center",gap:"6px",border:"1px solid rgba(255,255,255,0.04)"}}>
+                      <Lock size={10} style={{color:"rgba(234,88,12,0.38)",flexShrink:0}}/>
+                      Join Vault to post in this channel
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div style={{display:"flex",gap:"8px",justifyContent:"center",flexWrap:"wrap",marginTop:"20px"}}>
-            {["Live London Open Calls","Daily Bias Discussion","Trade Results Channel","Direct Access to Blazetradez"].map((f,i)=>(
-              <div key={i} style={{display:"inline-flex",alignItems:"center",gap:"5px",padding:"7px 14px",background:"rgba(167,139,250,0.07)",border:"1px solid rgba(167,139,250,0.2)",borderRadius:"20px",fontSize:"11px",color:"#A78BFA",fontWeight:600}}>
-                <CheckCircle2 size={10} style={{color:"#A78BFA"}}/>{f}
+
+          {/* ── FEATURE PILLS ── */}
+          <div className="disc-cards" style={{marginBottom:"16px"}}>
+            {[
+              {Icon:Mic,   c:"#00E87A", cb:"rgba(0,232,122,0.12)",  title:"London Open Live",  desc:"Blazetradez live in voice 9AM–12PM EAT."},
+              {Icon:Hash,  c:"#EA580C", cb:"rgba(234,88,12,0.12)",  title:"Daily Bias Chat",   desc:"HTF analysis discussed every session."},
+              {Icon:Zap,   c:"#A78BFA", cb:"rgba(167,139,250,0.12)",title:"Silver Bullet",     desc:"SB Window 1, 2, 3 entries posted daily."},
+              {Icon:Users, c:"#38BDF8", cb:"rgba(56,189,248,0.12)", title:"Direct Access",     desc:"Ask Blazetradez. Every question answered."},
+            ].map((f,i)=>(
+              <div key={i} style={{padding:"13px 14px",background:"rgba(9,9,18,0.5)",border:`1px solid ${f.cb}`,borderRadius:"10px",animation:`floatIn .28s ${i*.055}s ease both`}}>
+                <div style={{display:"flex",alignItems:"center",gap:"7px",marginBottom:"5px"}}>
+                  <f.Icon size={12} style={{color:f.c,flexShrink:0}}/>
+                  <span style={{fontWeight:700,fontSize:"11px",color:"var(--text)"}}>{f.title}</span>
+                </div>
+                <div style={{fontSize:"11px",color:"rgba(255,255,255,0.35)",lineHeight:"1.5"}}>{f.desc}</div>
               </div>
             ))}
           </div>
-          <div style={{textAlign:"center",marginTop:"22px"}}>
-            <button className="lp-btn" onClick={()=>openAuthModal("signup")} style={{fontSize:"14px"}}><Users size={15}/>Join the Community — Included with Vault</button>
+
+          {/* ── CTA STRIP ── */}
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px",flexWrap:"wrap",padding:"18px 22px",borderRadius:"10px",background:"rgba(9,9,18,0.55)",border:"1px solid rgba(255,255,255,0.06)"}}>
+            <div>
+              <div style={{fontWeight:700,fontSize:"14px",color:"#fff",marginBottom:"2px"}}>JOIN 112 TRADERS WHO TRADE WITH STRUCTURE</div>
+              <div className="mono" style={{fontSize:"8px",color:"rgba(255,255,255,0.22)",letterSpacing:".1em"}}>INCLUDED WITH BLAZEZONE MEMBERSHIP · DISCORD ACCOUNT REQUIRED</div>
+            </div>
+            <a href="https://discord.gg/MFvUzxZws6" target="_blank" rel="noopener noreferrer"
+              style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"linear-gradient(135deg,#EA580C,#FB923C)",borderRadius:"9px",padding:"11px 24px",color:"#07070F",fontWeight:800,fontSize:"13px",letterSpacing:".04em",textDecoration:"none",boxShadow:"0 4px 20px rgba(234,88,12,0.38)",transition:"all .18s",flexShrink:0,whiteSpace:"nowrap"}}
+              onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 7px 28px rgba(234,88,12,0.52)";}}
+              onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 4px 20px rgba(234,88,12,0.38)";}}>
+              <Unlock size={13} strokeWidth={2.5}/>
+              Enter Blaze Zone
+            </a>
           </div>
+
         </div>
       </section>
 
       {/* ── 9. PRICING ── */}
       <section ref={R} className="lp-reveal" style={{padding:"64px clamp(24px,5vw,64px)",background:"#07070F",position:"relative",overflow:"hidden"}}>
         {/* Background radial glow */}
-        <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"1000px",height:"1000px",borderRadius:"50%",background:"radial-gradient(circle,rgba(245,200,66,0.06) 0%,transparent 70%)",pointerEvents:"none",zIndex:0}}/>
+        <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"1000px",height:"1000px",borderRadius:"50%",background:"radial-gradient(circle,rgba(234,88,12,0.06) 0%,transparent 70%)",pointerEvents:"none",zIndex:0}}/>
 
         <div style={{position:"relative",zIndex:1,maxWidth:"640px",margin:"0 auto"}}>
 
           {/* Label */}
           <div style={{textAlign:"center",marginBottom:"16px"}}>
             <div style={{display:"inline-flex",alignItems:"center",gap:"12px"}}>
-              <div style={{height:"1px",width:"32px",background:"rgba(245,200,66,0.35)"}}/>
-              <span className="mono" style={{fontSize:"10px",color:"#F5C842",letterSpacing:".4em"}}>PRICING</span>
-              <div style={{height:"1px",width:"32px",background:"rgba(245,200,66,0.35)"}}/>
+              <div style={{height:"1px",width:"32px",background:"rgba(234,88,12,0.35)"}}/>
+              <span className="mono" style={{fontSize:"10px",color:"#EA580C",letterSpacing:".4em"}}>PRICING</span>
+              <div style={{height:"1px",width:"32px",background:"rgba(234,88,12,0.35)"}}/>
             </div>
           </div>
 
@@ -3353,16 +3480,16 @@ function AuthScreen({openAuthModal}){
           {/* THE CARD */}
           <div style={{
             background:"linear-gradient(160deg,rgba(20,18,12,0.98) 0%,rgba(13,13,28,0.98) 100%)",
-            border:"1px solid rgba(245,200,66,0.2)",
+            border:"1px solid rgba(234,88,12,0.2)",
             borderRadius:"24px",
             overflow:"hidden",
-            boxShadow:"0 0 120px rgba(245,200,66,0.1),0 0 0 1px rgba(245,200,66,0.12),0 60px 120px rgba(0,0,0,0.7)",
+            boxShadow:"0 0 120px rgba(234,88,12,0.1),0 0 0 1px rgba(234,88,12,0.12),0 60px 120px rgba(0,0,0,0.7)",
             position:"relative",
           }}>
             {/* Subtle background grid decoration */}
             <div style={{
               position:"absolute",inset:0,
-              backgroundImage:"linear-gradient(rgba(245,200,66,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,200,66,0.03) 1px,transparent 1px)",
+              backgroundImage:"linear-gradient(rgba(234,88,12,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(234,88,12,0.03) 1px,transparent 1px)",
               backgroundSize:"40px 40px",
               WebkitMaskImage:"radial-gradient(ellipse 80% 80% at 50% 50%,transparent 40%,black 100%)",
               maskImage:"radial-gradient(ellipse 80% 80% at 50% 50%,transparent 40%,black 100%)",
@@ -3374,7 +3501,7 @@ function AuthScreen({openAuthModal}){
             <div style={{
               height:"3px",
               width:"100%",
-              background:"linear-gradient(to right,transparent,#F5C842,#FB923C,#F5C842,transparent)",
+              background:"linear-gradient(to right,transparent,#EA580C,#FB923C,#EA580C,transparent)",
               backgroundSize:"300% 100%",
               animation:"pricing-bar-shimmer 3s ease infinite",
               position:"relative",
@@ -3386,17 +3513,17 @@ function AuthScreen({openAuthModal}){
 
               {/* Header row */}
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"20px"}}>
-                <span className="mono" style={{fontSize:"9px",color:"#F5C842",letterSpacing:".4em"}}>TRADING VAULT</span>
-                <span style={{fontSize:"12px",color:"#F5C842",opacity:0.8}}>◆</span>
+                <span className="mono" style={{fontSize:"9px",color:"#EA580C",letterSpacing:".4em"}}>BLAZEZONE</span>
+                <span style={{fontSize:"12px",color:"#EA580C",opacity:0.8}}>◆</span>
               </div>
 
               {/* Price block */}
               <div style={{textAlign:"center",marginBottom:"14px"}}>
                 <div style={{display:"flex",alignItems:"baseline",justifyContent:"center",gap:"4px",marginBottom:"12px"}}>
-                  <span className="disp" style={{fontSize:"18px",color:"rgba(245,200,66,0.6)",lineHeight:1}}>KSH</span>
+                  <span className="disp" style={{fontSize:"18px",color:"rgba(234,88,12,0.6)",lineHeight:1}}>KSH</span>
                   <span className="disp" style={{
                     fontSize:"72px",lineHeight:.88,
-                    background:"linear-gradient(135deg,#F5C842,#FB923C,#F5C842)",
+                    background:"linear-gradient(135deg,#EA580C,#FB923C,#EA580C)",
                     backgroundSize:"200% auto",
                     WebkitBackgroundClip:"text",
                     WebkitTextFillColor:"transparent",
@@ -3409,7 +3536,7 @@ function AuthScreen({openAuthModal}){
                 <div style={{display:"flex",justifyContent:"center",gap:"8px",flexWrap:"wrap"}}>
                   {[
                     {label:"INSTANT ACCESS",bg:"rgba(0,232,122,0.08)",border:"rgba(0,232,122,0.2)",color:"#00E87A"},
-                    {label:"M-PESA",bg:"rgba(245,200,66,0.08)",border:"rgba(245,200,66,0.2)",color:"#F5C842"},
+                    {label:"M-PESA",bg:"rgba(234,88,12,0.08)",border:"rgba(234,88,12,0.2)",color:"#EA580C"},
                     {label:"CANCEL ANYTIME",bg:"rgba(255,255,255,0.04)",border:"rgba(255,255,255,0.1)",color:"rgba(255,255,255,0.45)"},
                   ].map((p,i)=>(
                     <span key={i} className="mono" style={{
@@ -3423,7 +3550,7 @@ function AuthScreen({openAuthModal}){
               </div>
 
               {/* Divider */}
-              <div style={{height:"1px",background:"rgba(245,200,66,0.1)",margin:"16px 0"}}/>
+              <div style={{height:"1px",background:"rgba(234,88,12,0.1)",margin:"16px 0"}}/>
 
               {/* Features grid */}
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",columnGap:"12px",rowGap:"7px",marginBottom:"16px"}}>
@@ -3436,21 +3563,21 @@ function AuthScreen({openAuthModal}){
                   "8 instruments deep analysis","Private Discord community",
                 ].map((f,i)=>(
                   <div key={i} style={{display:"flex",alignItems:"center",gap:"7px"}}>
-                    <div style={{width:"4px",height:"4px",borderRadius:"50%",background:"#F5C842",flexShrink:0}}/>
+                    <div style={{width:"4px",height:"4px",borderRadius:"50%",background:"#EA580C",flexShrink:0}}/>
                     <span style={{fontSize:"12px",color:"rgba(255,255,255,0.7)",fontFamily:"'Inter',sans-serif"}}>{f}</span>
                   </div>
                 ))}
               </div>
 
               {/* Divider */}
-              <div style={{height:"1px",background:"rgba(245,200,66,0.1)",margin:"0 0 14px"}}/>
+              <div style={{height:"1px",background:"rgba(234,88,12,0.1)",margin:"0 0 14px"}}/>
 
               {/* Value row */}
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:"18px"}}>
                 <span className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)"}}>Estimated individual value</span>
                 <div style={{textAlign:"right"}}>
                   <div className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.25)",textDecoration:"line-through"}}>KSH 47,000+</div>
-                  <div className="mono" style={{fontSize:"11px",color:"#F5C842",marginTop:"2px"}}>KSH 5,000/mo</div>
+                  <div className="mono" style={{fontSize:"11px",color:"#EA580C",marginTop:"2px"}}>KSH 5,000/mo</div>
                 </div>
               </div>
 
@@ -3485,18 +3612,18 @@ function AuthScreen({openAuthModal}){
         <div style={{maxWidth:"760px",margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:"48px"}}>
             <div style={{display:"flex",alignItems:"center",gap:"12px",justifyContent:"center",marginBottom:"14px"}}>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
-              <span className="mono" style={{fontSize:"11px",color:"#F5C842",letterSpacing:".4em"}}>FAQ</span>
-              <div style={{height:"1px",width:"40px",background:"rgba(245,200,66,0.3)"}}/>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
+              <span className="mono" style={{fontSize:"11px",color:"#EA580C",letterSpacing:".4em"}}>FAQ</span>
+              <div style={{height:"1px",width:"40px",background:"rgba(234,88,12,0.3)"}}/>
             </div>
             <div className="disp" style={{fontSize:"clamp(32px,5vw,64px)",letterSpacing:".05em",color:"#fff",lineHeight:.95}}>Honest answers</div>
           </div>
           <div style={{background:"rgba(13,13,28,0.85)",borderRadius:"16px",border:"1px solid rgba(255,255,255,0.08)",backdropFilter:"blur(8px)",overflow:"hidden"}}>
             {FAQS.map((f,i)=>(
-              <div key={i} style={{borderBottom:i<FAQS.length-1?"1px solid rgba(255,255,255,0.06)":"none",borderLeft:faqOpen===i?"3px solid #F5C842":"3px solid transparent",transition:"border-color .2s"}}>
+              <div key={i} style={{borderBottom:i<FAQS.length-1?"1px solid rgba(255,255,255,0.06)":"none",borderLeft:faqOpen===i?"3px solid #EA580C":"3px solid transparent",transition:"border-color .2s"}}>
                 <button className="lp-faq-q" onClick={()=>setFaqOpen(faqOpen===i?null:i)} style={{padding:"18px 20px",paddingLeft:faqOpen===i?"17px":"20px"}}>
                   <span style={{fontSize:"14px",color:faqOpen===i?"#fff":"rgba(255,255,255,0.72)"}}>{f.q}</span>
-                  <ChevronDown size={15} style={{flexShrink:0,color:faqOpen===i?"#F5C842":"rgba(255,255,255,0.3)",transition:"transform .3s,color .2s",transform:faqOpen===i?"rotate(180deg)":"none"}}/>
+                  <ChevronDown size={15} style={{flexShrink:0,color:faqOpen===i?"#EA580C":"rgba(255,255,255,0.3)",transition:"transform .3s,color .2s",transform:faqOpen===i?"rotate(180deg)":"none"}}/>
                 </button>
                 <div className="lp-faq-a" style={{maxHeight:faqOpen===i?"400px":"0",opacity:faqOpen===i?1:0}}>
                   <div style={{padding:"0 20px 20px",fontSize:"13px",color:"rgba(255,255,255,0.58)",lineHeight:"1.85"}}>{f.a}</div>
@@ -3509,14 +3636,14 @@ function AuthScreen({openAuthModal}){
 
       {/* ── 11. FINAL CTA ── */}
       <section style={{padding:"clamp(80px,12vw,120px) clamp(24px,5vw,64px)",textAlign:"center",position:"relative",overflow:"hidden"}}>
-        <div style={{position:"absolute",inset:0,background:"linear-gradient(135deg,rgba(245,200,66,0.08),rgba(251,146,60,0.05),rgba(244,114,182,0.04),rgba(56,189,248,0.04))",backgroundSize:"400% 400%",animation:"lp-cta-bg 12s ease infinite",pointerEvents:"none"}}/>
-        <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 70% 60% at 50% 50%,rgba(245,200,66,0.06),transparent 65%)",pointerEvents:"none"}}/>
+        <div style={{position:"absolute",inset:0,background:"linear-gradient(135deg,rgba(234,88,12,0.08),rgba(251,146,60,0.05),rgba(244,114,182,0.04),rgba(56,189,248,0.04))",backgroundSize:"400% 400%",animation:"lp-cta-bg 12s ease infinite",pointerEvents:"none"}}/>
+        <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 70% 60% at 50% 50%,rgba(234,88,12,0.06),transparent 65%)",pointerEvents:"none"}}/>
         <div style={{position:"relative",zIndex:1,maxWidth:"720px",margin:"0 auto"}}>
           <div style={{display:"flex",alignItems:"center",gap:"12px",justifyContent:"center",marginBottom:"16px"}}>
             <div style={{width:"6px",height:"6px",borderRadius:"50%",background:"#00E87A",animation:"pulse 1.5s infinite"}}/>
-            <span className="mono" style={{fontSize:"11px",color:"#F5C842",letterSpacing:".4em"}}>JOIN BEFORE LONDON OPENS</span>
+            <span className="mono" style={{fontSize:"11px",color:"#EA580C",letterSpacing:".4em"}}>JOIN BEFORE LONDON OPENS</span>
           </div>
-          {countdown&&<div style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"rgba(245,200,66,0.08)",border:"1px solid rgba(245,200,66,0.2)",borderRadius:"20px",padding:"6px 16px",marginBottom:"24px"}}>
+          {countdown&&<div style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"rgba(234,88,12,0.08)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"20px",padding:"6px 16px",marginBottom:"24px"}}>
             <Clock size={12} style={{color:"var(--gold)"}}/>
             <span className="mono" style={{fontSize:"11px",color:"var(--gold)",letterSpacing:".08em"}}>London opens in {countdown}</span>
           </div>}
@@ -3526,7 +3653,7 @@ function AuthScreen({openAuthModal}){
             <strong style={{color:"rgba(255,255,255,0.84)"}}>Or will you be guessing again?</strong>
           </div>
           <div style={{display:"flex",gap:"10px",justifyContent:"center",flexWrap:"wrap",marginBottom:"28px"}}>
-            <button className="lp-btn" onClick={()=>openAuthModal("signup")} style={{fontSize:"15px",padding:"15px 32px"}}><Unlock size={15}/>Join Trading Vault — KSH 5,000/mo</button>
+            <button className="lp-btn" onClick={()=>openAuthModal("signup")} style={{fontSize:"15px",padding:"15px 32px"}}><Unlock size={15}/>Join BLAZEZONE — KSH 5,000/mo</button>
             <button className="lp-ghost" onClick={()=>openAuthModal("signin")} style={{fontSize:"14px"}}>Sign in to existing account <ChevronRight size={13}/></button>
           </div>
           <div style={{display:"flex",gap:"28px",justifyContent:"center",flexWrap:"wrap"}}>
@@ -3546,7 +3673,7 @@ function AuthScreen({openAuthModal}){
           <div className="lp-footer-grid" style={{marginBottom:"32px"}}>
             <div>
               <div style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"12px"}}>
-                <svg viewBox="0 0 36 36" width="24" height="24"><circle cx="18" cy="18" r="14" fill="none" stroke="rgba(245,200,66,0.2)" strokeWidth="1.2"/><line x1="18" y1="5" x2="18" y2="18" stroke="#F5C842" strokeWidth="1.8" strokeLinecap="round" style={{transformOrigin:"18px 18px",animation:"radarSpin 4s linear infinite"}}/><circle cx="18" cy="18" r="2" fill="#F5C842"/></svg>
+                <svg viewBox="0 0 36 36" width="24" height="24"><circle cx="18" cy="18" r="14" fill="none" stroke="rgba(234,88,12,0.2)" strokeWidth="1.2"/><line x1="18" y1="5" x2="18" y2="18" stroke="#EA580C" strokeWidth="1.8" strokeLinecap="round" style={{transformOrigin:"18px 18px",animation:"radarSpin 4s linear infinite"}}/><circle cx="18" cy="18" r="2" fill="#EA580C"/></svg>
                 <span className="disp" style={{fontSize:"16px",letterSpacing:".08em"}}><span style={{color:"var(--gold)"}}>TRADING</span> <span style={{color:"#fff"}}>VAULT</span></span>
               </div>
               <div style={{fontSize:"13px",color:"rgba(255,255,255,0.38)",lineHeight:"1.7",maxWidth:"260px"}}>Premium ICT trading platform built for serious traders in East Africa. Daily bias, structured education, and live tools in one place.</div>
@@ -3565,7 +3692,7 @@ function AuthScreen({openAuthModal}){
             </div>
           </div>
           <div style={{borderTop:"1px solid rgba(255,255,255,0.06)",paddingTop:"20px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"8px"}}>
-            <span className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.22)",letterSpacing:".12em"}}>TRADING VAULT · 2026 · NOT FINANCIAL ADVICE</span>
+            <span className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.22)",letterSpacing:".12em"}}>BLAZEZONE · 2026 · NOT FINANCIAL ADVICE</span>
             <span className="mono" style={{fontSize:"9px",color:"rgba(255,255,255,0.22)",letterSpacing:".08em"}}>Built for serious ICT traders in East Africa</span>
           </div>
         </div>
@@ -3868,8 +3995,8 @@ function ICTCourse({isVault, onUpgrade}){
     const nextLesson = level.lessons[lessonIdx+1];
     const nextLevel = COURSE_LEVELS.find(l=>l.id===level.id+1);
     const isDone = completedLessons[lesson.id];
-    const TYPE_COLORS = {"THEORY":"#38BDF8","CONCEPT":"#F5C842","FRAMEWORK":"#00E87A","ADVANCED":"#F472B6","MINDSET":"#A78BFA"};
-    const tc = TYPE_COLORS[lesson.type] || "#F5C842";
+    const TYPE_COLORS = {"THEORY":"#38BDF8","CONCEPT":"#EA580C","FRAMEWORK":"#00E87A","ADVANCED":"#F472B6","MINDSET":"#A78BFA"};
+    const tc = TYPE_COLORS[lesson.type] || "#EA580C";
     const quiz = QUIZZES[lesson.id]||[];
     return <LessonView
       level={level} lesson={lesson} lessonIdx={lessonIdx}
@@ -3942,7 +4069,7 @@ function ICTCourse({isVault, onUpgrade}){
 
       {/* Overall progress */}
       {!loading&&totalDone>0&&(
-        <div className="card" style={{padding:"18px 22px",marginBottom:"20px",borderColor:"rgba(245,200,66,0.15)"}}>
+        <div className="card" style={{padding:"18px 22px",marginBottom:"20px",borderColor:"rgba(234,88,12,0.15)"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"10px",flexWrap:"wrap",gap:"8px"}}>
             <div style={{display:"flex",alignItems:"center",gap:"8px"}}>
               <Award size={16} style={{color:"var(--gold)"}}/>
@@ -3951,7 +4078,7 @@ function ICTCourse({isVault, onUpgrade}){
             <div className="mono" style={{fontSize:"11px",color:"var(--gold)"}}>{totalDone} / {totalLessons} lessons · {overallPct}%</div>
           </div>
           <div style={{height:"6px",background:"var(--b2)",borderRadius:"3px",overflow:"hidden"}}>
-            <div style={{height:"100%",background:"linear-gradient(to right,#F5C842,#FB923C)",borderRadius:"3px","--pw":`${overallPct}%`,animation:"progressFill .8s ease both",width:`${overallPct}%`}}/>
+            <div style={{height:"100%",background:"linear-gradient(to right,#EA580C,#FB923C)",borderRadius:"3px","--pw":`${overallPct}%`,animation:"progressFill .8s ease both",width:`${overallPct}%`}}/>
           </div>
         </div>
       )}
@@ -4008,7 +4135,7 @@ function ICTCourse({isVault, onUpgrade}){
                     ?<div style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"12px",color:"var(--dim)",background:"var(--s2)",borderRadius:"6px",padding:"8px 12px",flex:1}}>
                       <Lock size={12}/> Complete Level {level.id-1} first to unlock this level
                     </div>
-                    :<div style={{flex:1,display:"flex",alignItems:"center",gap:"10px",background:"rgba(245,200,66,0.05)",border:"1px solid rgba(245,200,66,0.2)",borderRadius:"8px",padding:"10px 14px"}}>
+                    :<div style={{flex:1,display:"flex",alignItems:"center",gap:"10px",background:"rgba(234,88,12,0.05)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"8px",padding:"10px 14px"}}>
                       <Lock size={14} style={{color:"var(--gold)",flexShrink:0}}/>
                       <div style={{flex:1,fontSize:"12px",color:"var(--muted)"}}>This level is locked to <strong style={{color:"var(--gold)"}}>Vault Members</strong></div>
                       <button className="btn-upgrade" onClick={onUpgrade} style={{padding:"7px 16px",fontSize:"11px",whiteSpace:"nowrap"}}>Upgrade</button>
@@ -4031,8 +4158,8 @@ function ICTCourse({isVault, onUpgrade}){
                       // Must complete previous lesson first
                       const prevDone = true; // Admin mode — no lesson gating
                       const lessonLocked = false;
-                      const TYPE_COLORS = {"THEORY":"#38BDF8","CONCEPT":"#F5C842","FRAMEWORK":"#00E87A","ADVANCED":"#F472B6","MINDSET":"#A78BFA"};
-                      const tc = TYPE_COLORS[lesson.type]||"#F5C842";
+                      const TYPE_COLORS = {"THEORY":"#38BDF8","CONCEPT":"#EA580C","FRAMEWORK":"#00E87A","ADVANCED":"#F472B6","MINDSET":"#A78BFA"};
+                      const tc = TYPE_COLORS[lesson.type]||"#EA580C";
 
                       return(
                         <div key={lesson.id} className="lesson-btn" onClick={()=>!lessonLocked&&(setActiveLesson({levelId:level.id,lessonId:lesson.id}),setView("lesson"))} style={{display:"flex",alignItems:"center",gap:"12px",padding:"12px 10px",cursor:lessonLocked?"not-allowed":"pointer",opacity:lessonLocked?0.45:1,marginBottom:"2px"}}>
@@ -4077,13 +4204,13 @@ function HomePage({isVault,onUpgrade}){
 
   const FEATURES = [
     {icon:<TrendingUp size={20}/>, title:"Daily Bias",             desc:"HTF analysis posted before every London and NY session. Know the direction before the market opens.",             c:"#38BDF8", lock:true},
-    {icon:<BookOpen size={20}/>,   title:"ICT Course",             desc:"5 levels, 17 lessons from absolute foundations to live execution. Quizzes lock in every concept.",               c:"#F5C842", lock:true},
+    {icon:<BookOpen size={20}/>,   title:"ICT Course",             desc:"5 levels, 17 lessons from absolute foundations to live execution. Quizzes lock in every concept.",               c:"#EA580C", lock:true},
     {icon:<Target size={20}/>,     title:"Setups Playbook",        desc:"6 complete ICT setups with step-by-step execution checklists. London Sweep, Silver Bullet, Fractal and more.",   c:"#00E87A", lock:true},
     {icon:<BarChart2 size={20}/>,  title:"Pairs Guide",            desc:"XAUUSD, NAS100, EURUSD, GBPUSD, BTC, Silver — killzone maps, pip values, and sizing guides for each.",          c:"#FB923C", lock:true},
     {icon:<BookMarked size={20}/>, title:"Trade Journal",          desc:"Log every trade with persistent storage. Win rate, avg RR, and streak stats tracked automatically.",             c:"#A78BFA", lock:true},
     {icon:<Calculator size={20}/>, title:"Calculators",            desc:"Position size, risk/reward, and daily target planner — all calibrated to ICT rules.",                            c:"#F472B6", lock:true},
     {icon:<Clock size={20}/>,      title:"Live Session Clock",     desc:"Real-time NY and EAT clocks with active session indicator and Silver Bullet window countdown.",                   c:"#00E87A", lock:false},
-    {icon:<Zap size={20}/>,        title:"Killzone Countdown",     desc:"Exact seconds until the next London, NY AM, or Silver Bullet window opens. Always know when to be ready.",       c:"#F5C842", lock:false},
+    {icon:<Zap size={20}/>,        title:"Killzone Countdown",     desc:"Exact seconds until the next London, NY AM, or Silver Bullet window opens. Always know when to be ready.",       c:"#EA580C", lock:false},
   ];
 
   const TESTIMONIALS = [
@@ -4120,17 +4247,17 @@ function HomePage({isVault,onUpgrade}){
       {/* ── HERO ──────────────────────────────────────────────── */}
       <div style={{textAlign:"center",padding:"clamp(48px,8vh,90px) 0 clamp(32px,5vh,60px)",position:"relative",marginBottom:"0"}}>
         {/* Glow layer */}
-        <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 90% 70% at 50% 0%,rgba(245,200,66,0.1) 0%,transparent 65%)",pointerEvents:"none"}}/>
+        <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 90% 70% at 50% 0%,rgba(234,88,12,0.1) 0%,transparent 65%)",pointerEvents:"none"}}/>
         <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 50% at 80% 80%,rgba(56,189,248,0.06) 0%,transparent 55%)",pointerEvents:"none"}}/>
 
         {/* Tag */}
-        <div style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"rgba(245,200,66,0.07)",border:"1px solid rgba(245,200,66,0.2)",borderRadius:"20px",padding:"6px 16px",marginBottom:"22px",animation:"fadeUp .4s ease both"}}>
+        <div style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"rgba(234,88,12,0.07)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"20px",padding:"6px 16px",marginBottom:"22px",animation:"fadeUp .4s ease both"}}>
           <div style={{width:"6px",height:"6px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 8px #00E87A",animation:"pulse 1.5s infinite"}}/>
-          <span className="mono" style={{fontSize:"10px",color:"var(--gold)",letterSpacing:".2em"}}>TRADING VAULT · PREMIUM ICT PLATFORM</span>
+          <span className="mono" style={{fontSize:"10px",color:"var(--gold)",letterSpacing:".2em"}}>BLAZEZONE · PREMIUM ICT PLATFORM</span>
         </div>
 
         {/* Main headline */}
-        <div className="disp" style={{fontSize:"clamp(48px,12vw,118px)",letterSpacing:".04em",lineHeight:.86,background:"linear-gradient(160deg,#FFFFFF 0%,#F5C842 40%,#FB923C 70%,#F472B6 100%)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",filter:"drop-shadow(0 0 50px rgba(245,200,66,0.18))",animation:"glitch 12s infinite, fadeUp .4s .08s ease both",marginBottom:"18px"}}>
+        <div className="disp" style={{fontSize:"clamp(48px,12vw,118px)",letterSpacing:".04em",lineHeight:.86,background:"linear-gradient(160deg,#FFFFFF 0%,#EA580C 40%,#FB923C 70%,#F472B6 100%)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",filter:"drop-shadow(0 0 50px rgba(234,88,12,0.18))",animation:"glitch 12s infinite, fadeUp .4s .08s ease both",marginBottom:"18px"}}>
           STOP LOSING.<br/>START READING<br/>THE MARKET.
         </div>
 
@@ -4158,9 +4285,9 @@ function HomePage({isVault,onUpgrade}){
 
         {/* Social proof row */}
         <div style={{display:"flex",gap:"clamp(20px,4vw,48px)",justifyContent:"center",flexWrap:"wrap",animation:"fadeUp .4s .32s ease both"}}>
-          {[{n:"47",l:"Active members"},{n:"5K",l:"KSH per month"},{n:<><span>5</span><Star size={16} fill="#F5C842" strokeWidth={0} style={{color:"#F5C842",verticalAlign:"middle",marginLeft:"2px"}}/></>,l:"Average rating"},{n:"17",l:"Course lessons"}].map((s,i)=>(
+          {[{n:"47",l:"Active members"},{n:"5K",l:"KSH per month"},{n:<><span>5</span><Star size={16} fill="#EA580C" strokeWidth={0} style={{color:"#EA580C",verticalAlign:"middle",marginLeft:"2px"}}/></>,l:"Average rating"},{n:"17",l:"Course lessons"}].map((s,i)=>(
             <div key={i} style={{textAlign:"center"}}>
-              <div className="disp" style={{fontSize:"clamp(28px,5vw,42px)",color:"var(--gold)",letterSpacing:".05em",textShadow:"0 0 20px rgba(245,200,66,0.3)"}}>{s.n}</div>
+              <div className="disp" style={{fontSize:"clamp(28px,5vw,42px)",color:"var(--gold)",letterSpacing:".05em",textShadow:"0 0 20px rgba(234,88,12,0.3)"}}>{s.n}</div>
               <div className="mono" style={{fontSize:"9px",color:"var(--dim)",letterSpacing:".2em",marginTop:"2px"}}>{s.l.toUpperCase()}</div>
             </div>
           ))}
@@ -4209,7 +4336,7 @@ function HomePage({isVault,onUpgrade}){
           <div className="mono" style={{fontSize:"10px",color:"var(--gold)",letterSpacing:".35em",marginBottom:"12px"}}>THE SOLUTION</div>
           <div className="disp" style={{fontSize:"clamp(26px,5vw,48px)",letterSpacing:".05em",color:"var(--text)",lineHeight:.95,marginBottom:"16px"}}>
             ONE PLATFORM.<br/>
-            <span style={{background:"linear-gradient(135deg,#F5C842,#FB923C)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>ZERO NOISE.</span>
+            <span style={{background:"linear-gradient(135deg,#EA580C,#FB923C)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>ZERO NOISE.</span>
           </div>
           <div style={{fontSize:"14px",color:"var(--mid)",maxWidth:"480px",margin:"0 auto",lineHeight:"1.7"}}>
             Everything scattered across 800 YouTube videos — condensed into one structured system built for execution.
@@ -4221,7 +4348,7 @@ function HomePage({isVault,onUpgrade}){
           {[
             {
               icon:<BookOpen size={22}/>,
-              accent:"#F5C842",
+              accent:"#EA580C",
               tag:"PILLAR ONE",
               headline:"STRUCTURED INTELLIGENCE",
               sub:"A course built like a system, not a playlist.",
@@ -4337,7 +4464,7 @@ function HomePage({isVault,onUpgrade}){
               <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:"8px",marginBottom:"12px"}}>
                 <div style={{width:"36px",height:"36px",borderRadius:"10px",background:`${f.c}10`,border:`1px solid ${f.c}28`,display:"flex",alignItems:"center",justifyContent:"center",color:f.c,flexShrink:0}}>{f.icon}</div>
                 {f.lock&&!isVault
-                  ?<div style={{display:"flex",alignItems:"center",gap:"4px",background:"rgba(245,200,66,0.08)",border:"1px solid rgba(245,200,66,0.2)",borderRadius:"6px",padding:"3px 8px"}}>
+                  ?<div style={{display:"flex",alignItems:"center",gap:"4px",background:"rgba(234,88,12,0.08)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"6px",padding:"3px 8px"}}>
                     <Lock size={9} style={{color:"var(--gold)"}}/>
                     <span className="mono" style={{fontSize:"8px",color:"var(--gold)",letterSpacing:".1em"}}>VAULT</span>
                   </div>
@@ -4376,9 +4503,9 @@ function HomePage({isVault,onUpgrade}){
               </div>
             </div>
             {/* Vault column */}
-            <div className="card" style={{padding:"20px",borderColor:"rgba(245,200,66,0.4)",boxShadow:"0 0 0 1px rgba(245,200,66,0.1),0 8px 32px rgba(245,200,66,0.06)"}}>
-              <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:"linear-gradient(to right,#F5C842,#FB923C)",borderRadius:"12px 12px 0 0"}}/>
-              <div style={{position:"absolute",top:"14px",right:"14px"}}><span className="mono" style={{fontSize:"8px",color:"var(--gold)",background:"rgba(245,200,66,0.1)",border:"1px solid rgba(245,200,66,0.3)",borderRadius:"4px",padding:"2px 7px",letterSpacing:".1em"}}>POPULAR</span></div>
+            <div className="card" style={{padding:"20px",borderColor:"rgba(234,88,12,0.4)",boxShadow:"0 0 0 1px rgba(234,88,12,0.1),0 8px 32px rgba(234,88,12,0.06)"}}>
+              <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:"linear-gradient(to right,#EA580C,#FB923C)",borderRadius:"12px 12px 0 0"}}/>
+              <div style={{position:"absolute",top:"14px",right:"14px"}}><span className="mono" style={{fontSize:"8px",color:"var(--gold)",background:"rgba(234,88,12,0.1)",border:"1px solid rgba(234,88,12,0.3)",borderRadius:"4px",padding:"2px 7px",letterSpacing:".1em"}}>POPULAR</span></div>
               <div className="disp" style={{fontSize:"18px",color:"var(--gold)",letterSpacing:".08em",marginBottom:"4px"}}>VAULT</div>
               <div className="mono" style={{fontSize:"10px",color:"var(--dim)",marginBottom:"16px"}}>KSH 5,000/mo</div>
               <div style={{display:"grid",gap:"8px"}}>
@@ -4399,7 +4526,7 @@ function HomePage({isVault,onUpgrade}){
 
       {/* ── WHY KSH 5,000 IS NOTHING ─────────────────────────── */}
       <div style={{marginBottom:"64px",padding:"36px 28px",background:"var(--s1)",borderRadius:"16px",border:"1px solid var(--b2)",position:"relative",overflow:"hidden"}}>
-        <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,transparent,rgba(245,200,66,0.4),transparent)"}}/>
+        <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,transparent,rgba(234,88,12,0.4),transparent)"}}/>
         <div style={{textAlign:"center",marginBottom:"28px"}}>
           <div className="mono" style={{fontSize:"10px",color:"var(--dim)",letterSpacing:".35em",marginBottom:"10px"}}>THE MATH</div>
           <div className="disp" style={{fontSize:"clamp(22px,4vw,34px)",letterSpacing:".06em",color:"var(--text)",lineHeight:1.1}}>KSH 5,000/MONTH<br/>IS LESS THAN ONE<br/>WINNING TRADE</div>
@@ -4408,7 +4535,7 @@ function HomePage({isVault,onUpgrade}){
           {[
             {label:"Monthly membership",     val:"KSH 5,000",   c:"#F87171", sub:"What you pay"},
             {label:"XAUUSD 3:1 trade (1%)",  val:"KSH 6,000+",  c:"#00E87A", sub:"One winning trade at 1% risk on KES 200K account"},
-            {label:"NAS100 Silver Bullet",    val:"KSH 9,000+",  c:"#F5C842", sub:"One Silver Bullet at 3:1 RR on same account"},
+            {label:"NAS100 Silver Bullet",    val:"KSH 9,000+",  c:"#EA580C", sub:"One Silver Bullet at 3:1 RR on same account"},
             {label:"Monthly target (2x/day)", val:"KSH 90,000+", c:"#38BDF8", sub:"2 trades/day × 22 trading days at 3:1"},
           ].map((m,i)=>(
             <div key={i} style={{padding:"16px 18px",background:`${m.c}07`,borderRadius:"10px",border:`1px solid ${m.c}22`}}>
@@ -4442,14 +4569,14 @@ function HomePage({isVault,onUpgrade}){
 
             {/* ── FINAL CTA ──────────────────────────────────────────── */}
       {!isVault&&(
-        <div style={{marginBottom:"32px",padding:"48px 28px",background:"linear-gradient(135deg,rgba(245,200,66,0.07),rgba(251,146,60,0.04),rgba(244,114,182,0.05))",borderRadius:"20px",border:"1px solid rgba(245,200,66,0.2)",textAlign:"center",position:"relative",overflow:"hidden"}}>
-          <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:"linear-gradient(to right,#F5C842,#FB923C,#F472B6)",borderRadius:"20px 20px 0 0"}}/>
-          <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% 0%,rgba(245,200,66,0.06),transparent 60%)",pointerEvents:"none"}}/>
-          <div className="disp" style={{fontSize:"clamp(28px,6vw,54px)",letterSpacing:".06em",background:"linear-gradient(135deg,#F5C842,#FB923C,#F472B6)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",filter:"drop-shadow(0 0 30px rgba(245,200,66,0.2))",lineHeight:.9,marginBottom:"16px"}}>READY TO TRADE<br/>WITH REAL EDGE?</div>
+        <div style={{marginBottom:"32px",padding:"48px 28px",background:"linear-gradient(135deg,rgba(234,88,12,0.07),rgba(251,146,60,0.04),rgba(244,114,182,0.05))",borderRadius:"20px",border:"1px solid rgba(234,88,12,0.2)",textAlign:"center",position:"relative",overflow:"hidden"}}>
+          <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:"linear-gradient(to right,#EA580C,#FB923C,#F472B6)",borderRadius:"20px 20px 0 0"}}/>
+          <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% 0%,rgba(234,88,12,0.06),transparent 60%)",pointerEvents:"none"}}/>
+          <div className="disp" style={{fontSize:"clamp(28px,6vw,54px)",letterSpacing:".06em",background:"linear-gradient(135deg,#EA580C,#FB923C,#F472B6)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",filter:"drop-shadow(0 0 30px rgba(234,88,12,0.2))",lineHeight:.9,marginBottom:"16px"}}>READY TO TRADE<br/>WITH REAL EDGE?</div>
           <div style={{fontSize:"15px",color:"var(--muted)",lineHeight:"1.7",marginBottom:"28px",maxWidth:"440px",margin:"0 auto 28px"}}>
-            Join 47 members already using Trading Vault to understand price at a professional level.
+            Join 47 members already using BLAZEZONE to understand price at a professional level.
           </div>
-          <button className="btn-upgrade" onClick={onUpgrade} style={{padding:"17px 44px",fontSize:"16px",display:"inline-flex",alignItems:"center",gap:"10px",letterSpacing:".04em",boxShadow:"0 6px 32px rgba(245,200,66,0.3)"}}>
+          <button className="btn-upgrade" onClick={onUpgrade} style={{padding:"17px 44px",fontSize:"16px",display:"inline-flex",alignItems:"center",gap:"10px",letterSpacing:".04em",boxShadow:"0 6px 32px rgba(234,88,12,0.3)"}}>
             <Unlock size={17} strokeWidth={2.5}/> Unlock Vault — KSH 5,000/mo
           </button>
           <div style={{marginTop:"12px",display:"flex",gap:"16px",justifyContent:"center",flexWrap:"wrap"}}>
@@ -4469,7 +4596,7 @@ function HomePage({isVault,onUpgrade}){
 function FAQItem({q,a,delay=0}){
   const [open,setOpen] = useState(false);
   return(
-    <div className="card" onClick={()=>setOpen(!open)} style={{cursor:"pointer",borderColor:open?"rgba(245,200,66,0.25)":"var(--b1)",animation:`floatIn .35s ${delay}s ease both`,transition:"border-color .2s"}}>
+    <div className="card" onClick={()=>setOpen(!open)} style={{cursor:"pointer",borderColor:open?"rgba(234,88,12,0.25)":"var(--b1)",animation:`floatIn .35s ${delay}s ease both`,transition:"border-color .2s"}}>
       <div style={{padding:"16px 18px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"12px"}}>
         <div style={{fontWeight:600,fontSize:"14px",color:"var(--text)",lineHeight:"1.4"}}>{q}</div>
         <ChevronDown size={16} style={{color:"var(--mid)",flexShrink:0,transform:open?"rotate(180deg)":"none",transition:"transform .2s"}}/>
@@ -4490,79 +4617,91 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
 
   const CHANNELS = [
     {
-      icon:<Hash size={14}/>, name:"announcements", locked:false, color:"#F5C842",
-      desc:"Daily bias, setup alerts, and platform updates",
+      icon:<Hash size={14}/>, name:"welcome", locked:false, color:"#EA580C",
+      desc:"Start here · Read before posting",
       messages:[
-        {user:"Blazetradez",role:"ADMIN",color:"#F5C842",time:"8:47 AM",avatar:"B",
-         text:"🟡 XAUUSD BIAS — BULLISH. 4H OB holding at 2641. Targeting PDH 2668. London open watch for SSL sweep first then long setup. Details in daily bias tab.",pinned:true},
-        {user:"Blazetradez",role:"ADMIN",color:"#F5C842",time:"3:12 PM",avatar:"B",
-         text:"⚡ SILVER BULLET WINDOW 1 OPEN — 5PM–6PM EAT. London high at 2658 is the target for a sweep. Watch 1M for MSS after. Stay sharp."},
+        {user:"Blazetradez",role:"FOUNDER",color:"#EA580C",time:"Pinned",avatar:"B",
+         text:"Welcome to Blaze Zone 🔥 Before you do anything else, read this carefully.\n\nThis server exists for one purpose: to turn you into a consistently profitable ICT trader. Here's how it works:\n\n📌 DAILY BIAS is posted every morning before London open. Read it. Understand the HTF direction before your session starts. Do not trade without it.\n\n⚡ SILVER BULLET WINDOWS are 5PM–6PM, 9PM–10PM, and 3AM–4AM EAT. These are your 3 high-probability windows. Trade nothing outside them until you are consistently profitable.\n\n📊 #trade-results is your accountability channel. Post every trade — wins AND losses. No progress without honesty.\n\n❓ #ict-questions is for methodology questions only. No chart spam. Ask clearly and you'll get a clear answer.\n\n🎙️ London Open Live runs 9AM–12PM EAT. Be there. It's where the real education happens in real time.\n\nRules: No signals. No indicators. No retail nonsense. ICT methodology only. Respect every member. Respect the process.",pinned:true},
       ]
     },
     {
-      icon:<Hash size={14}/>, name:"daily-bias", locked:true, color:"#38BDF8",
-      desc:"Discuss the daily HTF analysis",
+      icon:<Hash size={14}/>, name:"announcements", locked:false, color:"#38BDF8",
+      desc:"Daily bias, setup alerts, and session updates",
       messages:[
-        {user:"K. Mutua",role:"VAULT",color:"#38BDF8",time:"9:03 AM",avatar:"K",
-         text:"Called it again. London swept the Asian low exactly like the bias said. Got in at 2643 targeting 2668. Running 1:1 already moving to BE 🔥"},
-        {user:"D. Ochieng",role:"VAULT",color:"#38BDF8",time:"9:18 AM",avatar:"D",
+        {user:"Blazetradez",role:"FOUNDER",color:"#EA580C",time:"8:47 AM",avatar:"B",
+         text:"🟡 XAUUSD BIAS — BULLISH. 4H OB holding at 2641. Targeting PDH 2668. London open: watch for SSL sweep first, then look for 1M MSS and FVG entry. Do not rush. Let the sweep happen.",pinned:true},
+        {user:"Blazetradez",role:"FOUNDER",color:"#EA580C",time:"3:12 PM",avatar:"B",
+         text:"⚡ SB WINDOW 1 OPEN — 5PM–6PM EAT. London high at 2658 is the sweep target. Watch 1M for MSS after the sweep. Risk 0.5% max. Stay disciplined."},
+      ]
+    },
+    {
+      icon:<Hash size={14}/>, name:"daily-bias-chat", locked:true, color:"#A78BFA",
+      desc:"Discuss the HTF analysis posted each session",
+      messages:[
+        {user:"K. Mutua",role:"MEMBER",color:"#A78BFA",time:"9:03 AM",avatar:"K",
+         text:"Called it again. London swept the Asian low exactly like the bias said. Got in at 2643 targeting 2668. Running 1:1 already, moved to BE 🔥"},
+        {user:"D. Ochieng",role:"MEMBER",color:"#A78BFA",time:"9:18 AM",avatar:"D",
          text:"Same entry. FVG at 2643.5 was clean. Stop below the sweep wick. This setup is becoming too consistent lol"},
-        {user:"A. Wanjiku",role:"VAULT",color:"#38BDF8",time:"9:31 AM",avatar:"A",
-         text:"Hit TP1 2:1 moved stop to BE. Letting the rest run to 2668 DOL 📈"},
+        {user:"A. Wanjiku",role:"MEMBER",color:"#A78BFA",time:"9:31 AM",avatar:"A",
+         text:"Hit TP1 at 2:1, moved stop to BE. Letting the runner go to 2668 DOL 📈"},
+        {user:"Blazetradez",role:"FOUNDER",color:"#EA580C",time:"9:45 AM",avatar:"B",
+         text:"Good discipline all round. This is exactly the process. Bias first, wait for the sweep, enter on MSS. Every single day."},
       ]
     },
     {
       icon:<Hash size={14}/>, name:"trade-results", locked:true, color:"#00E87A",
-      desc:"Post your wins and losses — accountability",
+      desc:"Log your wins and losses — accountability channel",
       messages:[
-        {user:"B. Otieno",role:"VAULT",color:"#00E87A",time:"7:22 PM",avatar:"B",
-         text:"NAS100 Silver Bullet W1 ✅ Swept London high at 19,842. MSS on 1M. FVG entry 19,838. TP at 19,780. 3.2:1 RR. Third green SB this week."},
-        {user:"K. Mutua",role:"VAULT",color:"#00E87A",time:"7:45 PM",avatar:"K",
-         text:"XAUUSD loss today ❌ Entered too early before the full sweep. Took 1% loss. Lesson: wait for the full wick beyond the level before entering."},
-        {user:"Blazetradez",role:"ADMIN",color:"#F5C842",time:"8:01 PM",avatar:"B",
-         text:"@K. Mutua That patience discipline is the whole game. Taking accountability like that is what separates pros from retail. Back at it tomorrow 💪"},
+        {user:"B. Otieno",role:"MEMBER",color:"#A78BFA",time:"7:22 PM",avatar:"B",
+         text:"NAS100 SB Window 1 ✅\nSwept London high at 19,842. MSS on 1M. FVG entry 19,838. TP at 19,780. 3.2:1 RR. Third green SB this week. Consistency is building."},
+        {user:"K. Mutua",role:"MEMBER",color:"#A78BFA",time:"7:45 PM",avatar:"K",
+         text:"XAUUSD loss today ❌ Entered too early before the full sweep completed. Took 1% L. Lesson relearned: wait for the full wick beyond the level before triggering entry."},
+        {user:"Blazetradez",role:"FOUNDER",color:"#EA580C",time:"8:01 PM",avatar:"B",
+         text:"@K. Mutua That self-awareness is the whole game. Most traders repeat the same mistake 50 times and blame the market. You logged it, named it, and you won't do it again. Back at it tomorrow 💪"},
       ]
     },
     {
-      icon:<Mic size={14}/>, name:"london-open-live", locked:true, color:"#A78BFA",
-      desc:"Voice channel — live during London 9AM–12PM EAT",
+      icon:<Hash size={14}/>, name:"silver-bullet", locked:true, color:"#FB923C",
+      desc:"SB Window setups — post your entries and results",
       messages:[
-        {user:"System",role:"",color:"#A78BFA",time:"9:00 AM",avatar:"Z",isSystem:true,
-         text:"London Open killzone is now active. Blazetradez and 6 members are live in voice."},
-        {user:"Blazetradez",role:"ADMIN",color:"#F5C842",time:"9:02 AM",avatar:"B",
-         text:"Morning everyone. Asian range marked. High at 2651, low at 2641. Watching for that low to get swept first before we go long. Bias is bullish today."},
-        {user:"D. Ochieng",role:"VAULT",color:"#38BDF8",time:"9:14 AM",avatar:"D",
-         text:"Sweep happening right now 👀"},
+        {user:"D. Ochieng",role:"MEMBER",color:"#A78BFA",time:"5:34 PM",avatar:"D",
+         text:"SB1 XAUUSD ✅ — 5:28PM sweep of the London high. MSS printed on 1M at 5:31. FVG entry 2654.2, TP 2648.0. 2.8:1. Clean."},
+        {user:"A. Wanjiku",role:"MEMBER",color:"#A78BFA",time:"5:41 PM",avatar:"A",
+         text:"Same window, different entry. Waited for the second touch of the FVG at 5:33. Got a better fill. 3.1:1. SB is becoming my most consistent session."},
+        {user:"Blazetradez",role:"FOUNDER",color:"#EA580C",time:"5:55 PM",avatar:"B",
+         text:"SB Window 1 closed. 4 members posted entries, 3 green, 1 scratch. This is what patience looks like. Well done."},
       ]
     },
     {
-      icon:<Hash size={14}/>, name:"ict-questions", locked:true, color:"#FB923C",
-      desc:"Ask anything about the ICT methodology",
+      icon:<Hash size={14}/>, name:"ict-questions", locked:true, color:"#38BDF8",
+      desc:"Ask Blazetradez anything about ICT methodology",
       messages:[
-        {user:"A. Wanjiku",role:"VAULT",color:"#38BDF8",time:"2:15 PM",avatar:"A",
-         text:"Quick Q — when an FVG forms during the Asian session, does it still count as a valid setup or only killzone FVGs?"},
-        {user:"Blazetradez",role:"ADMIN",color:"#F5C842",time:"2:22 PM",avatar:"B",
-         text:"Great question. Asian FVGs are valid zones but they carry less institutional weight. The priority ranking is: Killzone FVG > Asian FVG > Random time FVG. Use them for confluence but don't trade them in isolation."},
-        {user:"A. Wanjiku",role:"VAULT",color:"#38BDF8",time:"2:24 PM",avatar:"A",
-         text:"That makes so much sense. So Asian FVGs are best used as confluence with a killzone setup, not as standalone entries. Got it 🙏"},
+        {user:"A. Wanjiku",role:"MEMBER",color:"#A78BFA",time:"2:15 PM",avatar:"A",
+         text:"Quick question — when an FVG forms during the Asian session, does it carry the same weight as one formed during London killzone?"},
+        {user:"Blazetradez",role:"FOUNDER",color:"#EA580C",time:"2:22 PM",avatar:"B",
+         text:"Good question. Asian FVGs are valid zones but carry less institutional weight. Priority ranking: Killzone FVG > Asian session FVG > random time FVG. Use Asian FVGs as confluence with a killzone setup — never as a standalone entry signal."},
+        {user:"A. Wanjiku",role:"MEMBER",color:"#A78BFA",time:"2:24 PM",avatar:"A",
+         text:"That makes complete sense. So the killzone context is what gives the FVG its weight, not just the gap itself. Got it 🙏"},
+        {user:"Blazetradez",role:"FOUNDER",color:"#EA580C",time:"2:26 PM",avatar:"B",
+         text:"Exactly. The FVG is just the vehicle. The killzone context and the HTF bias are what load the gun. Never forget that."},
       ]
     },
   ];
 
   const ch = CHANNELS[activeChannel];
-  const DISCORD_INVITE = "https://discord.gg/MFvUzxZws6";
+  const DISCORD_INVITE = "https://discord.gg/bf55KNbwV5";
 
   return(
     <div style={{marginBottom:"64px"}}>
       {/* Section header */}
       {!hideHeader&&(
       <div style={{textAlign:"center",marginBottom:"40px"}}>
-        <div className="mono" style={{fontSize:"10px",color:"#5865F2",letterSpacing:".35em",marginBottom:"10px"}}>VAULT COMMUNITY</div>
+        <div className="mono" style={{fontSize:"10px",color:"#5865F2",letterSpacing:".35em",marginBottom:"10px"}}>BLAZE ZONE COMMUNITY</div>
         <div className="disp" style={{fontSize:"clamp(26px,5vw,44px)",letterSpacing:".06em",color:"var(--text)",lineHeight:1.05,marginBottom:"14px"}}>
-          TRADE WITH<br/>47 OTHERS LIKE YOU
+          JOIN THE<br/>BLAZE ZONE
         </div>
         <div style={{fontSize:"15px",color:"var(--muted)",lineHeight:"1.7",maxWidth:"500px",margin:"0 auto"}}>
-          Vault membership includes access to our private Discord. Live London open calls, daily bias discussions, trade results, and direct access to post questions.
+          Blaze Zone is Blazetradez's private ICT trading community. Live London open calls every morning, daily bias breakdowns, Silver Bullet setups in real-time, and direct access to ask anything about ICT methodology.
         </div>
       </div>
       )}
@@ -4578,8 +4717,14 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
               <MessageCircle size={16} style={{color:"#fff"}}/>
             </div>
             <div>
-              <div style={{fontWeight:700,fontSize:"14px",color:"var(--text)"}}>Trading Vault</div>
               <div style={{display:"flex",alignItems:"center",gap:"6px"}}>
+                <div style={{fontWeight:700,fontSize:"14px",color:"var(--text)"}}>Blaze Zone</div>
+                <div style={{display:"inline-flex",alignItems:"center",gap:"3px",background:"rgba(88,101,242,0.15)",border:"1px solid rgba(88,101,242,0.3)",borderRadius:"4px",padding:"1px 5px"}}>
+                  <Shield size={8} style={{color:"#5865F2"}}/>
+                  <span className="mono" style={{fontSize:"7px",color:"#5865F2",letterSpacing:".08em"}}>VERIFIED</span>
+                </div>
+              </div>
+              <div style={{display:"flex",alignItems:"center",gap:"6px",marginTop:"2px"}}>
                 <div style={{width:"7px",height:"7px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 6px #00E87A",animation:"dotBreath 2s ease infinite"}}/>
                 <span className="mono" style={{fontSize:"9px",color:"#00E87A",letterSpacing:".1em"}}>47 MEMBERS ONLINE</span>
               </div>
@@ -4593,36 +4738,40 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
           </div>
         </div>
 
-        <div style={{display:"grid",gridTemplateColumns:"200px 1fr",minHeight:"480px"}}>
+        <div style={{display:"grid",gridTemplateColumns:"200px 1fr",minHeight:"540px"}}>
 
           {/* Sidebar */}
           <div style={{borderRight:"1px solid rgba(255,255,255,0.05)",background:"rgba(7,7,15,0.6)",padding:"12px 0",overflowY:"auto"}}>
 
             {/* Server header */}
-            <div style={{padding:"8px 14px 14px",borderBottom:"1px solid rgba(255,255,255,0.05)",marginBottom:"8px"}}>
-              <div style={{fontWeight:700,fontSize:"13px",color:"var(--text)",marginBottom:"2px"}}>Trading Vault</div>
-              <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".1em"}}>PRIVATE SERVER</div>
+            <div style={{padding:"10px 14px 16px",borderBottom:"1px solid rgba(255,255,255,0.05)",marginBottom:"10px"}}>
+              <div style={{fontWeight:700,fontSize:"14px",color:"var(--text)",marginBottom:"3px"}}>Blaze Zone</div>
+              <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".1em"}}>ICT TRADING SERVER</div>
             </div>
 
             {/* Channel categories */}
             <div style={{padding:"0 8px"}}>
-              {/* Free channels */}
-              <div style={{padding:"6px 8px",marginBottom:"4px"}}>
-                <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".2em",marginBottom:"6px"}}>GENERAL</div>
-                {[CHANNELS[0]].map((ch2,i)=>(
-                  <div key={i} className="discord-channel" onClick={()=>setActiveChannel(0)} style={{display:"flex",alignItems:"center",gap:"7px",padding:"6px 8px",borderRadius:"6px",background:activeChannel===0?"rgba(255,255,255,0.07)":"transparent",transition:"background .15s"}}>
-                    <span style={{color:activeChannel===0?ch2.color:"var(--dim)",flexShrink:0}}>{ch2.icon}</span>
-                    <span style={{fontSize:"12px",color:activeChannel===0?"var(--text)":"var(--mid)",fontWeight:activeChannel===0?600:400}}>{ch2.name}</span>
-                    <div style={{marginLeft:"auto",width:"8px",height:"8px",borderRadius:"50%",background:"#F87171",fontSize:"8px",display:"flex",alignItems:"center",justifyContent:"center",color:"#fff",fontWeight:700,flexShrink:0,fontFamily:"'Share Tech Mono',monospace"}}>2</div>
-                  </div>
-                ))}
+
+              {/* GENERAL — free for all */}
+              <div style={{padding:"6px 8px",marginBottom:"6px"}}>
+                <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".2em",marginBottom:"7px"}}>GENERAL</div>
+                {CHANNELS.slice(0,2).map((ch2,i)=>{
+                  const isActive=activeChannel===i;
+                  return(
+                    <div key={i} className="discord-channel" onClick={()=>setActiveChannel(i)} style={{display:"flex",alignItems:"center",gap:"7px",padding:"6px 8px",borderRadius:"6px",background:isActive?"rgba(255,255,255,0.07)":"transparent",transition:"background .15s",marginBottom:"2px"}}>
+                      <span style={{color:isActive?ch2.color:"var(--dim)",flexShrink:0}}>{ch2.icon}</span>
+                      <span style={{fontSize:"12px",color:isActive?"var(--text)":"var(--mid)",fontWeight:isActive?600:400,flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{ch2.name}</span>
+                      {i===0&&!isActive&&<div style={{width:"7px",height:"7px",borderRadius:"50%",background:"#EA580C",boxShadow:"0 0 4px #EA580C",flexShrink:0}}/>}
+                    </div>
+                  );
+                })}
               </div>
 
-              {/* Vault channels */}
-              <div style={{padding:"6px 8px",marginBottom:"4px"}}>
-                <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".2em",marginBottom:"6px"}}><Star size={10} fill="currentColor" strokeWidth={0} style={{marginRight:"3px"}}/>VAULT ONLY</div>
-                {CHANNELS.slice(1).map((ch2,i)=>{
-                  const idx=i+1;
+              {/* MEMBERS — vault locked */}
+              <div style={{padding:"6px 8px",marginBottom:"6px"}}>
+                <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".2em",marginBottom:"7px",display:"flex",alignItems:"center",gap:"4px"}}><Star size={9} fill="currentColor" strokeWidth={0}/>MEMBERS ONLY</div>
+                {CHANNELS.slice(2).map((ch2,i)=>{
+                  const idx=i+2;
                   const isActive=activeChannel===idx;
                   return(
                     <div key={i} className="discord-channel" onClick={()=>setActiveChannel(idx)} style={{display:"flex",alignItems:"center",gap:"7px",padding:"6px 8px",borderRadius:"6px",background:isActive?"rgba(255,255,255,0.07)":"transparent",transition:"background .15s",marginBottom:"2px"}}>
@@ -4634,26 +4783,29 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
                 })}
               </div>
 
-              {/* Voice channels */}
+              {/* VOICE CHANNELS */}
               <div style={{padding:"6px 8px"}}>
-                <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".2em",marginBottom:"6px"}}>VOICE</div>
-                {[{name:"london-open",members:6,color:"#A78BFA"},{name:"ny-am-session",members:0,color:"#00E87A"}].map((v,i)=>(
-                  <div key={i} style={{padding:"6px 8px",borderRadius:"6px",marginBottom:"2px"}}>
-                    <div style={{display:"flex",alignItems:"center",gap:"7px",marginBottom:v.members>0?"4px":"0"}}>
+                <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".2em",marginBottom:"7px"}}>VOICE CHANNELS</div>
+                {[
+                  {name:"london-open-live",members:6,color:"#A78BFA",initials:["K","D","A","B","E","F"]},
+                  {name:"ny-am-session",members:0,color:"#00E87A",initials:[]},
+                ].map((v,i)=>(
+                  <div key={i} style={{padding:"5px 8px",borderRadius:"6px",marginBottom:"3px",opacity:v.members>0?1:0.5}}>
+                    <div style={{display:"flex",alignItems:"center",gap:"7px",marginBottom:v.members>0?"5px":"0"}}>
                       <Volume2 size={12} style={{color:v.members>0?v.color:"var(--dim)",flexShrink:0}}/>
-                      <span style={{fontSize:"12px",color:v.members>0?"var(--text)":"var(--mid)"}}>{v.name}</span>
+                      <span style={{fontSize:"12px",color:v.members>0?"var(--text)":"var(--mid)",flex:1}}>{v.name}</span>
                       {v.members>0&&(
-                        <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:"3px"}}>
-                          <Radio size={9} style={{color:"#00E87A"}}/>
+                        <div style={{display:"flex",alignItems:"center",gap:"3px"}}>
+                          <div style={{width:"6px",height:"6px",borderRadius:"50%",background:"#00E87A",animation:"dotBreath 2s infinite"}}/>
                           <span className="mono" style={{fontSize:"8px",color:"#00E87A"}}>{v.members}</span>
                         </div>
                       )}
                     </div>
                     {v.members>0&&(
-                      <div style={{paddingLeft:"19px",display:"flex",gap:"4px",flexWrap:"wrap"}}>
-                        {[...Array(Math.min(v.members,4))].map((_,j)=>(
-                          <div key={j} style={{width:"16px",height:"16px",borderRadius:"50%",background:`hsl(${j*40+200},60%,55%)`,display:"flex",alignItems:"center",justifyContent:"center"}}>
-                            <span style={{fontSize:"8px",color:"#fff",fontWeight:700,fontFamily:"'Inter',sans-serif"}}>{["K","D","A","B"][j]}</span>
+                      <div style={{paddingLeft:"19px",display:"flex",gap:"3px",flexWrap:"wrap"}}>
+                        {v.initials.slice(0,4).map((init,j)=>(
+                          <div key={j} style={{width:"16px",height:"16px",borderRadius:"50%",background:`hsl(${j*50+200},55%,52%)`,display:"flex",alignItems:"center",justifyContent:"center"}}>
+                            <span style={{fontSize:"8px",color:"#fff",fontWeight:700}}>{init}</span>
                           </div>
                         ))}
                         {v.members>4&&<span className="mono" style={{fontSize:"8px",color:"var(--dim)",lineHeight:"16px"}}>+{v.members-4}</span>}
@@ -4665,12 +4817,12 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
             </div>
 
             {/* Member count footer */}
-            <div style={{margin:"12px 8px 4px",padding:"10px 10px",borderRadius:"8px",background:"rgba(0,232,122,0.06)",border:"1px solid rgba(0,232,122,0.12)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"6px",marginBottom:"4px"}}>
-                <div style={{width:"7px",height:"7px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 6px #00E87A"}}/>
+            <div style={{margin:"14px 8px 4px",padding:"10px 12px",borderRadius:"8px",background:"rgba(0,232,122,0.05)",border:"1px solid rgba(0,232,122,0.1)"}}>
+              <div style={{display:"flex",alignItems:"center",gap:"6px",marginBottom:"3px"}}>
+                <div style={{width:"7px",height:"7px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 6px #00E87A",animation:"dotBreath 2s infinite"}}/>
                 <span className="mono" style={{fontSize:"8px",color:"#00E87A",letterSpacing:".1em"}}>47 ONLINE NOW</span>
               </div>
-              <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".08em"}}>MOST ACTIVE: 9AM–12PM EAT</div>
+              <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".06em"}}>112 TOTAL · MOST ACTIVE: 9AM–12PM EAT</div>
             </div>
           </div>
 
@@ -4685,7 +4837,7 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
                 <div style={{fontSize:"11px",color:"var(--mid)"}}>{ch.desc}</div>
               </div>
               {ch.locked&&!isVault&&(
-                <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:"6px",background:"rgba(245,200,66,0.07)",border:"1px solid rgba(245,200,66,0.2)",borderRadius:"6px",padding:"4px 10px"}}>
+                <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:"6px",background:"rgba(234,88,12,0.07)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"6px",padding:"4px 10px"}}>
                   <Lock size={10} style={{color:"var(--gold)"}}/>
                   <span className="mono" style={{fontSize:"8px",color:"var(--gold)",letterSpacing:".1em"}}>VAULT ONLY</span>
                 </div>
@@ -4693,21 +4845,21 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
             </div>
 
             {/* Messages */}
-            <div style={{flex:1,overflowY:"auto",padding:"16px 18px",display:"flex",flexDirection:"column",gap:"14px",maxHeight:"340px",scrollbarWidth:"none"}}>
+            <div style={{flex:1,overflowY:"auto",padding:"16px 18px",display:"flex",flexDirection:"column",gap:"16px",maxHeight:"360px",scrollbarWidth:"none"}}>
               {ch.messages.map((msg,i)=>(
-                <div key={i} className="discord-msg" style={{display:"flex",gap:"10px",alignItems:"flex-start",animation:`msgSlide .3s ${i*.08}s ease both`,opacity:ch.locked&&!isVault?0.4:1,filter:ch.locked&&!isVault?"blur(1.5px)":"none",transition:"filter .2s,opacity .2s"}}>
+                <div key={i} className="discord-msg" style={{display:"flex",gap:"10px",alignItems:"flex-start",animation:`msgSlide .3s ${i*.08}s ease both`,opacity:ch.locked&&!isVault?0.35:1,filter:ch.locked&&!isVault?"blur(2px)":"none",transition:"filter .2s,opacity .2s"}}>
                   {/* Avatar */}
-                  <div style={{width:"34px",height:"34px",borderRadius:"50%",background:msg.isSystem?"rgba(167,139,250,0.15)":msg.role==="ADMIN"?"linear-gradient(135deg,rgba(245,200,66,0.3),rgba(251,146,60,0.2))":"linear-gradient(135deg,rgba(56,189,248,0.2),rgba(56,189,248,0.1))",border:`1px solid ${msg.color}33`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:msg.isSystem?"16px":"13px",fontWeight:700,color:msg.color,fontFamily:"'Inter',sans-serif"}}>
+                  <div style={{width:"36px",height:"36px",borderRadius:"50%",background:msg.isSystem?"rgba(167,139,250,0.15)":msg.role==="FOUNDER"?"linear-gradient(135deg,rgba(234,88,12,0.35),rgba(251,146,60,0.2))":"linear-gradient(135deg,rgba(167,139,250,0.2),rgba(88,101,242,0.12))",border:`1.5px solid ${msg.color}40`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:"13px",fontWeight:800,color:msg.color,fontFamily:"'Inter',sans-serif"}}>
                     {msg.avatar}
                   </div>
                   <div style={{flex:1,minWidth:0}}>
-                    <div style={{display:"flex",alignItems:"center",gap:"7px",marginBottom:"3px",flexWrap:"wrap"}}>
-                      <span style={{fontWeight:700,fontSize:"13px",color:msg.isSystem?"#A78BFA":msg.role==="ADMIN"?"#F5C842":"var(--text)"}}>{msg.user}</span>
-                      {msg.role&&<span style={{fontFamily:"'Share Tech Mono',monospace",fontSize:"8px",color:msg.color,background:`${msg.color}14`,border:`1px solid ${msg.color}30`,borderRadius:"4px",padding:"1px 5px",letterSpacing:".08em"}}>{msg.role}</span>}
+                    <div style={{display:"flex",alignItems:"center",gap:"7px",marginBottom:"4px",flexWrap:"wrap"}}>
+                      <span style={{fontWeight:700,fontSize:"13px",color:msg.isSystem?"#A78BFA":msg.role==="FOUNDER"?"#EA580C":"var(--text)"}}>{msg.user}</span>
+                      {msg.role&&<span style={{fontFamily:"'Share Tech Mono',monospace",fontSize:"8px",color:msg.color,background:`${msg.color}12`,border:`1px solid ${msg.color}2A`,borderRadius:"4px",padding:"1px 6px",letterSpacing:".08em"}}>{msg.role}</span>}
                       <span className="mono" style={{fontSize:"9px",color:"var(--dim)"}}>{msg.time}</span>
-                      {msg.pinned&&<span style={{fontFamily:"'Share Tech Mono',monospace",fontSize:"8px",color:"#F5C842",background:"rgba(245,200,66,0.08)",borderRadius:"4px",padding:"1px 5px",letterSpacing:".08em"}}>PINNED</span>}
+                      {msg.pinned&&<span style={{fontFamily:"'Share Tech Mono',monospace",fontSize:"8px",color:"#EA580C",background:"rgba(234,88,12,0.08)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"4px",padding:"1px 6px",letterSpacing:".08em",display:"inline-flex",alignItems:"center",gap:"3px"}}><Pin size={8}/>PINNED</span>}
                     </div>
-                    <div style={{fontSize:"13px",color:"var(--muted)",lineHeight:"1.6"}}>{msg.text}</div>
+                    <div style={{fontSize:"13px",color:"var(--muted)",lineHeight:"1.7",whiteSpace:"pre-line"}}>{msg.text}</div>
                   </div>
                 </div>
               ))}
@@ -4716,7 +4868,7 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
             {/* Input area */}
             <div style={{padding:"12px 18px",borderTop:"1px solid rgba(255,255,255,0.05)",flexShrink:0}}>
               {ch.locked&&!isVault?(
-                <div onClick={onUpgrade} style={{display:"flex",alignItems:"center",gap:"10px",background:"rgba(245,200,66,0.05)",border:"1px solid rgba(245,200,66,0.2)",borderRadius:"10px",padding:"11px 16px",cursor:"pointer",transition:"all .18s"}} onMouseEnter={e=>e.currentTarget.style.borderColor="rgba(245,200,66,0.4)"} onMouseLeave={e=>e.currentTarget.style.borderColor="rgba(245,200,66,0.2)"}>
+                <div onClick={onUpgrade} style={{display:"flex",alignItems:"center",gap:"10px",background:"rgba(234,88,12,0.05)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"10px",padding:"11px 16px",cursor:"pointer",transition:"all .18s"}} onMouseEnter={e=>e.currentTarget.style.borderColor="rgba(234,88,12,0.4)"} onMouseLeave={e=>e.currentTarget.style.borderColor="rgba(234,88,12,0.2)"}>
                   <Lock size={13} style={{color:"var(--gold)",flexShrink:0}}/>
                   <span style={{fontSize:"13px",color:"var(--dim)",flex:1}}>Unlock Vault to join the conversation...</span>
                   <span className="mono" style={{fontSize:"9px",color:"var(--gold)",letterSpacing:".1em",flexShrink:0}}>UPGRADE →</span>
@@ -4736,10 +4888,10 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
       {/* Feature pills below mockup */}
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:"10px",marginTop:"20px"}}>
         {[
-          {icon:<Radio size={15}/>,    title:"Live London Open Calls",   desc:"Blazetradez live in voice every morning 9–10AM EAT calling the setup in real time",          c:"#A78BFA"},
-          {icon:<MessageCircle size={15}/>,title:"Daily Bias Discussion",  desc:"Members post results and analysis every session — accountability built in",           c:"#38BDF8"},
-          {icon:<Hash size={15}/>,    title:"Trade Results Channel",      desc:"Wins and losses posted publicly — see what setups are working right now",              c:"#00E87A"},
-          {icon:<Users size={15}/>,   title:"Direct Access to Blazetradez",     desc:"Post your chart, ask your question — answered same day in ICT-questions",              c:"#F5C842"},
+          {icon:<Radio size={15}/>,        title:"London Open Live",          desc:"Blazetradez in voice 9AM–12PM EAT calling setups in real time. Be there every morning.",              c:"#A78BFA"},
+          {icon:<Hash size={15}/>,         title:"Daily Bias Chat",           desc:"Members discuss the HTF analysis every session. Accountability and live chart reading, together.",   c:"#38BDF8"},
+          {icon:<TrendingUp size={15}/>,   title:"Silver Bullet Channel",     desc:"Dedicated SB channel for posting Window 1, 2, and 3 entries and results every day.",               c:"#FB923C"},
+          {icon:<Users size={15}/>,        title:"Direct Access to Blazetradez",    desc:"Post your chart, ask your question in #ict-questions. Every question gets a clear answer.",            c:"#EA580C"},
         ].map((f,i)=>(
           <div key={i} className="card" style={{padding:"16px 18px",borderColor:`${f.c}18`,animation:`floatIn .35s ${i*.07}s ease both`}}>
             <div style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"8px"}}>
@@ -4753,23 +4905,26 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
 
       {/* Join CTA */}
       {!isVault&&(
-        <div style={{marginTop:"24px",padding:"28px",background:"linear-gradient(135deg,rgba(88,101,242,0.08),rgba(88,101,242,0.04))",borderRadius:"14px",border:"1px solid rgba(88,101,242,0.25)",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"20px",flexWrap:"wrap"}}>
-          <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#5865F2,#7289DA44)",borderRadius:"14px 14px 0 0"}}/>
+        <div style={{marginTop:"24px",padding:"24px 28px",background:"linear-gradient(135deg,rgba(88,101,242,0.07),rgba(88,101,242,0.03))",borderRadius:"14px",border:"1px solid rgba(88,101,242,0.22)",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"20px",flexWrap:"wrap",position:"relative",overflow:"hidden"}}>
+          <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#5865F2,rgba(114,137,218,0.3))"}}/>
           <div>
-            <div style={{fontWeight:700,fontSize:"15px",color:"var(--text)",marginBottom:"4px"}}>Ready to join the community?</div>
-            <div style={{fontSize:"13px",color:"var(--muted)"}}>Discord access is included with every Vault membership. No extra cost.</div>
+            <div style={{fontWeight:700,fontSize:"15px",color:"var(--text)",marginBottom:"4px"}}>Ready to join Blaze Zone?</div>
+            <div style={{fontSize:"13px",color:"var(--muted)"}}>Discord access is included with every membership. No extra cost.</div>
           </div>
           <button className="btn-upgrade" onClick={onUpgrade} style={{padding:"13px 28px",fontSize:"13px",display:"inline-flex",alignItems:"center",gap:"8px",whiteSpace:"nowrap",flexShrink:0}}>
-            <MessageCircle size={14} strokeWidth={2.5}/> Join the Community
+            <MessageCircle size={14} strokeWidth={2.5}/> Join Blaze Zone — KSH 5,000/mo
           </button>
         </div>
       )}
       {isVault&&(
         <div style={{marginTop:"20px",textAlign:"center"}}>
-          <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:"10px",background:"linear-gradient(135deg,#5865F2,#7289DA)",borderRadius:"10px",padding:"14px 32px",color:"#fff",fontWeight:700,fontSize:"14px",textDecoration:"none",boxShadow:"0 4px 24px rgba(88,101,242,0.4)",transition:"all .2s"}} onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"} onMouseLeave={e=>e.currentTarget.style.transform="none"}>
-            <MessageCircle size={16}/> Open Discord Server
+          <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer"
+            style={{display:"inline-flex",alignItems:"center",gap:"10px",background:"#5865F2",borderRadius:"12px",padding:"15px 36px",color:"#fff",fontWeight:800,fontSize:"14px",textDecoration:"none",boxShadow:"0 4px 24px rgba(88,101,242,0.45)",transition:"all .2s",letterSpacing:".02em"}}
+            onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 8px 32px rgba(88,101,242,0.6)";}}
+            onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 4px 24px rgba(88,101,242,0.45)";}}>
+            <MessageCircle size={16}/> Open Blaze Zone
           </a>
-          <div className="mono" style={{fontSize:"9px",color:"var(--dim)",marginTop:"8px",letterSpacing:".15em"}}>PRIVATE SERVER · ICT METHODOLOGY · EAST AFRICA</div>
+          <div className="mono" style={{fontSize:"9px",color:"var(--dim)",marginTop:"10px",letterSpacing:".18em"}}>ICT TRADING SERVER · EAST AFRICA</div>
         </div>
       )}
     </div>
@@ -4779,7 +4934,7 @@ function DiscordSection({onUpgrade,isVault,hideHeader=false}){
 
 // ─── COMMUNITY TAB ───────────────────────────────────────────────────────
 function CommunityTab({isVault,onUpgrade}){
-  const DISCORD_URL="https://discord.gg/MFvUzxZws6";
+  const DISCORD_URL="https://discord.gg/bf55KNbwV5";
   const [joined,setJoined]=useState(false);
 
   return(
@@ -4821,18 +4976,18 @@ function CommunityTab({isVault,onUpgrade}){
             position:"relative",
           }}>
             <svg viewBox="0 0 36 36" width="40" height="40">
-              <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(245,200,66,0.35)" strokeWidth="1.2"/>
-              <circle cx="18" cy="18" r="9" fill="none" stroke="rgba(245,200,66,0.22)" strokeWidth="1"/>
-              <line x1="18" y1="4" x2="18" y2="18" stroke="#F5C842" strokeWidth="2" strokeLinecap="round"
+              <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(234,88,12,0.35)" strokeWidth="1.2"/>
+              <circle cx="18" cy="18" r="9" fill="none" stroke="rgba(234,88,12,0.22)" strokeWidth="1"/>
+              <line x1="18" y1="4" x2="18" y2="18" stroke="#EA580C" strokeWidth="2" strokeLinecap="round"
                 style={{transformOrigin:"18px 18px",animation:"radarSpin 4s linear infinite"}}/>
-              <circle cx="18" cy="18" r="2.5" fill="#F5C842" opacity="0.95"/>
+              <circle cx="18" cy="18" r="2.5" fill="#EA580C" opacity="0.95"/>
             </svg>
             {/* Online dot */}
             <div style={{position:"absolute",bottom:"-3px",right:"-3px",width:"20px",height:"20px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 8px #00E87A",border:"3px solid #09091A",animation:"dotBreath 2s infinite"}}/>
           </div>
 
-          <div className="disp" style={{fontSize:"30px",color:"var(--text)",letterSpacing:".06em",marginBottom:"6px",lineHeight:1}}>TRADING VAULT</div>
-          <div style={{fontSize:"12px",color:"var(--mid)",marginBottom:"18px"}}>Private community · ICT methodology</div>
+          <div className="disp" style={{fontSize:"30px",color:"var(--text)",letterSpacing:".06em",marginBottom:"6px",lineHeight:1}}>BLAZE ZONE</div>
+          <div style={{fontSize:"12px",color:"var(--mid)",marginBottom:"18px"}}>ICT Trading Community · East Africa</div>
 
           {/* Stats row */}
           <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"20px",marginBottom:"24px",padding:"12px 20px",background:"rgba(255,255,255,0.03)",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.05)"}}>
@@ -4867,15 +5022,15 @@ function CommunityTab({isVault,onUpgrade}){
           ):(
             <button onClick={onUpgrade} style={{
               display:"flex",alignItems:"center",justifyContent:"center",gap:"10px",
-              background:"linear-gradient(135deg,#F5C842,#FB923C)",
+              background:"linear-gradient(135deg,#EA580C,#FB923C)",
               borderRadius:"12px",padding:"15px 32px",
               color:"#07070F",fontWeight:800,fontSize:"14px",letterSpacing:".04em",
               border:"none",cursor:"pointer",width:"100%",
-              boxShadow:"0 4px 24px rgba(245,200,66,0.4)",
+              boxShadow:"0 4px 24px rgba(234,88,12,0.4)",
               transition:"all .2s",
             }}
-              onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 8px 32px rgba(245,200,66,0.55)";}}
-              onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 4px 24px rgba(245,200,66,0.4)";}}>
+              onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 8px 32px rgba(234,88,12,0.55)";}}
+              onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 4px 24px rgba(234,88,12,0.4)";}}>
               <Unlock size={16} strokeWidth={2.5}/>
               UPGRADE TO JOIN
             </button>
@@ -4883,15 +5038,58 @@ function CommunityTab({isVault,onUpgrade}){
 
           {!isVault&&(
             <div style={{marginTop:"12px",fontSize:"11px",color:"var(--dim)",lineHeight:"1.5"}}>
-              Discord access is included with every Vault membership.<br/>No extra cost.
+              Included with every membership. No extra cost.
             </div>
           )}
         </div>
 
-        <div className="mono" style={{fontSize:"8px",color:"var(--b3)",marginTop:"14px",letterSpacing:".3em"}}>PRIVATE SERVER · VAULT MEMBERS ONLY</div>
+        <div className="mono" style={{fontSize:"8px",color:"var(--b3)",marginTop:"14px",letterSpacing:".3em"}}>DISCORD · ICT TRADING SERVER · EAST AFRICA</div>
       </div>
 
-      {/* ── CHANNEL PREVIEW + FEATURES ── */}
+      {/* ── ACT 2: SERVER DESCRIPTION BANNER ── */}
+      <div style={{marginBottom:"48px",borderRadius:"16px",background:"linear-gradient(145deg,rgba(13,13,28,0.9),rgba(9,9,18,0.95))",border:"1px solid rgba(88,101,242,0.2)",overflow:"hidden",animation:"fadeUp .5s .15s ease both"}}>
+        <div style={{height:"2px",background:"linear-gradient(to right,#5865F2,rgba(114,137,218,0.2))"}}/>
+        <div style={{padding:"28px 32px"}}>
+          <div style={{display:"flex",alignItems:"flex-start",gap:"16px",marginBottom:"22px",flexWrap:"wrap"}}>
+            <div style={{flex:1,minWidth:"200px"}}>
+              <div className="mono" style={{fontSize:"9px",color:"#5865F2",letterSpacing:".3em",marginBottom:"8px"}}>ABOUT THIS SERVER</div>
+              <div style={{fontSize:"15px",color:"var(--text)",fontWeight:600,lineHeight:"1.6",marginBottom:"10px"}}>Blaze Zone is Blazetradez's private ICT trading server, built for serious traders in East Africa.</div>
+              <div style={{fontSize:"13px",color:"var(--mid)",lineHeight:"1.75"}}>
+                Every morning before London open, a full HTF bias is posted. Members trade the same killzone windows, log every result publicly, and ask questions that get real answers. No signals. No indicators. Pure ICT methodology — executed as a group.
+              </div>
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:"8px",minWidth:"160px"}}>
+              {[
+                {label:"47 members online",   dot:"#00E87A"},
+                {label:"112 total members",    dot:"var(--b3)"},
+                {label:"Active since 2024",    dot:"#5865F2"},
+                {label:"East Africa timezone", dot:"#FB923C"},
+              ].map((s,i)=>(
+                <div key={i} style={{display:"flex",alignItems:"center",gap:"8px"}}>
+                  <div style={{width:"7px",height:"7px",borderRadius:"50%",background:s.dot,flexShrink:0}}/>
+                  <span className="mono" style={{fontSize:"10px",color:"var(--mid)",letterSpacing:".06em"}}>{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,200px),1fr))",gap:"10px"}}>
+            {[
+              {icon:<Radio size={14}/>,       label:"London Open Live",     c:"#A78BFA"},
+              {icon:<MessageCircle size={14}/>,label:"Daily Bias Chat",      c:"#5865F2"},
+              {icon:<Zap size={14}/>,          label:"Silver Bullet Channel",c:"#FB923C"},
+              {icon:<Users size={14}/>,        label:"Ask Blazetradez",      c:"var(--gold)"},
+            ].map((f,i)=>(
+              <div key={i} style={{display:"flex",alignItems:"center",gap:"9px",padding:"10px 14px",background:"rgba(255,255,255,0.03)",borderRadius:"8px",border:"1px solid rgba(255,255,255,0.05)"}}>
+                <div style={{width:"26px",height:"26px",borderRadius:"7px",background:`${f.c}12`,border:`1px solid ${f.c}22`,display:"flex",alignItems:"center",justifyContent:"center",color:f.c,flexShrink:0}}>{f.icon}</div>
+                <span style={{fontSize:"12px",fontWeight:600,color:"var(--text)"}}>{f.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ── ACT 3: LIVE CHANNEL PREVIEW ── */}
       <DiscordSection onUpgrade={onUpgrade} isVault={isVault} hideHeader/>
     </div>
   );
@@ -5059,7 +5257,7 @@ const CHEAT_SECTIONS = [
     ]
   },
   {
-    title:"PRICE CONCEPTS",c:"#F5C842",
+    title:"PRICE CONCEPTS",c:"#EA580C",
     items:[
       {term:"FVG",def:"Fair Value Gap — 3-candle imbalance, price returns to fill it"},
       {term:"IFVG",def:"Inversion FVG — violated FVG that flips to opposite polarity"},
@@ -5149,7 +5347,7 @@ function CheatSheet(){
 
       {/* Search results */}
       {filtered&&(
-        <div className="card" style={{padding:"16px 18px",marginBottom:"20px",borderColor:"rgba(245,200,66,0.2)"}}>
+        <div className="card" style={{padding:"16px 18px",marginBottom:"20px",borderColor:"rgba(234,88,12,0.2)"}}>
           <div className="mono" style={{fontSize:"9px",color:"var(--dim)",letterSpacing:".25em",marginBottom:"12px"}}>{filtered.length} RESULT{filtered.length!==1?"S":""} FOR "{searchTerm.toUpperCase()}"</div>
           {filtered.length===0
             ?<div style={{fontSize:"13px",color:"var(--dim)",textAlign:"center",padding:"16px"}}>No terms found</div>
@@ -5220,8 +5418,8 @@ function CheatSheet(){
       )}
 
       {/* Quick reference card at bottom */}
-      <div className="card" style={{padding:"20px 22px",marginTop:"20px",borderColor:"rgba(245,200,66,0.15)",background:"linear-gradient(135deg,rgba(245,200,66,0.04),transparent)"}}>
-        <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#F5C842,#FB923C,#F472B6)",borderRadius:"12px 12px 0 0"}}/>
+      <div className="card" style={{padding:"20px 22px",marginTop:"20px",borderColor:"rgba(234,88,12,0.15)",background:"linear-gradient(135deg,rgba(234,88,12,0.04),transparent)"}}>
+        <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#EA580C,#FB923C,#F472B6)",borderRadius:"12px 12px 0 0"}}/>
         <div className="mono" style={{fontSize:"9px",color:"var(--gold)",letterSpacing:".3em",marginBottom:"14px",display:"flex",alignItems:"center",gap:"6px"}}><Zap size={11}/>THE ENTRY SEQUENCE — MEMORISE THIS</div>
         <div style={{display:"flex",gap:"0",alignItems:"center",flexWrap:"wrap"}}>
           {["MARK HTF BIAS","→","IDENTIFY DOL","→","FIND POI (OB/FVG)","→","WAIT FOR KILLZONE","→","SWEEP OCCURS","→","CHoCH → MSS","→","FVG ENTRY","→","MANAGE TRADE"].map((step,i)=>(
@@ -5270,7 +5468,7 @@ function SetupOfTheDay({user,isAdmin}){
     setSotd(null);
   };
 
-  const GRADE_C={"A+":"#00E87A","A":"#F5C842","B+":"#38BDF8","B":"#A78BFA"};
+  const GRADE_C={"A+":"#00E87A","A":"#EA580C","B+":"#38BDF8","B":"#A78BFA"};
   const gc=GRADE_C[sotd?.grade||"A+"]||"#00E87A";
 
   return(
@@ -5356,7 +5554,7 @@ function SetupOfTheDay({user,isAdmin}){
               </div>
               <div style={{marginLeft:"auto",textAlign:"right"}}>
                 <div className="mono" style={{fontSize:"9px",color:"var(--dim)",marginBottom:"4px"}}>{sotd.date} · {sotd.postedAt}</div>
-                <div style={{display:"inline-flex",alignItems:"center",gap:"5px",background:"rgba(245,200,66,0.08)",border:"1px solid rgba(245,200,66,0.2)",borderRadius:"8px",padding:"4px 10px"}}>
+                <div style={{display:"inline-flex",alignItems:"center",gap:"5px",background:"rgba(234,88,12,0.08)",border:"1px solid rgba(234,88,12,0.2)",borderRadius:"8px",padding:"4px 10px"}}>
                   <Pin size={11} style={{color:"var(--gold)"}}/>
                   <span className="mono" style={{fontSize:"9px",color:"var(--gold)",letterSpacing:".1em"}}>BLAZETRADEZ PICK</span>
                 </div>
@@ -5367,7 +5565,7 @@ function SetupOfTheDay({user,isAdmin}){
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(110px,1fr))",gap:"8px",marginBottom:"20px",paddingBottom:"20px",borderBottom:`1px solid ${gc}18`}}>
               {[
                 {l:"SESSION",v:sotd.session.split("·")[0].trim(),c:gc},
-                {l:"RR TARGET",v:sotd.rr,c:"#F5C842"},
+                {l:"RR TARGET",v:sotd.rr,c:"#EA580C"},
                 {l:"ENTRY ZONE",v:sotd.entry||"—",c:"#38BDF8"},
                 {l:"STOP LOSS",v:sotd.sl||"—",c:"#F87171"},
                 {l:"TAKE PROFIT",v:sotd.tp||"—",c:"#00E87A"},
@@ -5383,7 +5581,7 @@ function SetupOfTheDay({user,isAdmin}){
             <div style={{display:"grid",gap:"12px",position:"relative"}}>
               {[
                 {l:"WHAT TO WATCH FOR",v:sotd.what_to_watch,c:"#38BDF8",icon:<Target size={13}/>},
-                {l:"HTF REASONING",v:sotd.reasoning,c:"#F5C842",icon:<TrendingUp size={13}/>},
+                {l:"HTF REASONING",v:sotd.reasoning,c:"#EA580C",icon:<TrendingUp size={13}/>},
                 {l:"INVALIDATION",v:sotd.invalidation,c:"#F87171",icon:<AlertTriangle size={13}/>},
               ].filter(s=>s.v).map((s,i)=>(
                 <div key={i} style={{padding:"14px 16px",background:"rgba(255,255,255,0.02)",borderRadius:"10px",border:`1px solid ${s.c}18`,borderLeft:`3px solid ${s.c}66`}}>
@@ -5502,7 +5700,7 @@ function MonthlyTracker(){
   const getCellColor=(pct,isAuto)=>{
     if(pct===undefined||pct===null||isNaN(pct))return null;
     const a=isAuto?.7:1;
-    if(pct===0)return{bg:"rgba(245,200,66,0.12)",border:"rgba(245,200,66,0.35)",text:`rgba(245,200,66,${a})`};
+    if(pct===0)return{bg:"rgba(234,88,12,0.12)",border:"rgba(234,88,12,0.35)",text:`rgba(234,88,12,${a})`};
     if(pct>0){const i=Math.min(pct/3,1);return{bg:`rgba(0,232,122,${.07+i*.2})`,border:`rgba(0,232,122,${.2+i*.4})`,text:`rgba(0,232,122,${a})`};}
     const i=Math.min(Math.abs(pct)/2,1);return{bg:`rgba(248,113,113,${.07+i*.2})`,border:`rgba(248,113,113,${.2+i*.4})`,text:`rgba(248,113,113,${a})`};
   };
@@ -5561,8 +5759,8 @@ function MonthlyTracker(){
       {entries.length>0&&(
         <div style={{display:"flex",gap:"6px",flexWrap:"wrap",marginBottom:"10px"}}>
           {[
-            {l:"DAYS",     v:entries.length,                                       c:"#F5C842"},
-            {l:"WIN RATE", v:`${wr}%`,                                             c:wr>=60?"#00E87A":wr>=50?"#F5C842":"#F87171"},
+            {l:"DAYS",     v:entries.length,                                       c:"#EA580C"},
+            {l:"WIN RATE", v:`${wr}%`,                                             c:wr>=60?"#00E87A":wr>=50?"#EA580C":"#F87171"},
             {l:"GREEN",    v:wins.length,                                           c:"#00E87A"},
             {l:"RED",      v:losses.length,                                         c:"#F87171"},
             {l:"TOTAL P&L",v:`${totalPct>=0?"+":""}${safeFixed(totalPct)}%`,       c:totalPct>=0?"#00E87A":"#F87171"},
@@ -5610,17 +5808,17 @@ function MonthlyTracker(){
                 if(col){
                   if(pct>0)return `rgba(0,232,122,${0.06+intensity*0.28})`;
                   if(pct<0)return `rgba(248,113,113,${0.06+intensity*0.28})`;
-                  return "rgba(245,200,66,0.1)";
+                  return "rgba(234,88,12,0.1)";
                 }
-                return isToday?"rgba(245,200,66,0.04)":"rgba(255,255,255,0.01)";
+                return isToday?"rgba(234,88,12,0.04)":"rgba(255,255,255,0.01)";
               };
               const getBorder=()=>{
-                if(isToday)return "2px solid rgba(245,200,66,0.7)";
+                if(isToday)return "2px solid rgba(234,88,12,0.7)";
                 if(isEd)return "1px solid rgba(167,139,250,0.7)";
                 if(col){
                   if(pct>0)return `1px solid rgba(0,232,122,${0.15+intensity*0.45})`;
                   if(pct<0)return `1px solid rgba(248,113,113,${0.15+intensity*0.45})`;
-                  return "1px solid rgba(245,200,66,0.3)";
+                  return "1px solid rgba(234,88,12,0.3)";
                 }
                 return "1px solid var(--b1)";
               };
@@ -5700,7 +5898,7 @@ function MonthlyTracker(){
             <div style={{width:"6px",height:"6px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 3px #00E87A"}}/>
             <span className="mono" style={{fontSize:"7px",color:"var(--dim)"}}>Auto</span>
           </div>
-          <div style={{width:"12px",height:"12px",borderRadius:"3px",border:"2px solid rgba(245,200,66,0.7)",background:"rgba(245,200,66,0.04)"}}/>
+          <div style={{width:"12px",height:"12px",borderRadius:"3px",border:"2px solid rgba(234,88,12,0.7)",background:"rgba(234,88,12,0.04)"}}/>
           <span className="mono" style={{fontSize:"7px",color:"var(--dim)",marginLeft:"-6px"}}>Today</span>
           {journalEntryCount>0&&<span className="mono" style={{fontSize:"7px",color:"var(--dim)"}}>{journalEntryCount} auto</span>}
         </div>
@@ -5709,8 +5907,8 @@ function MonthlyTracker(){
   );
 }
 
-const TAB_ICONS=[LayoutDashboard,TrendingUp,BookOpen,Target,BarChart2,BookMarked,Calculator,Pin,BookText,CalendarRange,Shield,Users];
-const TABS=[{l:"HOME"},{l:"BIAS"},{l:"ICT BIBLE"},{l:"SETUPS"},{l:"PAIRS"},{l:"JOURNAL"},{l:"CALCS"},{l:"SETUP OTD"},{l:"CHEAT SHEET"},{l:"TRACKER"},{l:"ADMIN",adminOnly:true},{l:"COMMUNITY"}];
+const TAB_ICONS=[LayoutDashboard,TrendingUp,BookOpen,Target,BarChart2,BookMarked,Calculator,Pin,BookText,CalendarRange,Shield,Users,CheckSquare];
+const TABS=[{l:"HOME"},{l:"BIAS"},{l:"ICT BIBLE"},{l:"SETUPS"},{l:"PAIRS"},{l:"JOURNAL"},{l:"CALCS"},{l:"SETUP OTD"},{l:"CHEAT SHEET"},{l:"TRACKER"},{l:"ADMIN",adminOnly:true},{l:"COMMUNITY"},{l:"CONFLUENCE"}];
 
 // ─── LIVE TICKER ──────────────────────────────────────────────────────────
 const TICKER_SYMBOLS = [
@@ -5728,7 +5926,7 @@ const TICKER_SYMBOLS = [
   {sym:"US10Y",  label:"US 10Y",   type:"bond",  id:"^TNX"},
 ];
 
-const TYPE_C = {forex:"#F5C842", index:"#38BDF8", crypto:"#A78BFA", bond:"#FB923C"};
+const TYPE_C = {forex:"#EA580C", index:"#38BDF8", crypto:"#A78BFA", bond:"#FB923C"};
 
 function LiveTicker(){
   const [prices, setPrices] = useState({});
@@ -5855,7 +6053,7 @@ function LiveTicker(){
       <div style={{position:"absolute",right:0,top:0,bottom:0,width:"60px",background:"linear-gradient(to left,rgba(7,7,15,0.97),transparent)",zIndex:2,pointerEvents:"none"}}/>
       {/* Status dot far left */}
       <div style={{position:"absolute",left:"12px",zIndex:3,display:"flex",alignItems:"center",gap:"4px",flexShrink:0}}>
-        <div style={{width:"5px",height:"5px",borderRadius:"50%",background:fetchErr?"#F87171":Object.keys(prices).length>0?"#00E87A":"#F5C842",boxShadow:`0 0 6px ${fetchErr?"#F87171":Object.keys(prices).length>0?"#00E87A":"#F5C842"}`,animation:"dotBreath 2s infinite"}}/>
+        <div style={{width:"5px",height:"5px",borderRadius:"50%",background:fetchErr?"#F87171":Object.keys(prices).length>0?"#00E87A":"#EA580C",boxShadow:`0 0 6px ${fetchErr?"#F87171":Object.keys(prices).length>0?"#00E87A":"#EA580C"}`,animation:"dotBreath 2s infinite"}}/>
       </div>
       {/* Scrolling content */}
       <div style={{display:"flex",whiteSpace:"nowrap",animation:"ticker 60s linear infinite",paddingLeft:"32px"}}>
@@ -5902,12 +6100,13 @@ const NAV_SECTIONS=[
     {idx:8,label:"Cheat Sheet",Icon:BookText},
   ]},
   {label:"TRADING TOOLS",items:[
-    {idx:5,label:"Journal",    Icon:BookMarked},
-    {idx:6,label:"Calculators",Icon:Calculator},
-    {idx:9,label:"Tracker",    Icon:CalendarRange},
+    {idx:5, label:"Journal",    Icon:BookMarked},
+    {idx:6, label:"Calculators",Icon:Calculator},
+    {idx:9, label:"Tracker",    Icon:CalendarRange},
+    {idx:12,label:"Confluence", Icon:CheckSquare},
   ]},
   {label:"COMMUNITY",items:[
-    {idx:11,label:"Discord",   Icon:Users, dot:"discord"},
+    {idx:11,label:"Discord",   Icon:MessageCircle, dot:"discord", href:"https://discord.gg/MFvUzxZws6"},
   ]},
 ];
 
@@ -5915,7 +6114,7 @@ const NAV_SECTIONS=[
 function Sidebar({tab,setTab,isVault,isAdmin,user,onLock,openUpgrade,hasBiasToday,hasSotd,collapsed,onToggle}){
   const C=collapsed; // shorthand
   const itemStyle=(active)=>({
-    background:active?"rgba(245,200,66,0.08)":"none",
+    background:active?"rgba(234,88,12,0.08)":"none",
     borderLeftColor:active?"var(--gold)":"transparent",
     justifyContent:C?"center":"flex-start",
   });
@@ -5924,16 +6123,16 @@ function Sidebar({tab,setTab,isVault,isAdmin,user,onLock,openUpgrade,hasBiasToda
       {/* Logo */}
       <div style={{padding:"16px",borderBottom:"1px solid rgba(255,255,255,0.05)",display:"flex",alignItems:"center",justifyContent:C?"center":"flex-start",gap:"10px",minHeight:"60px"}}>
         <svg viewBox="0 0 36 36" width="28" height="28" style={{flexShrink:0}}>
-          <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(245,200,66,0.12)" strokeWidth="1.2"/>
-          <circle cx="18" cy="18" r="9" fill="none" stroke="rgba(245,200,66,0.2)" strokeWidth="1"/>
-          <line x1="18" y1="4" x2="18" y2="18" stroke="#F5C842" strokeWidth="2" strokeLinecap="round"
+          <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(234,88,12,0.12)" strokeWidth="1.2"/>
+          <circle cx="18" cy="18" r="9" fill="none" stroke="rgba(234,88,12,0.2)" strokeWidth="1"/>
+          <line x1="18" y1="4" x2="18" y2="18" stroke="#EA580C" strokeWidth="2" strokeLinecap="round"
             style={{transformOrigin:"18px 18px",animation:"radarSpin 4s linear infinite"}}/>
-          <circle cx="18" cy="18" r="2.5" fill="#F5C842" opacity="0.8"/>
+          <circle cx="18" cy="18" r="2.5" fill="#EA580C" opacity="0.8"/>
         </svg>
         {!C&&(
           <div style={{overflow:"hidden",whiteSpace:"nowrap"}}>
-            <div className="disp" style={{fontSize:"16px",color:"var(--gold)",letterSpacing:".1em",lineHeight:1}}>TRADING</div>
-            <div className="disp" style={{fontSize:"16px",color:"var(--text)",letterSpacing:".1em",lineHeight:1}}>VAULT</div>
+            <div className="disp" style={{fontSize:"16px",color:"var(--gold)",letterSpacing:".1em",lineHeight:1}}>BLAZE</div>
+            <div className="disp" style={{fontSize:"16px",color:"var(--text)",letterSpacing:".1em",lineHeight:1}}>ZONE</div>
           </div>
         )}
       </div>
@@ -5946,18 +6145,26 @@ function Sidebar({tab,setTab,isVault,isAdmin,user,onLock,openUpgrade,hasBiasToda
             {C&&si>0&&<div style={{height:"1px",background:"rgba(255,255,255,0.04)",margin:"4px 10px"}}/>}
             {section.items.map(item=>{
               const active=tab===item.idx;
+              if(item.href) return(
+                <a key={item.idx} href={item.href} target="_blank" rel="noopener noreferrer"
+                  className="sidebar-item"
+                  style={{...itemStyle(false),textDecoration:"none"}}
+                  onMouseEnter={e=>{e.currentTarget.style.background="rgba(88,101,242,0.08)";}}
+                  onMouseLeave={e=>{e.currentTarget.style.background="none";}}>
+                  <div className="sb-icon" style={{color:"#7289DA"}}><item.Icon size={15} strokeWidth={1.8}/></div>
+                  {!C&&<span className="sb-label" style={{color:"#7289DA"}}>{item.label}</span>}
+                  {!C&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#5865F2",boxShadow:"0 0 5px #5865F2",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
+                  <span className="sidebar-tooltip">{item.label}</span>
+                </a>
+              );
               return(
                 <button key={item.idx} className={`sidebar-item${active?" active":""}`}
                   onClick={()=>setTab(item.idx)}
-                  style={{
-                    ...itemStyle(active),
-                    ...(item.idx===11&&active?{background:"rgba(88,101,242,0.12)",borderLeftColor:"#5865F2"}:{}),
-                  }}>
-                  <div className="sb-icon" style={item.idx===11&&active?{color:"#7289DA"}:{}}><item.Icon size={15} strokeWidth={active?2.2:1.8}/></div>
-                  {!C&&<span className="sb-label" style={item.idx===11&&active?{color:"#7289DA"}:{}}>{item.label}</span>}
+                  style={itemStyle(active)}>
+                  <div className="sb-icon"><item.Icon size={15} strokeWidth={active?2.2:1.8}/></div>
+                  {!C&&<span className="sb-label">{item.label}</span>}
                   {!C&&item.dot==="green"&&hasBiasToday&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#00E87A",boxShadow:"0 0 5px #00E87A",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
                   {!C&&item.dot==="gold"&&hasSotd&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"var(--gold)",boxShadow:"0 0 5px var(--gold)",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
-                  {!C&&item.dot==="discord"&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#5865F2",boxShadow:"0 0 5px #5865F2",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
                   <span className="sidebar-tooltip">{item.label}</span>
                 </button>
               );
@@ -6046,7 +6253,7 @@ function MobileDrawer({tab,setTab,isVault,isAdmin,user,onLock,openUpgrade,onClos
       <div className="mobile-overlay" onClick={onClose}/>
       <div className="mobile-drawer">
         <div style={{padding:"18px 16px 12px",borderBottom:"1px solid rgba(255,255,255,0.06)",display:"flex",alignItems:"center",justifyContent:"space-between",flexShrink:0}}>
-          <div className="disp" style={{fontSize:"19px",color:"var(--gold)",letterSpacing:".1em"}}>TRADING VAULT</div>
+          <div className="disp" style={{fontSize:"19px",color:"var(--gold)",letterSpacing:".1em"}}>BLAZEZONE</div>
           <button onClick={onClose} style={{background:"none",border:"none",color:"var(--dim)",cursor:"pointer",padding:"4px"}}><X size={18}/></button>
         </div>
         <div style={{flex:1,overflowY:"auto",padding:"6px 0"}}>
@@ -6055,18 +6262,23 @@ function MobileDrawer({tab,setTab,isVault,isAdmin,user,onLock,openUpgrade,onClos
               <div className="sb-section" style={{display:"block"}}>{section.label}</div>
               {section.items.map(item=>{
                 const active=tab===item.idx;
+                if(item.href) return(
+                  <a key={item.idx} href={item.href} target="_blank" rel="noopener noreferrer"
+                    className="sidebar-item" onClick={onClose}
+                    style={{background:"none",borderLeftColor:"transparent",textDecoration:"none"}}>
+                    <div className="sb-icon" style={{color:"#7289DA"}}><item.Icon size={15} strokeWidth={1.8}/></div>
+                    <span className="sb-label" style={{display:"block",color:"#7289DA"}}>{item.label}</span>
+                    <div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#5865F2",boxShadow:"0 0 5px #5865F2",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>
+                  </a>
+                );
                 return(
                   <button key={item.idx} className={`sidebar-item${active?" active":""}`}
                     onClick={()=>{setTab(item.idx);onClose();}}
-                    style={{
-                      background:item.idx===11&&active?"rgba(88,101,242,0.12)":active?"rgba(245,200,66,0.08)":"none",
-                      borderLeftColor:item.idx===11&&active?"#5865F2":active?"var(--gold)":"transparent",
-                    }}>
-                    <div className="sb-icon" style={item.idx===11&&active?{color:"#7289DA"}:{}}><item.Icon size={15} strokeWidth={active?2.2:1.8}/></div>
-                    <span className="sb-label" style={{display:"block",...(item.idx===11&&active?{color:"#7289DA"}:{})}}>{item.label}</span>
+                    style={{background:active?"rgba(234,88,12,0.08)":"none",borderLeftColor:active?"var(--gold)":"transparent"}}>
+                    <div className="sb-icon"><item.Icon size={15} strokeWidth={active?2.2:1.8}/></div>
+                    <span className="sb-label" style={{display:"block"}}>{item.label}</span>
                     {item.dot==="green"&&hasBiasToday&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#00E87A",marginLeft:"auto",flexShrink:0}}/>}
                     {item.dot==="gold"&&hasSotd&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"var(--gold)",marginLeft:"auto",flexShrink:0}}/>}
-                    {item.dot==="discord"&&!active&&<div style={{width:"5px",height:"5px",borderRadius:"50%",background:"#5865F2",boxShadow:"0 0 5px #5865F2",marginLeft:"auto",flexShrink:0,animation:"dotBreath 2s infinite"}}/>}
                   </button>
                 );
               })}
@@ -6077,7 +6289,7 @@ function MobileDrawer({tab,setTab,isVault,isAdmin,user,onLock,openUpgrade,onClos
               <div className="sb-section" style={{display:"block"}}>ADMIN</div>
               <button className={`sidebar-item${tab===10?" active":""}`}
                 onClick={()=>{setTab(10);onClose();}}
-                style={{background:tab===10?"rgba(245,200,66,0.08)":"none",borderLeftColor:tab===10?"var(--gold)":"transparent"}}>
+                style={{background:tab===10?"rgba(234,88,12,0.08)":"none",borderLeftColor:tab===10?"var(--gold)":"transparent"}}>
                 <div className="sb-icon"><Shield size={15}/></div>
                 <span className="sb-label" style={{display:"block"}}>Admin Panel</span>
               </button>
@@ -6150,8 +6362,8 @@ function Dashboard({isVault,isAdmin,onUpgrade,user,setTab}){
     <div className="skeleton" style={{width:w,height:h,marginBottom:mb,display:"block"}}/>
   );
 
-  const biasColor=todayBias?(DC[todayBias.htf]||"#F5C842"):"#F5C842";
-  const sotdGrades={"A+":"#00E87A","A":"#F5C842","B+":"#38BDF8","B":"#A78BFA"};
+  const biasColor=todayBias?(DC[todayBias.htf]||"#EA580C"):"#EA580C";
+  const sotdGrades={"A+":"#00E87A","A":"#EA580C","B+":"#38BDF8","B":"#A78BFA"};
   const gc=sotdD?(sotdGrades[sotdD.grade]||"#00E87A"):"#00E87A";
 
   const greetHr=eat.h<12?"MORNING":eat.h<17?"AFTERNOON":"EVENING";
@@ -6172,9 +6384,9 @@ function Dashboard({isVault,isAdmin,onUpgrade,user,setTab}){
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,180px),1fr))",gap:"10px",marginBottom:"14px"}}>
         {[
           {label:"ACTIVE SESSION",value:isKZ?SESS[aS].n:"OFF HOURS",sub:isKZ?SESS[aS].eat+" EAT":"Markets quiet",color:isKZ?sessColor:"var(--dim)",icon:<Activity size={16}/>},
-          {label:"WIN RATE",value:tradesLoaded?(trades.length?`${wr}%`:"—"):<Skel w={50} h={22}/>,sub:tradesLoaded?`from ${trades.length} trades`:<Skel w={80}/>,color:wr>=60?"#00E87A":wr>=50?"#F5C842":"#F87171",icon:<TrendingUp size={16}/>},
+          {label:"WIN RATE",value:tradesLoaded?(trades.length?`${wr}%`:"—"):<Skel w={50} h={22}/>,sub:tradesLoaded?`from ${trades.length} trades`:<Skel w={80}/>,color:wr>=60?"#00E87A":wr>=50?"#EA580C":"#F87171",icon:<TrendingUp size={16}/>},
           {label:"TOTAL TRADES",value:tradesLoaded?trades.length:<Skel w={40} h={22}/>,sub:tradesLoaded?`${wins.length}W · ${losses.length}L · ${beT.length}BE`:<Skel w={80}/>,color:"#38BDF8",icon:<BarChart2 size={16}/>},
-          {label:"STREAK",value:tradesLoaded?(streak?`${streak} ${streakType}`:"—"):<Skel w={60} h={22}/>,sub:tradesLoaded?(streak?`${streakType} streak running`:"No trades yet"):<Skel w={80}/>,color:streakType==="WIN"?"#00E87A":streakType==="LOSS"?"#F87171":"#F5C842",icon:<Flame size={16}/>},
+          {label:"STREAK",value:tradesLoaded?(streak?`${streak} ${streakType}`:"—"):<Skel w={60} h={22}/>,sub:tradesLoaded?(streak?`${streakType} streak running`:"No trades yet"):<Skel w={80}/>,color:streakType==="WIN"?"#00E87A":streakType==="LOSS"?"#F87171":"#EA580C",icon:<Flame size={16}/>},
         ].map((s,i)=>(
           <div key={i} className="card" style={{padding:"14px 16px",borderColor:`${s.color}1A`,position:"relative",overflow:"hidden",background:"rgba(13,13,28,0.8)",backdropFilter:"blur(8px)"}}>
             <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:`linear-gradient(to right,${s.color},${s.color}44)`}}/>
@@ -6261,11 +6473,11 @@ function Dashboard({isVault,isAdmin,onUpgrade,user,setTab}){
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,280px),1fr))",gap:"10px"}}>
 
         {/* Continue Learning */}
-        <div className="card" onClick={()=>setTab(2)} style={{padding:"16px 18px",borderColor:"rgba(245,200,66,0.1)",cursor:"pointer",background:"rgba(13,13,28,0.8)",backdropFilter:"blur(8px)",position:"relative",overflow:"hidden"}}>
-          <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#F5C842,#F5C84244)"}}/>
+        <div className="card" onClick={()=>setTab(2)} style={{padding:"16px 18px",borderColor:"rgba(234,88,12,0.1)",cursor:"pointer",background:"rgba(13,13,28,0.8)",backdropFilter:"blur(8px)",position:"relative",overflow:"hidden"}}>
+          <div style={{position:"absolute",top:0,left:0,right:0,height:"2px",background:"linear-gradient(to right,#EA580C,#EA580C44)"}}/>
           <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".25em",marginBottom:"12px"}}>CONTINUE LEARNING</div>
           <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}>
-            <div style={{width:"38px",height:"38px",borderRadius:"10px",background:"rgba(245,200,66,0.08)",border:"1px solid rgba(245,200,66,0.15)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+            <div style={{width:"38px",height:"38px",borderRadius:"10px",background:"rgba(234,88,12,0.08)",border:"1px solid rgba(234,88,12,0.15)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
               <BookOpen size={16} style={{color:"var(--gold)"}}/>
             </div>
             <div>
@@ -6279,7 +6491,7 @@ function Dashboard({isVault,isAdmin,onUpgrade,user,setTab}){
               <span className="mono" style={{fontSize:"8px",color:"var(--gold)"}}>20%</span>
             </div>
             <div style={{height:"3px",background:"rgba(255,255,255,0.06)",borderRadius:"2px",overflow:"hidden"}}>
-              <div style={{height:"100%",background:"linear-gradient(to right,#F5C842,#FB923C)",width:"20%",borderRadius:"2px"}}/>
+              <div style={{height:"100%",background:"linear-gradient(to right,#EA580C,#FB923C)",width:"20%",borderRadius:"2px"}}/>
             </div>
           </div>
           <button className="btn-g" onClick={e=>{e.stopPropagation();setTab(2);}} style={{fontSize:"11px",padding:"7px 14px",display:"inline-flex",alignItems:"center",gap:"6px"}}><GraduationCap size={12}/>Open Course</button>
@@ -6303,7 +6515,7 @@ function Dashboard({isVault,isAdmin,onUpgrade,user,setTab}){
           ):(
             <>
               {trades.slice(0,3).map((t,i)=>{
-                const c=t.result==="WIN"?"#00E87A":t.result==="LOSS"?"#F87171":"#F5C842";
+                const c=t.result==="WIN"?"#00E87A":t.result==="LOSS"?"#F87171":"#EA580C";
                 return(
                   <div key={i} style={{display:"flex",alignItems:"center",gap:"10px",padding:"6px 0",borderBottom:i<Math.min(2,trades.length-1)?"1px solid rgba(255,255,255,0.04)":"none"}}>
                     <div style={{width:"6px",height:"6px",borderRadius:"50%",background:c,flexShrink:0}}/>
@@ -6327,6 +6539,242 @@ function Dashboard({isVault,isAdmin,onUpgrade,user,setTab}){
 }
 
 // ─── PLATFORM ─────────────────────────────────────────────────────────────────
+// ─── CONFLUENCE CHECKER ──────────────────────────────────────────────────────
+const CHECKS_DEFAULT={
+  s1_htf:false,s1_choch:false,s1_pd:false,s1_sweep:false,
+  s2_eq:false,s2_asian:false,s2_bsl:false,s2_weekly:false,
+  s3_fvg:false,s3_ob:false,s3_ifvg:false,s3_bb:false,
+  s4_kz:false,s4_news:false,s4_friday:false,
+  s5_mss:false,s5_fvg:false,
+};
+const CONF_POINTS={
+  s1_htf:8,s1_choch:6,s1_pd:6,s1_sweep:5,
+  s2_eq:8,s2_asian:7,s2_bsl:5,s2_weekly:5,
+  s3_fvg:10,s3_ob:8,s3_ifvg:7,s3_bb:5,
+  s4_kz:6,s4_news:5,s4_friday:4,
+  s5_mss:3,s5_fvg:2,
+};
+const CONF_SECTIONS=[
+  {
+    key:"structure",label:"STRUCTURE",c:"var(--gold)",bc:"rgba(234,88,12,0.18)",pts:25,
+    items:[
+      {k:"s1_htf",  pts:8,label:"HTF is bullish/bearish structure confirmed (4H or Daily)"},
+      {k:"s1_choch",pts:6,label:"CHoCH confirmed in direction of bias"},
+      {k:"s1_pd",   pts:6,label:"Price trading in correct premium/discount zone"},
+      {k:"s1_sweep",pts:5,label:"Previous day high or low has been swept"},
+    ]
+  },
+  {
+    key:"liquidity",label:"LIQUIDITY",c:"#38BDF8",bc:"rgba(56,189,248,0.15)",pts:25,
+    items:[
+      {k:"s2_eq",    pts:8,label:"Equal highs or equal lows visible and untouched"},
+      {k:"s2_asian", pts:7,label:"Asian session range high or low not yet swept"},
+      {k:"s2_bsl",   pts:5,label:"BSL or SSL resting at logical target"},
+      {k:"s2_weekly",pts:5,label:"Weekly high or low in play as draw on liquidity"},
+    ]
+  },
+  {
+    key:"poi",label:"POINTS OF INTEREST",c:"#A78BFA",bc:"rgba(167,139,250,0.15)",pts:30,
+    items:[
+      {k:"s3_fvg", pts:10,label:"FVG present on 1H or 4H in direction of bias"},
+      {k:"s3_ob",  pts:8, label:"Order Block identified at entry level"},
+      {k:"s3_ifvg",pts:7, label:"IFVG present as additional confluence"},
+      {k:"s3_bb",  pts:5, label:"Breaker Block supporting the setup"},
+    ]
+  },
+  {
+    key:"session",label:"SESSION & TIME",c:"#00E87A",bc:"rgba(0,232,122,0.13)",pts:15,
+    items:[
+      {k:"s4_kz",    pts:6,label:"Currently inside London or NY AM killzone"},
+      {k:"s4_news",  pts:5,label:"No major news within next 30 minutes"},
+      {k:"s4_friday",pts:4,label:"Not Friday afternoon (after 3PM EAT)"},
+    ]
+  },
+  {
+    key:"ltf",label:"LTF CONFIRMATION",c:"#FB923C",bc:"rgba(251,146,60,0.13)",pts:5,
+    items:[
+      {k:"s5_mss",pts:3,label:"MSS confirmed on 5M or 15M in trade direction"},
+      {k:"s5_fvg", pts:2,label:"FVG entry available on 1M or 2M"},
+    ]
+  },
+];
+
+function ConfluenceChecker({setTab,onPrefillJournal}){
+  const[checks,setChecks]=useState(()=>{
+    try{const d=JSON.parse(localStorage.getItem('tv_confluence')||'{}');return{...CHECKS_DEFAULT,...(d.checks||{})};}
+    catch{return CHECKS_DEFAULT;}
+  });
+  const[pair,setPair]=useState(()=>{
+    try{return JSON.parse(localStorage.getItem('tv_confluence')||'{}').pair||'XAUUSD';}catch{return 'XAUUSD';}
+  });
+  const[dir,setDir]=useState(()=>{
+    try{return JSON.parse(localStorage.getItem('tv_confluence')||'{}').dir||'LONG';}catch{return 'LONG';}
+  });
+
+  useEffect(()=>{
+    try{localStorage.setItem('tv_confluence',JSON.stringify({checks,pair,dir}));}catch{}
+  },[checks,pair,dir]);
+
+  const score=Object.entries(checks).reduce((s,[k,v])=>s+(v?CONF_POINTS[k]||0:0),0);
+  const toggle=k=>setChecks(c=>({...c,[k]:!c[k]}));
+  const reset=()=>setChecks(CHECKS_DEFAULT);
+  const logTrade=()=>{onPrefillJournal({pair,dir});setTab(5);};
+
+  const checkedCount=Object.values(checks).filter(Boolean).length;
+  const totalItems=Object.keys(CHECKS_DEFAULT).length;
+
+  const ringColor=score>=91?"#00E87A":score>=76?"#00E87A":score>=61?"#EA580C":score>=41?"#FB923C":"#F87171";
+  const ringGlow=score>=91?"0 0 28px rgba(0,232,122,0.5)":score>=76?"0 0 20px rgba(0,232,122,0.3)":score>=61?"0 0 20px rgba(234,88,12,0.3)":"none";
+  const R=54;const C=2*Math.PI*R;const offset=C-(score/100)*C;
+  const verdict=score>=91?"A+ SETUP — Full confluence. High conviction entry.":score>=76?"STRONG — Most factors aligned. Proceed with discipline.":score>=61?"MODERATE — Good setup but missing key factors.":score>=41?"WAIT — Some factors present. Not enough.":"NO TRADE — Confluence too weak. Stand aside.";
+  const verdictColor=score>=76?ringColor:score>=61?"#EA580C":score>=41?"#FB923C":"#F87171";
+
+  return(
+    <div className="conf-layout">
+
+      {/* ── LEFT: controls + checklist ── */}
+      <div style={{display:"flex",flexDirection:"column",gap:"16px"}}>
+
+        {/* Pair + direction selector */}
+        <div className="card" style={{padding:"18px 20px"}}>
+          <div style={{display:"flex",alignItems:"center",gap:"16px",flexWrap:"wrap"}}>
+            <div>
+              <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".25em",marginBottom:"8px"}}>INSTRUMENT</div>
+              <div style={{display:"flex",gap:"6px"}}>
+                {["XAUUSD","EURUSD","GBPUSD"].map(p=>(
+                  <button key={p} onClick={()=>setPair(p)} style={{padding:"6px 12px",borderRadius:"8px",background:pair===p?"rgba(234,88,12,0.12)":"rgba(255,255,255,0.03)",border:`1px solid ${pair===p?"rgba(234,88,12,0.45)":"rgba(255,255,255,0.08)"}`,color:pair===p?"var(--gold)":"var(--mid)",fontSize:"11px",fontFamily:"'Share Tech Mono',monospace",fontWeight:pair===p?700:400,cursor:"pointer",letterSpacing:".04em",transition:"all .15s"}}>
+                    {p}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".25em",marginBottom:"8px"}}>DIRECTION</div>
+              <div style={{display:"flex",gap:"6px"}}>
+                {[["LONG","#00E87A","rgba(0,232,122,0.12)","rgba(0,232,122,0.4)"],["SHORT","#F87171","rgba(248,113,113,0.1)","rgba(248,113,113,0.4)"]].map(([d,c,bg,border])=>(
+                  <button key={d} onClick={()=>setDir(d)} style={{padding:"6px 18px",borderRadius:"8px",background:dir===d?bg:"rgba(255,255,255,0.03)",border:`1px solid ${dir===d?border:"rgba(255,255,255,0.08)"}`,color:dir===d?c:"var(--mid)",fontSize:"11px",fontFamily:"'Share Tech Mono',monospace",fontWeight:dir===d?700:400,cursor:"pointer",letterSpacing:".04em",transition:"all .15s"}}>
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Checklist sections */}
+        {CONF_SECTIONS.map(sec=>(
+          <div key={sec.key} className="card" style={{overflow:"hidden",borderLeft:`3px solid ${sec.c}`}}>
+            <div style={{padding:"12px 18px 10px",borderBottom:"1px solid var(--b1)",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+              <div style={{display:"flex",alignItems:"center",gap:"8px"}}>
+                <span className="mono" style={{fontSize:"9px",color:sec.c,letterSpacing:".22em"}}>{sec.label}</span>
+                <span className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".1em"}}>{sec.pts} PTS</span>
+              </div>
+              <span className="mono" style={{fontSize:"8px",color:"var(--dim)"}}>
+                {sec.items.filter(it=>checks[it.k]).length}/{sec.items.length} checked
+              </span>
+            </div>
+            <div style={{padding:"6px 0"}}>
+              {sec.items.map(it=>(
+                <div key={it.k}
+                  onClick={()=>toggle(it.k)}
+                  style={{
+                    display:"flex",alignItems:"center",gap:"12px",padding:"10px 18px",cursor:"pointer",
+                    background:checks[it.k]?sec.bc:"transparent",
+                    transition:"background .15s",
+                    animation:checks[it.k]?"cellPop .18s ease":"none",
+                  }}
+                  onMouseEnter={e=>{if(!checks[it.k])e.currentTarget.style.background="rgba(255,255,255,0.03)";}}
+                  onMouseLeave={e=>{if(!checks[it.k])e.currentTarget.style.background="transparent";}}
+                >
+                  <div style={{width:"20px",height:"20px",flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",transition:"transform .15s",transform:checks[it.k]?"scale(1.1)":"scale(1)"}}>
+                    {checks[it.k]
+                      ?<CheckCircle2 size={18} strokeWidth={2} style={{color:sec.c}}/>
+                      :<div style={{width:"18px",height:"18px",borderRadius:"50%",border:"1.5px solid var(--b3)"}}/>
+                    }
+                  </div>
+                  <div style={{flex:1,fontSize:"13px",color:checks[it.k]?"var(--text)":"var(--mid)",fontWeight:checks[it.k]?500:400,lineHeight:"1.4"}}>
+                    {it.label}
+                  </div>
+                  <div className="mono" style={{fontSize:"9px",color:checks[it.k]?sec.c:"var(--dim)",letterSpacing:".08em",flexShrink:0}}>
+                    +{it.pts}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── RIGHT: score panel (sticky) ── */}
+      <div style={{position:"sticky",top:"80px",display:"flex",flexDirection:"column",gap:"14px"}}>
+
+        {/* Score ring card */}
+        <div className="card" style={{padding:"28px 20px",textAlign:"center",borderColor:`${ringColor}22`}}>
+          <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".28em",marginBottom:"20px"}}>CONFLUENCE SCORE</div>
+
+          {/* SVG ring */}
+          <div style={{display:"flex",justifyContent:"center",marginBottom:"16px",position:"relative"}}>
+            <svg width="136" height="136" style={{filter:score>=76?`drop-shadow(${ringGlow})`:"none",transition:"filter .4s"}}>
+              {/* Track */}
+              <circle cx="68" cy="68" r={R} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="8"/>
+              {/* Progress */}
+              <circle cx="68" cy="68" r={R} fill="none" stroke={ringColor} strokeWidth="8"
+                strokeLinecap="round"
+                strokeDasharray={C}
+                strokeDashoffset={offset}
+                style={{transform:"rotate(-90deg)",transformOrigin:"50% 50%",transition:"stroke-dashoffset .6s ease, stroke .4s ease"}}
+              />
+              {/* Score number */}
+              <text x="68" y="62" textAnchor="middle" fontFamily="'Bebas Neue',sans-serif" fontSize="34" fill={ringColor} style={{transition:"fill .4s"}}>
+                {score}
+              </text>
+              <text x="68" y="80" textAnchor="middle" fontFamily="'Share Tech Mono',monospace" fontSize="9" fill="rgba(255,255,255,0.28)" letterSpacing="2">
+                / 100
+              </text>
+            </svg>
+          </div>
+
+          {/* Verdict */}
+          <div style={{fontSize:"12px",color:verdictColor,fontWeight:700,lineHeight:"1.45",marginBottom:"6px",transition:"color .4s"}}>
+            {verdict}
+          </div>
+          <div className="mono" style={{fontSize:"9px",color:"var(--dim)",letterSpacing:".12em"}}>
+            {checkedCount} OF {totalItems} FACTORS CONFIRMED
+          </div>
+        </div>
+
+        {/* Factor summary */}
+        <div className="card" style={{padding:"16px 18px"}}>
+          <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".22em",marginBottom:"12px"}}>FACTOR SUMMARY</div>
+          <div style={{display:"flex",flexDirection:"column",gap:"6px",maxHeight:"240px",overflowY:"auto",scrollbarWidth:"none"}}>
+            {CONF_SECTIONS.flatMap(sec=>sec.items).filter(it=>checks[it.k]).map(it=>(
+              <div key={it.k} style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"11px",color:"#00E87A"}}>
+                <CheckCircle2 size={11} strokeWidth={2} style={{flexShrink:0}}/>
+                <span style={{lineHeight:"1.3"}}>{it.label}</span>
+              </div>
+            ))}
+            {CONF_SECTIONS.flatMap(sec=>sec.items).filter(it=>!checks[it.k]&&CONF_POINTS[it.k]>=6).map(it=>(
+              <div key={it.k} style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"11px",color:"var(--dim)"}}>
+                <div style={{width:"11px",height:"11px",borderRadius:"50%",border:"1px solid var(--b3)",flexShrink:0}}/>
+                <span style={{lineHeight:"1.3"}}>{it.label}</span>
+              </div>
+            ))}
+            {checkedCount===0&&<div style={{fontSize:"11px",color:"var(--dim)"}}>Start checking factors above.</div>}
+          </div>
+        </div>
+
+        {/* Action buttons */}
+        <button onClick={reset} className="btn-ghost" style={{width:"100%",padding:"10px",fontSize:"12px",display:"flex",alignItems:"center",justifyContent:"center",gap:"7px"}}>
+          <RotateCcw size={13}/>Clear Checklist
+        </button>
+        <button onClick={logTrade} className="btn-upgrade" style={{width:"100%",display:"flex",alignItems:"center",justifyContent:"center",gap:"8px",padding:"13px",fontSize:"13px"}}>
+          <BookMarked size={14} strokeWidth={2.5}/>Log This Trade
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
   const[tab,setTab]=useState(0);
   const[openICT,setOpenICT]=useState(null);
@@ -6335,6 +6783,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
   const[tier,setTier]=useState(initialTier||"FREE");
   const[showModal,setShowModal]=useState(false);
   const[mobileDrawer,setMobileDrawer]=useState(false);
+  const[journalPrefill,setJournalPrefill]=useState(null);
   const[hasBiasToday,setHasBiasToday]=useState(false);
   const[hasSotd,setHasSotd]=useState(false);
   const[sidebarCollapsed,setSidebarCollapsed]=useState(()=>{
@@ -6360,7 +6809,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
     setTier("VAULT");setShowModal(false);
     if(onTierUpgrade)onTierUpgrade("VAULT");
   };
-  const TAB_NAMES=["Home","Daily Bias","ICT Bible","Setups","Pairs","Journal","Calculators","Setup OTD","Cheat Sheet","Tracker","Admin","Community"];
+  const TAB_NAMES=["Home","Daily Bias","ICT Bible","Setups","Pairs","Journal","Calculators","Setup OTD","Cheat Sheet","Tracker","Admin","Community","Confluence"];
 
   return(
     <div style={{minHeight:"100vh",background:"var(--bg)"}}>
@@ -6379,16 +6828,16 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
         {/* Mobile top bar */}
         <div className="mobile-top-bar">
           <button onClick={()=>setMobileDrawer(true)} style={{background:"none",border:"none",color:"var(--muted)",cursor:"pointer",padding:"6px",marginRight:"6px",display:"flex",alignItems:"center"}}><Layers size={20}/></button>
-          <div className="disp" style={{fontSize:"18px",color:"var(--gold)",letterSpacing:".1em",flex:1,textAlign:"center"}}>TRADING VAULT</div>
+          <div className="disp" style={{fontSize:"18px",color:"var(--gold)",letterSpacing:".1em",flex:1,textAlign:"center"}}>BLAZEZONE</div>
           {isVault
             ?<span className="vault-badge" style={{fontSize:"8px",padding:"2px 8px"}}><Star size={9} fill="currentColor" strokeWidth={0}/>V</span>
-            :<button onClick={openUpgrade} style={{background:"none",border:"1px solid rgba(245,200,66,0.4)",borderRadius:"8px",color:"var(--gold)",cursor:"pointer",fontSize:"9px",padding:"4px 8px",fontFamily:"'Share Tech Mono',monospace",fontWeight:700}}>UPGRADE</button>}
+            :<button onClick={openUpgrade} style={{background:"none",border:"1px solid rgba(234,88,12,0.4)",borderRadius:"8px",color:"var(--gold)",cursor:"pointer",fontSize:"9px",padding:"4px 8px",fontFamily:"'Share Tech Mono',monospace",fontWeight:700}}>UPGRADE</button>}
         </div>
 
         {/* Desktop/tablet breadcrumb + EAT clock */}
         <div className="top-content-bar">
           <div style={{display:"flex",alignItems:"center",gap:"8px"}}>
-            <span className="mono" style={{fontSize:"9px",color:"var(--dim)",letterSpacing:".2em"}}>TRADING VAULT</span>
+            <span className="mono" style={{fontSize:"9px",color:"var(--dim)",letterSpacing:".2em"}}>BLAZEZONE</span>
             <span style={{color:"var(--b3)",fontSize:"14px",lineHeight:1}}>›</span>
             <span className="mono" style={{fontSize:"9px",color:"var(--gold)",letterSpacing:".2em"}}>{TAB_NAMES[tab]?.toUpperCase()}</span>
           </div>
@@ -6427,7 +6876,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                   {[
                     {pair:"XAUUSD",dc:"#00E87A",dir:"BULLISH",model:"London Open Sweep",session:"London",notes:"Price swept Asian low at 2641. 4H OB holding. Bias bullish targeting 2668 BSL."},
                     {pair:"NAS100",dc:"#F87171",dir:"BEARISH",model:"Silver Bullet",session:"NY AM",notes:"Failed to break prior high. IFVG formed at 19,840. Targeting SSL at 19,620."},
-                    {pair:"BTCUSDT",dc:"#F5C842",dir:"NEUTRAL",model:"HTF OB + LTF FVG",session:"Both",notes:"Dealing range 94,800–97,200. Waiting for clear sweep of either side."},
+                    {pair:"BTCUSDT",dc:"#EA580C",dir:"NEUTRAL",model:"HTF OB + LTF FVG",session:"Both",notes:"Dealing range 94,800–97,200. Waiting for clear sweep of either side."},
                   ].map((b,i)=>(
                     <div key={i} className="card" style={{padding:"18px 20px",borderColor:`${b.dc}22`}}>
                       <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:`linear-gradient(to right,${b.dc},${b.dc}44)`,borderRadius:"12px 12px 0 0"}}/>
@@ -6486,7 +6935,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                           <div style={{fontSize:"12px",color:"var(--muted)",lineHeight:"1.6"}}>{step}</div>
                         </div>
                       ))}
-                      <div style={{marginTop:"12px",padding:"12px 14px",background:"rgba(245,200,66,0.05)",borderRadius:"8px",border:"1px solid rgba(245,200,66,0.15)",fontSize:"13px",color:"var(--muted)",lineHeight:"1.7"}}>
+                      <div style={{marginTop:"12px",padding:"12px 14px",background:"rgba(234,88,12,0.05)",borderRadius:"8px",border:"1px solid rgba(234,88,12,0.15)",fontSize:"13px",color:"var(--muted)",lineHeight:"1.7"}}>
                         <span style={{color:"var(--gold)",fontWeight:700,display:"inline-flex",alignItems:"center",gap:"4px"}}><Zap size={12}/>TIP — </span>{s.tip}
                       </div>
                     </div>
@@ -6511,7 +6960,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                 subline="XAUUSD, NAS100, EURUSD, GBPUSD, GBPJPY, US30, BTC, Silver — deep analysis, killzone maps, correlations, news drivers, pip values and ICT ratings."
                 features={[
                   {icon:<Clock size={14}/>,      label:"Killzone maps",      c:"#38BDF8"},
-                  {icon:<DollarSign size={14}/>,  label:"Pip values",         c:"#F5C842"},
+                  {icon:<DollarSign size={14}/>,  label:"Pip values",         c:"#EA580C"},
                   {icon:<Target size={14}/>,      label:"ICT ratings",        c:"#00E87A"},
                   {icon:<Shield size={14}/>,      label:"Correlations",       c:"#FB923C"},
                 ]}
@@ -6534,7 +6983,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
               <div style={{display:"grid",gap:"14px"}}>
                 {PAIRS_DATA.map((p,i)=>{
                   const isOpen=openPair===i;
-                  const DIFF_C={"BEGINNER":"#00E87A","INTERMEDIATE":"#F5C842","ADVANCED":"#F87171"};
+                  const DIFF_C={"BEGINNER":"#00E87A","INTERMEDIATE":"#EA580C","ADVANCED":"#F87171"};
                   return(
                     <div key={p.pair} className="card" style={{borderColor:isOpen?`${p.c}44`:"var(--b1)",boxShadow:isOpen?`0 0 0 1px ${p.c}18,0 16px 48px rgba(0,0,0,0.55)`:"",animation:`floatIn .35s ${i*.05}s ease both`,transition:"border-color .2s,box-shadow .2s"}}>
                       <div style={{position:"absolute",top:0,left:0,right:0,height:"3px",background:`linear-gradient(to right,${p.c},${p.c}44)`,borderRadius:"12px 12px 0 0",opacity:isOpen?1:.3,transition:"opacity .2s"}}/>
@@ -6556,7 +7005,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                           {[
                             {l:"SPREAD",v:p.spread,c:p.c},
                             {l:"AVG DAILY",v:p.adr,c:"var(--muted)"},
-                            {l:"ICT RATING",v:p.ictiRating,c:p.ictiRating==="A+"?"#00E87A":p.ictiRating==="A"||p.ictiRating==="A-"?"#F5C842":"#38BDF8"},
+                            {l:"ICT RATING",v:p.ictiRating,c:p.ictiRating==="A+"?"#00E87A":p.ictiRating==="A"||p.ictiRating==="A-"?"#EA580C":"#38BDF8"},
                           ].map((s,si)=>(
                             <div key={si} style={{textAlign:"center"}}>
                               <div className="mono" style={{fontSize:"7px",color:"var(--dim)",letterSpacing:".15em",marginBottom:"2px"}}>{s.l}</div>
@@ -6635,8 +7084,8 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                             {[
                               {l:"PIP VALUE",v:p.pip,c:p.c},
                               {l:"POSITION SIZING",v:p.size,c:"#00E87A"},
-                              {l:"ICT SETUP RATING",v:p.ictiRating,c:p.ictiRating==="A+"?"#00E87A":"#F5C842"},
-                              {l:"SILVER BULLET RATING",v:p.sbRating,c:"#F5C842"},
+                              {l:"ICT SETUP RATING",v:p.ictiRating,c:p.ictiRating==="A+"?"#00E87A":"#EA580C"},
+                              {l:"SILVER BULLET RATING",v:p.sbRating,c:"#EA580C"},
                             ].map((item,ii)=>(
                               <div key={ii} style={{padding:"12px 14px",background:`${item.c}07`,borderRadius:"8px",border:`1px solid ${item.c}18`}}>
                                 <div className="mono" style={{fontSize:"8px",color:"var(--dim)",letterSpacing:".15em",marginBottom:"5px"}}>{item.l}</div>
@@ -6647,10 +7096,10 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
 
                           {/* Pro Tips */}
                           <div style={{padding:"16px 20px"}}>
-                            <div className="mono" style={{fontSize:"8px",color:"#F5C842",letterSpacing:".3em",marginBottom:"10px"}}><Zap size={11} style={{marginRight:"5px"}}/>BLAZETRADEZ TIPS</div>
+                            <div className="mono" style={{fontSize:"8px",color:"#EA580C",letterSpacing:".3em",marginBottom:"10px"}}><Zap size={11} style={{marginRight:"5px"}}/>BLAZETRADEZ TIPS</div>
                             <div style={{display:"grid",gap:"8px"}}>
                               {p.tips.map((tip,ti)=>(
-                                <div key={ti} style={{padding:"10px 14px",background:"rgba(245,200,66,0.04)",borderRadius:"8px",border:"1px solid rgba(245,200,66,0.12)",borderLeft:"3px solid rgba(245,200,66,0.5)",fontSize:"13px",color:"var(--muted)",lineHeight:"1.7"}}>{tip}</div>
+                                <div key={ti} style={{padding:"10px 14px",background:"rgba(234,88,12,0.04)",borderRadius:"8px",border:"1px solid rgba(234,88,12,0.12)",borderLeft:"3px solid rgba(234,88,12,0.5)",fontSize:"13px",color:"var(--muted)",lineHeight:"1.7"}}>{tip}</div>
                               ))}
                             </div>
                           </div>
@@ -6668,7 +7117,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
         {tab===5&&(
           <>
             <SectionHead title="TRADE JOURNAL" sub="LOG EVERY TRADE — TRACK YOUR EDGE — PERSISTENT STORAGE" c="#A78BFA" compact/>
-            {isVault?<JournalTab/>:(
+            {isVault?<JournalTab initialEntry={journalPrefill} onMount={()=>setJournalPrefill(null)}/>:(
               <GhostWrapper
                 accentColor="#A78BFA"
                 icon={<BookMarked size={30} style={{color:"#A78BFA"}}/>}
@@ -6679,12 +7128,12 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                   {icon:<PieChart size={14}/>,  label:"Win rate tracker",c:"#00E87A"},
                   {icon:<Activity size={14}/>,  label:"RR over time",    c:"#A78BFA"},
                   {icon:<BarChart2 size={14}/>, label:"Setup breakdown", c:"#38BDF8"},
-                  {icon:<LineChart size={14}/>, label:"Streak tracking", c:"#F5C842"},
+                  {icon:<LineChart size={14}/>, label:"Streak tracking", c:"#EA580C"},
                 ]}
                 onUpgrade={openUpgrade}
               >
                 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(100px,1fr))",gap:"8px",marginBottom:"12px"}}>
-                  {[{l:"TRADES",v:"24",c:"#F5C842"},{l:"WIN RATE",v:"68%",c:"#00E87A"},{l:"WINS",v:"16",c:"#00E87A"},{l:"LOSSES",v:"6",c:"#F87171"},{l:"BE",v:"2",c:"#F5C842"},{l:"AVG RR",v:"2.8:1",c:"#38BDF8"}].map((s,i)=>(
+                  {[{l:"TRADES",v:"24",c:"#EA580C"},{l:"WIN RATE",v:"68%",c:"#00E87A"},{l:"WINS",v:"16",c:"#00E87A"},{l:"LOSSES",v:"6",c:"#F87171"},{l:"BE",v:"2",c:"#EA580C"},{l:"AVG RR",v:"2.8:1",c:"#38BDF8"}].map((s,i)=>(
                     <div key={i} className="card" style={{padding:"12px",textAlign:"center",borderColor:`${s.c}15`}}>
                       <div className="disp" style={{fontSize:"22px",color:s.c}}>{s.v}</div>
                       <div className="mono" style={{fontSize:"8px",color:"var(--dim)",marginTop:"3px"}}>{s.l}</div>
@@ -6720,7 +7169,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                 subline="Instantly calculate your exact position size, risk/reward metrics, and daily targets — calibrated to strict 1–2% ICT risk rules. Stop guessing lot sizes."
                 features={[
                   {icon:<DollarSign size={14}/>,label:"Position sizer",  c:"#FB923C"},
-                  {icon:<Percent size={14}/>,   label:"RR calculator",   c:"#F5C842"},
+                  {icon:<Percent size={14}/>,   label:"RR calculator",   c:"#EA580C"},
                   {icon:<Target size={14}/>,    label:"Daily planner",   c:"#00E87A"},
                   {icon:<Shield size={14}/>,    label:"ICT risk rules",  c:"#38BDF8"},
                 ]}
@@ -6742,7 +7191,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                     ))}
                   </div>
                   <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"8px",paddingTop:"14px",borderTop:"1px solid var(--b1)"}}>
-                    {[{l:"RISK AMT",v:"$10",c:"#F87171"},{l:"LOT SIZE",v:"0.01",c:"#00E87A"},{l:"AT 3:1",v:"$30",c:"#F5C842"}].map((s,i)=>(
+                    {[{l:"RISK AMT",v:"$10",c:"#F87171"},{l:"LOT SIZE",v:"0.01",c:"#00E87A"},{l:"AT 3:1",v:"$30",c:"#EA580C"}].map((s,i)=>(
                       <div key={i} className="card" style={{padding:"12px",textAlign:"center",borderColor:`${s.c}18`}}>
                         <div className="disp" style={{fontSize:"20px",color:s.c}}>{s.v}</div>
                         <div className="mono" style={{fontSize:"8px",color:"var(--dim)",marginTop:"3px"}}>{s.l}</div>
@@ -6768,7 +7217,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                 features={[
                   {icon:<Target size={14}/>,    label:"Entry zone",      c:"#38BDF8"},
                   {icon:<Shield size={14}/>,    label:"Stop + TP",       c:"#F87171"},
-                  {icon:<TrendingUp size={14}/>,label:"HTF reasoning",   c:"#F5C842"},
+                  {icon:<TrendingUp size={14}/>,label:"HTF reasoning",   c:"#EA580C"},
                   {icon:<AlertTriangle size={14}/>,label:"Invalidation",  c:"#FB923C"},
                 ]}
                 onUpgrade={openUpgrade}
@@ -6777,7 +7226,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                   <div style={{display:"flex",gap:"12px",alignItems:"center",marginBottom:"14px"}}>
                     <div className="disp" style={{fontSize:"28px",color:"#00E87A"}}>XAUUSD</div>
                     <div className="pill" style={{background:"rgba(0,232,122,0.12)",color:"#00E87A",border:"1px solid rgba(0,232,122,0.3)"}}>GRADE A+</div>
-                    <div className="badge" style={{color:"#F5C842",borderColor:"rgba(245,200,66,0.3)",marginLeft:"auto"}}>BLAZETRADEZ PICK</div>
+                    <div className="badge" style={{color:"#EA580C",borderColor:"rgba(234,88,12,0.3)",marginLeft:"auto"}}>BLAZETRADEZ PICK</div>
                   </div>
                   <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"8px",marginBottom:"12px"}}>
                     {[{l:"ENTRY",v:"2641–2645"},{l:"STOP",v:"Below 2636"},{l:"TARGET",v:"2668 BSL"}].map((s,i)=>(
@@ -6805,7 +7254,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                 headline={<>ICT<br/>CHEAT SHEET</>}
                 subline="36 terms across 6 categories — Market Structure, Liquidity, Price Concepts, Sessions, PD Arrays, Entry Rules. Searchable. Copyable."
                 features={[
-                  {icon:<BookText size={14}/>,  label:"36 ICT terms",    c:"#F5C842"},
+                  {icon:<BookText size={14}/>,  label:"36 ICT terms",    c:"#EA580C"},
                   {icon:<Target size={14}/>,    label:"Searchable",      c:"#38BDF8"},
                   {icon:<Copy size={14}/>,      label:"Copy all",        c:"#00E87A"},
                   {icon:<Zap size={14}/>,       label:"Entry sequence",  c:"#FB923C"},
@@ -6845,7 +7294,7 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                   {icon:<CalendarRange size={14}/>,label:"Visual calendar",  c:"#A78BFA"},
                   {icon:<PieChart size={14}/>,     label:"Win rate stats",   c:"#00E87A"},
                   {icon:<Activity size={14}/>,     label:"P&L tracking",     c:"#38BDF8"},
-                  {icon:<Trophy size={14}/>,       label:"Best/worst day",   c:"#F5C842"},
+                  {icon:<Trophy size={14}/>,       label:"Best/worst day",   c:"#EA580C"},
                 ]}
                 onUpgrade={openUpgrade}
               >
@@ -6857,8 +7306,8 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
                     {[...Array(31)].map((_,i)=>{
                       const pcts=[null,2.1,null,-0.8,null,null,1.4,null,3.2,-1.2,null,null,0.9,2.4,null,-0.5,1.8,null,null,4.1,-0.3,null,1.1,null,null,null,2.8,-1.5,null,0.6,null];
                       const p=pcts[i];
-                      return <div key={i} style={{aspectRatio:"1",borderRadius:"5px",background:p===null?"rgba(255,255,255,0.02)":p>0?"rgba(0,232,122,0.18)":p<0?"rgba(248,113,113,0.18)":"rgba(245,200,66,0.14)",border:`1px solid ${p===null?"var(--b1)":p>0?"rgba(0,232,122,0.3)":p<0?"rgba(248,113,113,0.3)":"rgba(245,200,66,0.3)"}`,display:"flex",alignItems:"center",justifyContent:"center",minHeight:"28px"}}>
-                        {p!==null&&<span className="mono" style={{fontSize:"7px",color:p>0?"#00E87A":p<0?"#F87171":"#F5C842",fontWeight:700}}>{p>0?"+":""}{p}</span>}
+                      return <div key={i} style={{aspectRatio:"1",borderRadius:"5px",background:p===null?"rgba(255,255,255,0.02)":p>0?"rgba(0,232,122,0.18)":p<0?"rgba(248,113,113,0.18)":"rgba(234,88,12,0.14)",border:`1px solid ${p===null?"var(--b1)":p>0?"rgba(0,232,122,0.3)":p<0?"rgba(248,113,113,0.3)":"rgba(234,88,12,0.3)"}`,display:"flex",alignItems:"center",justifyContent:"center",minHeight:"28px"}}>
+                        {p!==null&&<span className="mono" style={{fontSize:"7px",color:p>0?"#00E87A":p<0?"#F87171":"#EA580C",fontWeight:700}}>{p>0?"+":""}{p}</span>}
                       </div>;
                     })}
                   </div>
@@ -6874,11 +7323,37 @@ function Platform({onLock,user,isAdmin,initialTier,onTierUpgrade}){
         {/* ── COMMUNITY ── */}
         {tab===11&&<CommunityTab isVault={isVault} onUpgrade={openUpgrade}/>}
 
+        {/* ── CONFLUENCE CHECKER ── */}
+        {tab===12&&(
+          <>
+            <SectionHead title="CONFLUENCE CHECKER" sub="CHECK ALL ICT FACTORS BEFORE ENTERING ANY TRADE" c="var(--gold)" compact/>
+            {isVault
+              ?<ConfluenceChecker setTab={setTab} onPrefillJournal={setJournalPrefill}/>
+              :<GhostWrapper
+                  accentColor="var(--gold)"
+                  icon={<CheckSquare size={30} style={{color:"var(--gold)"}}/>}
+                  tag="VAULT EXCLUSIVE"
+                  headline={<>PRE-TRADE<br/>CONFLUENCE</>}
+                  subline="Score your ICT setup across 17 factors before every trade. Stop entering low-probability setups."
+                  features={[
+                    {icon:<CheckSquare size={14}/>,label:"17-factor checklist",c:"var(--gold)"},
+                    {icon:<Activity size={14}/>,   label:"Live score 0–100",   c:"#00E87A"},
+                    {icon:<Target size={14}/>,     label:"A+ setup detection", c:"#38BDF8"},
+                    {icon:<BookMarked size={14}/>, label:"Journal pre-fill",   c:"#A78BFA"},
+                  ]}
+                  onUpgrade={openUpgrade}
+                >
+                  <div className="card" style={{padding:"16px"}}><div style={{height:"40px",background:"var(--b2)",borderRadius:"4px",width:"60%",marginBottom:"10px"}}/><div style={{height:"12px",background:"var(--b1)",borderRadius:"4px",width:"90%"}}/></div>
+                </GhostWrapper>
+            }
+          </>
+        )}
+
           </div>{/* end page-transition */}
         </main>
 
         <footer style={{textAlign:"center",padding:"22px 16px",borderTop:"1px solid var(--b1)",fontFamily:"'Share Tech Mono',monospace",fontSize:"9px",color:"var(--dim)",letterSpacing:".3em",background:"rgba(7,7,15,0.9)",backdropFilter:"blur(8px)",position:"relative",zIndex:1}}>
-          TRADING VAULT · ICT METHODOLOGY · {new Date().getFullYear()} · NOT FINANCIAL ADVICE
+          BLAZEZONE · ICT METHODOLOGY · {new Date().getFullYear()} · NOT FINANCIAL ADVICE
         </footer>
       </div>{/* end content-area */}
 
@@ -7011,7 +7486,7 @@ export default function App(){
   return(
     <>
       <style>{FONTS+CSS}</style>
-      <div style={{position:"fixed",left:0,right:0,height:"2px",background:"linear-gradient(to right,transparent 0%,rgba(245,200,66,0.12) 35%,rgba(251,146,60,0.1) 65%,transparent 100%)",animation:"scan 9s linear infinite",pointerEvents:"none",zIndex:9999,top:0}}/>
+      <div style={{position:"fixed",left:0,right:0,height:"2px",background:"linear-gradient(to right,transparent 0%,rgba(234,88,12,0.12) 35%,rgba(251,146,60,0.1) 65%,transparent 100%)",animation:"scan 9s linear infinite",pointerEvents:"none",zIndex:9999,top:0}}/>
       {loading&&(
         <div style={{display:"flex",alignItems:"center",justifyContent:"center",minHeight:"100vh",position:"relative",zIndex:1}}>
           <div style={{textAlign:"center"}}>
@@ -7052,11 +7527,11 @@ export default function App(){
               </div>
             ):(
               <div style={{background:"rgba(13,13,28,0.97)",borderRadius:"16px",border:"1px solid rgba(255,255,255,0.08)",overflow:"hidden",backdropFilter:"blur(12px)"}}>
-                <div style={{height:"3px",background:"linear-gradient(to right,#F5C842,#FB923C,#F472B6)"}}/>
+                <div style={{height:"3px",background:"linear-gradient(to right,#EA580C,#FB923C,#F472B6)"}}/>
                 <div style={{padding:"26px 24px"}}>
                   <div style={{display:"flex",background:"rgba(255,255,255,0.03)",borderRadius:"9px",padding:"3px",marginBottom:"20px",border:"1px solid rgba(255,255,255,0.06)"}}>
                     {[{id:"signin",l:"SIGN IN"},{id:"signup",l:"JOIN VAULT"}].map(m=>(
-                      <button key={m.id} onClick={()=>{setAuthMode(m.id);setErr("");setConfirm("");}} style={{flex:1,padding:"9px",border:"none",borderRadius:"7px",cursor:"pointer",fontWeight:700,fontSize:"11px",letterSpacing:".1em",fontFamily:"'Share Tech Mono',monospace",transition:"all .18s",background:authMode===m.id?"rgba(245,200,66,0.12)":"transparent",color:authMode===m.id?"var(--gold)":"var(--dim)",outline:"none"}}>{m.l}</button>
+                      <button key={m.id} onClick={()=>{setAuthMode(m.id);setErr("");setConfirm("");}} style={{flex:1,padding:"9px",border:"none",borderRadius:"7px",cursor:"pointer",fontWeight:700,fontSize:"11px",letterSpacing:".1em",fontFamily:"'Share Tech Mono',monospace",transition:"all .18s",background:authMode===m.id?"rgba(234,88,12,0.12)":"transparent",color:authMode===m.id?"var(--gold)":"var(--dim)",outline:"none"}}>{m.l}</button>
                     ))}
                   </div>
                   <div style={shake?{animation:"shake 0.5s ease"}:{}}>
@@ -7077,7 +7552,7 @@ export default function App(){
                     )}
                     {errBox(err)}
                     <button className="auth-btn-primary" onClick={authMode==="signin"?handleSignIn:handleSignUp} disabled={authLoading}
-                      style={{background:authLoading?"rgba(245,200,66,0.1)":authMode==="signin"?"linear-gradient(135deg,#F5C842,#FB923C)":"linear-gradient(135deg,#00E87A,#00C46A)",color:"#07070F",marginTop:"13px",boxShadow:authLoading?"none":authMode==="signin"?"0 6px 24px rgba(245,200,66,0.35)":"0 6px 24px rgba(0,232,122,0.3)",opacity:authLoading?0.7:1,cursor:authLoading?"not-allowed":"pointer"}}>
+                      style={{background:authLoading?"rgba(234,88,12,0.1)":authMode==="signin"?"linear-gradient(135deg,#EA580C,#FB923C)":"linear-gradient(135deg,#00E87A,#00C46A)",color:"#07070F",marginTop:"13px",boxShadow:authLoading?"none":authMode==="signin"?"0 6px 24px rgba(234,88,12,0.35)":"0 6px 24px rgba(0,232,122,0.3)",opacity:authLoading?0.7:1,cursor:authLoading?"not-allowed":"pointer"}}>
                       {authLoading?"Processing...":authMode==="signin"?<><KeyRound size={16} strokeWidth={2}/>Enter the Vault</>:<><ShieldCheck size={16} strokeWidth={2}/>Create Account</>}
                     </button>
                     {authMode==="signin"&&<button className="auth-btn-ghost" onClick={()=>{setAuthMode("forgot");setErr("");}} style={{marginTop:"10px"}}>Forgot password? Reset via email</button>}
